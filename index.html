@@ -788,12 +788,48 @@
             font-variant-numeric: tabular-nums;
         }
 
-        /* ==================== KANBAN & CANDIDATE CARDS ==================== */
-        #kanban-board {
-            scroll-padding-inline: 8px;
-            -webkit-overflow-scrolling: touch;
+        @media (max-width: 639px) {
+            .kpi-card { padding: 14px 15px 13px; }
+            .kpi-icon { width: 32px; height: 32px; border-radius: 8px; }
+            .kpi-value { font-size: clamp(1.65rem, 6.2vw, 2.05rem); margin-top: 10px; }
+            .kpi-foot { margin-top: 10px; padding-top: 9px; font-size: 11px; gap: 6px; }
+            .chart-card { padding: 16px; gap: 14px; }
+            .plan-price { padding: 14px 16px; }
+            .tenant-card { padding: 14px; }
+            body .modal-dialog-card { border-radius: 16px; }
+            .score-btn { width: 34px; height: 34px; font-size: 12px; }
         }
+
+        /* ==================== KANBAN FLUIDO SEM SCROLL HORIZONTAL & CANDIDATE CARDS ==================== */
+        #kanban-board {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 12px;
+            align-items: stretch;
+            overflow-x: visible;
+        }
+        #kanban-board.hidden {
+            display: none;
+        }
+        @media (min-width: 640px) {
+            #kanban-board {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        @media (min-width: 1024px) {
+            #kanban-board {
+                grid-template-columns: repeat(var(--stage-cols, 5), minmax(0, 1fr));
+                gap: 10px;
+            }
+        }
+        @media (min-width: 1280px) {
+            #kanban-board {
+                gap: 12px;
+            }
+        }
+
         body .kanban-column {
+            min-width: 0;
             background: var(--surface-subtle);
             border: 1px solid var(--hairline);
             border-radius: 14px;
@@ -814,7 +850,7 @@
             justify-content: center;
             flex: none;
             padding: 2px;
-            margin-left: -4px;
+            margin-left: -3px;
             border-radius: var(--radius-xs);
             color: #94A3B8;
             cursor: grab;
@@ -839,13 +875,17 @@
 
         body .candidate-card {
             position: relative;
+            min-width: 0;
             background: #ffffff;
             border: 1px solid var(--hairline);
             border-radius: 12px;
-            padding: 15px;
+            padding: 12px;
             box-shadow: var(--shadow-xs), inset 0 1px 0 #ffffff;
             cursor: grab;
             transition: transform 180ms var(--ease-ui), box-shadow 180ms var(--ease-ui), border-color 160ms ease, opacity 160ms ease;
+        }
+        @media (min-width: 1440px) {
+            body .candidate-card { padding: 13.5px; }
         }
         body .candidate-card:hover {
             border-color: var(--orange-edge);
@@ -870,10 +910,10 @@
         }
 
         .cand-avatar {
-            width: 36px;
-            height: 36px;
+            width: 32px;
+            height: 32px;
             flex: none;
-            border-radius: 10px;
+            border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -881,7 +921,7 @@
             color: #ffab40;
             font-family: 'Barlow Condensed', sans-serif;
             font-weight: 800;
-            font-size: 15px;
+            font-size: 13.5px;
             letter-spacing: 0.02em;
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
         }
@@ -1160,58 +1200,59 @@
 <body class="antialiased selection:bg-[#F57C00] selection:text-[#071a3a] min-h-screen flex flex-col">
 
     <!-- ==================== CABEÇALHO / NAVBAR GLOBAL GLASSMORPHISM ==================== -->
-    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-[rgba(7,26,58,0.08)] shadow-[0_1px_2px_rgba(7,26,58,0.03)]">
-        <div class="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">
-            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-end py-2.5 lg:py-0 lg:min-h-[64px] gap-2.5">
-
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-xl border-b border-[rgba(7,26,58,0.08)] shadow-[0_1px_2px_rgba(7,26,58,0.03)]">
+        <div class="w-full max-w-[1600px] mx-auto px-3.5 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-end py-2.5 lg:py-2 lg:min-h-[64px] gap-2.5">
                 <!-- Controles de Navegação & Sessão -->
                 <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-end gap-2 w-full lg:w-auto">
                     <!-- Seletor Segmentado de Visão -->
                     <nav aria-label="Navegação principal" class="bg-[#F1F5F9] p-1 rounded-[10px] flex flex-wrap items-center border border-[rgba(7,26,58,0.08)] w-full sm:w-auto justify-center gap-1">
-                        <button id="btn-view-candidate" type="button" onclick="switchView('candidate')" class="flex-1 sm:flex-initial min-h-[36px] flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-[7px] text-[13px] font-bold transition-all duration-150 bg-[#F57C00] text-[#071a3a] shadow-sm cursor-pointer">
+                        <button id="btn-view-candidate" type="button" onclick="switchView('candidate')" class="flex-1 min-w-[132px] sm:min-w-0 sm:flex-initial min-h-[36px] flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-[7px] text-xs sm:text-[13px] font-bold transition-all duration-150 bg-[#F57C00] text-[#071a3a] shadow-sm whitespace-nowrap cursor-pointer">
                             <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
                             <span>Portal de Vagas</span>
                         </button>
-                        <button id="btn-view-companies" type="button" onclick="switchView('companies')" class="flex-1 sm:flex-initial min-h-[36px] flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-[7px] text-[13px] font-semibold transition-all duration-150 text-[#334155] hover:text-[#071a3a] cursor-pointer">
+                        <button id="btn-view-companies" type="button" onclick="switchView('companies')" class="flex-1 min-w-[132px] sm:min-w-0 sm:flex-initial min-h-[36px] flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-[7px] text-xs sm:text-[13px] font-semibold transition-all duration-150 text-[#334155] hover:text-[#071a3a] whitespace-nowrap cursor-pointer">
                             <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
                             <span>Para Empresas</span>
                         </button>
-                        <button id="btn-view-recruiter" type="button" style="display:none" onclick="switchView('recruiter')" class="flex-1 sm:flex-initial min-h-[36px] flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-[7px] text-[13px] font-semibold transition-all duration-150 text-[#334155] hover:text-[#071a3a] cursor-pointer">
+                        <button id="btn-view-recruiter" type="button" style="display:none" onclick="switchView('recruiter')" class="flex-1 min-w-[132px] sm:min-w-0 sm:flex-initial min-h-[36px] flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-[7px] text-xs sm:text-[13px] font-semibold transition-all duration-150 text-[#334155] hover:text-[#071a3a] whitespace-nowrap cursor-pointer">
                             <i data-lucide="kanban" class="w-3.5 h-3.5"></i>
                             <span>Painel RH (ATS)</span>
                             <span id="nav-candidates-badge" class="tabular-nums ml-0.5 inline-flex items-center justify-center min-w-[20px] h-[18px] px-1.5 text-[10px] leading-none bg-white text-[#071a3a] border border-slate-200 font-bold rounded-full">0</span>
                         </button>
-                        <button id="btn-view-superadmin" type="button" style="display:none" onclick="switchView('superadmin')" class="flex-1 sm:flex-initial min-h-[36px] flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-[7px] text-[13px] font-semibold transition-all duration-150 text-[#334155] hover:text-[#071a3a] cursor-pointer">
+                        <button id="btn-view-superadmin" type="button" style="display:none" onclick="switchView('superadmin')" class="flex-1 min-w-[132px] sm:min-w-0 sm:flex-initial min-h-[36px] flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-[7px] text-xs sm:text-[13px] font-semibold transition-all duration-150 text-[#334155] hover:text-[#071a3a] whitespace-nowrap cursor-pointer">
                             <i data-lucide="crown" class="w-3.5 h-3.5"></i>
                             <span>Super Admin</span>
                         </button>
                     </nav>
 
-                    <div class="flex items-center justify-end gap-2">
+                    <div class="flex items-center justify-end gap-2 min-w-0">
                         <!-- Visitante público: botão de login da equipe -->
-                        <button id="btn-header-login" type="button" onclick="openEmployeeLoginModal()" title="Acesso restrito para equipes de RH e Super Admin" style="display:none" class="w-full sm:w-auto h-10 inline-flex items-center justify-center gap-2 px-4 rounded-[8px] bg-[#071a3a] hover:bg-[#0d2d5e] text-white text-[13px] font-semibold shadow-sm transition cursor-pointer">
+                        <button id="btn-header-login" type="button" onclick="openEmployeeLoginModal()" title="Acesso restrito para equipes de RH e Super Admin" style="display:none" class="w-full sm:w-auto h-9 sm:h-10 inline-flex items-center justify-center gap-2 px-4 rounded-[8px] bg-[#071a3a] hover:bg-[#0d2d5e] text-white text-xs sm:text-[13px] font-semibold shadow-sm transition cursor-pointer">
                             <i data-lucide="lock" class="w-3.5 h-3.5 text-[#ffab40]"></i>
                             <span>Área RH</span>
                         </button>
 
                         <!-- Pill do Colaborador Logado -->
-                        <button id="btn-header-staff-session" type="button" onclick="openEmployeeLoginModal()" title="Trocar de colaborador" style="display:none" class="flex-1 sm:flex-initial h-10 inline-flex items-center justify-between sm:justify-start gap-2.5 px-3 rounded-[8px] bg-white hover:bg-orange-50/60 border border-slate-200 hover:border-[#F57C00]/45 text-[#071a3a] text-xs font-medium transition cursor-pointer">
-                            <span id="header-user-avatar" class="w-6 h-6 rounded-md bg-gradient-to-br from-[#F57C00] to-[#ffab40] text-[#071a3a] font-black text-[10px] flex items-center justify-center shrink-0">FG</span>
-                            <div class="text-left leading-none space-y-0.5">
-                                <span id="header-user-name" class="block font-bold text-[#071a3a] truncate max-w-[130px]">Franciane Gusmão</span>
-                                <span id="header-user-role" class="block text-[10px] font-semibold uppercase tracking-wider text-[#9a3d00]">Admin RH</span>
+                        <button id="btn-header-staff-session" type="button" onclick="openEmployeeLoginModal()" title="Trocar de colaborador" style="display:none" class="flex-1 sm:flex-initial min-w-0 h-9 sm:h-10 inline-flex items-center justify-between sm:justify-start gap-2 px-2.5 sm:px-3 rounded-[8px] bg-white hover:bg-orange-50/60 border border-slate-200 hover:border-[#F57C00]/45 text-[#071a3a] text-xs font-medium transition cursor-pointer">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span id="header-user-avatar" class="w-6 h-6 rounded-md bg-gradient-to-br from-[#F57C00] to-[#ffab40] text-[#071a3a] font-black text-[10px] flex items-center justify-center shrink-0">FG</span>
+                                <div class="text-left leading-none space-y-0.5 min-w-0">
+                                    <span id="header-user-name" class="block font-bold text-[#071a3a] truncate max-w-[135px]">Franciane Gusmão</span>
+                                    <span id="header-user-role" class="block text-[10px] font-semibold uppercase tracking-wider text-[#9a3d00] truncate">Admin RH</span>
+                                </div>
                             </div>
                             <i data-lucide="arrow-left-right" class="w-3.5 h-3.5 text-slate-400 ml-1 shrink-0"></i>
                         </button>
 
                         <!-- Sair da sessão -->
-                        <button id="btn-header-logout" type="button" onclick="logoutStaff()" title="Sair da conta" style="display:none" class="h-10 inline-flex items-center justify-center gap-1.5 px-3 rounded-[8px] bg-white hover:bg-rose-50 border border-slate-200 hover:border-rose-200 text-xs font-semibold text-slate-600 hover:text-rose-600 transition cursor-pointer shrink-0">
+                        <button id="btn-header-logout" type="button" onclick="logoutStaff()" title="Sair da conta" style="display:none" class="h-9 sm:h-10 inline-flex items-center justify-center gap-1.5 px-3 rounded-[8px] bg-white hover:bg-rose-50 border border-slate-200 hover:border-rose-200 text-xs font-semibold text-slate-600 hover:text-rose-600 transition cursor-pointer shrink-0">
                             <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
                             <span>Sair</span>
                         </button>
 
                         <!-- Botão Discreto de Reset Demo -->
-                        <button id="btn-header-reset-demo" type="button" onclick="confirmResetDemo()" style="display:none" title="Restaurar base inicial de apresentação (somente Super Admin)" class="h-10 inline-flex items-center justify-center gap-1.5 px-3 rounded-[8px] bg-white hover:bg-orange-50 border border-slate-200 hover:border-orange-200 text-xs font-semibold text-slate-600 hover:text-[#9a3d00] transition cursor-pointer shrink-0">
+                        <button id="btn-header-reset-demo" type="button" onclick="confirmResetDemo()" style="display:none" title="Restaurar base inicial de apresentação (somente Super Admin)" class="h-9 sm:h-10 inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 rounded-[8px] bg-white hover:bg-orange-50 border border-slate-200 hover:border-orange-200 text-xs font-semibold text-slate-600 hover:text-[#9a3d00] transition cursor-pointer shrink-0">
                             <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 text-[#F57C00]"></i>
                             <span class="hidden xl:inline">Reset Demo</span>
                         </button>
@@ -1237,7 +1278,7 @@
                 <div class="crosshair hidden lg:block text-white" style="bottom: 36px; left: 48px;" aria-hidden="true"></div>
                 <div class="crosshair hidden lg:block text-white" style="bottom: 36px; right: 48px;" aria-hidden="true"></div>
 
-                <div class="relative z-10 w-full max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-20 lg:py-24">
+                <div class="relative z-10 w-full max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-20 lg:py-24">
                     <div class="max-w-4xl mx-auto text-center">
                         <!-- Título Editorial Sentence Case (Barlow Condensed 800) -->
                         <h1 class="display-hero text-white">
@@ -1280,8 +1321,8 @@
             </div>
 
             <!-- 1.2 LISTAGEM DE VAGAS ABERTAS (RESPIRO EDITORIAL py-20 lg:py-24) -->
-            <div id="vagas-abertas-section" class="w-full max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-20 lg:py-24">
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div id="vagas-abertas-section" class="w-full max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-20 lg:py-24">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10">
                     <div>
                         <h2 class="h2-editorial text-[#071a3a]">
                             Oportunidades em <span class="text-[#F57C00]">aberto</span>
@@ -1292,7 +1333,7 @@
                     </div>
 
                     <div class="flex flex-wrap items-center gap-3 self-start md:self-auto">
-                        <span id="jobs-count-label" class="inline-flex items-center h-9 px-3.5 rounded-full bg-white border border-slate-200/90 shadow-xs tabular-nums text-xs font-bold text-[#071a3a]">0 vagas encontradas</span>
+                        <span id="jobs-count-label" class="inline-flex items-center h-9 px-3.5 rounded-full bg-white border border-slate-200/90 shadow-sm tabular-nums text-xs font-bold text-[#071a3a]">0 vagas encontradas</span>
                         <button type="button" onclick="switchView('companies')" class="text-xs font-bold text-[#0d2d5e] hover:text-[#F57C00] inline-flex items-center gap-1.5 transition py-1.5">
                             <span>Divulgar vaga da minha empresa</span>
                             <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-[#F57C00]"></i>
@@ -1331,7 +1372,7 @@
                 <div class="crosshair hidden lg:block text-white" style="top: 36px; left: 48px;" aria-hidden="true"></div>
                 <div class="crosshair hidden lg:block text-white" style="top: 36px; right: 48px;" aria-hidden="true"></div>
 
-                <div class="relative z-10 w-full max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-20 lg:py-24 text-center">
+                <div class="relative z-10 w-full max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-20 lg:py-24 text-center">
                     <h1 class="display-hero text-white max-w-4xl mx-auto">
                         Contrate os melhores talentos da região com <span class="text-[#F57C00]">precisão e agilidade.</span>
                     </h1>
@@ -1354,8 +1395,8 @@
             </div>
 
             <!-- 2.2 CARDS DOS PLANOS DE ASSINATURA -->
-            <div class="w-full max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-20 lg:py-24 space-y-20">
-                <div id="company-plans-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-7 items-stretch"></div>
+            <div class="w-full max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-20 lg:py-24 space-y-14 sm:space-y-20">
+                <div id="company-plans-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-7 items-stretch"></div>
 
                 <!-- 2.3 ARQUITETURA DE CONTRATAÇÃO EM 3 ETAPAS + BENTO B2B -->
                 <div class="pt-4">
@@ -1435,7 +1476,7 @@
                 </div>
 
                 <!-- 2.4 TABELA COMPARATIVA DE RECURSOS B2B -->
-                <div class="brand-card p-6 sm:p-9 space-y-6">
+                <div class="brand-card p-4 sm:p-8 lg:p-9 space-y-5 sm:space-y-6">
                     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                         <div>
                             <h2 class="h2-editorial text-[#071a3a]">
@@ -1503,38 +1544,42 @@
              VISÃO 3: PAINEL RH / ATS (RECRUTAMENTO & SELEÇÃO)
              ===================================================================== -->
         <section id="view-recruiter" class="hidden">
-            <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-10 space-y-6">
+            <div class="w-full max-w-[1600px] mx-auto px-3.5 sm:px-6 lg:px-8 py-6 sm:py-9 space-y-5 sm:space-y-6">
 
                 <!-- Cabeçalho Executivo do Painel ATS -->
-                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-2">
-                    <div>
-                        <div class="eyebrow-v3 text-slate-500 mb-2">
+                <div class="flex flex-col md:flex-row md:items-start lg:items-end justify-between gap-4 pb-1">
+                    <div class="min-w-0 flex-1">
+                        <div class="eyebrow-v3 text-slate-500 mb-1.5">
                             <span class="syn">[ WORKSPACE RH ]</span> Gestão de Processos Seletivos
                         </div>
-                        <div class="flex flex-wrap items-center gap-2.5">
-                            <h1 class="font-display-brand text-3xl sm:text-4xl font-bold text-[#071a3a]">
-                                Painel de Recrutamento <span class="text-[#F57C00]">&amp; Seleção</span>
-                            </h1>
-                            <span id="ats-company-scope-pill" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white border border-slate-200 text-[#0d2d5e] shadow-xs">Fran Consultoria &amp; RH</span>
+                        <h1 class="font-display-brand text-3xl sm:text-4xl font-bold text-[#071a3a] leading-tight">
+                            Painel de Recrutamento <span class="text-[#F57C00]">&amp; Seleção</span>
+                        </h1>
+                        <div class="flex flex-wrap items-center gap-2 mt-2.5">
+                            <span id="ats-company-scope-pill" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white border border-slate-200 text-[#0d2d5e] shadow-sm">Fran Consultoria &amp; RH</span>
                             <span id="ats-plan-usage-pill" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-orange-50 border border-orange-200 text-[#9a3d00]">Plano Profissional</span>
+                            <span id="ats-subscription-validity-pill" class="hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tabular-nums"></span>
                         </div>
                         <p id="ats-role-scope-hint" class="hidden text-xs font-semibold text-[#9a3d00] mt-1.5">Perfil Colaborador · sem exclusão, redefinição de senha ou reordenação do funil</p>
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-2.5">
-                        <button id="btn-ats-create-user-top" type="button" onclick="openNewUserModal()" class="btn-brand-secondary h-10 px-4 text-xs cursor-pointer">
+                    <div class="flex items-center gap-2.5 shrink-0 w-full sm:w-auto">
+                        <button id="btn-ats-create-user-top" type="button" onclick="openNewUserModal()" class="btn-brand-secondary flex-1 sm:flex-initial h-10 px-3.5 sm:px-4 text-xs cursor-pointer">
                             <i data-lucide="user-plus" class="w-4 h-4 text-[#F57C00]"></i>
                             <span>Novo Colaborador</span>
                         </button>
-                        <button id="btn-ats-create-job-top" type="button" onclick="openNewJobModal()" class="btn-brand-primary h-10 px-5 text-xs cursor-pointer">
+                        <button id="btn-ats-create-job-top" type="button" onclick="openNewJobModal()" class="btn-brand-primary flex-1 sm:flex-initial h-10 px-4 sm:px-5 text-xs cursor-pointer">
                             <i data-lucide="plus" class="w-4 h-4"></i>
                             <span>Publicar Vaga</span>
                         </button>
                     </div>
                 </div>
 
+                <!-- Banner de Alerta de Renovação / Status da Assinatura da Empresa -->
+                <div id="ats-subscription-expiry-banner" class="hidden"></div>
+
                 <!-- Cards de KPIs de Telemetria -->
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                     <div class="kpi-card brand-card">
                         <div class="flex items-start justify-between gap-3">
                             <span class="kpi-label">Vagas Abertas</span>
@@ -1594,42 +1639,42 @@
 
                 <!-- Barra de Abas do ATS + Seletores de Escopo -->
                 <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3 pt-1">
-                    <div class="bg-[#F1F5F9] p-1 rounded-[10px] border border-[rgba(7,26,58,0.08)] flex flex-wrap items-center gap-1">
-                        <button id="tab-ats-kanban" type="button" onclick="switchAtsTab('kanban')" class="h-9 px-4 rounded-[7px] text-xs font-bold bg-[#F57C00] text-[#071a3a] shadow-sm flex items-center gap-2 transition cursor-pointer">
+                    <div class="bg-[#F1F5F9] p-1 rounded-[10px] border border-[rgba(7,26,58,0.08)] flex flex-wrap items-center gap-1 w-full xl:w-auto">
+                        <button id="tab-ats-kanban" type="button" onclick="switchAtsTab('kanban')" class="flex-1 sm:flex-initial justify-center h-9 px-3 sm:px-4 rounded-[7px] text-xs font-bold bg-[#F57C00] text-[#071a3a] shadow-sm flex items-center gap-1.5 sm:gap-2 whitespace-nowrap transition cursor-pointer">
                             <i data-lucide="kanban" class="w-3.5 h-3.5"></i>
                             <span>Funil de Candidatos</span>
                         </button>
-                        <button id="tab-ats-jobs" type="button" onclick="switchAtsTab('jobs')" class="h-9 px-4 rounded-[7px] text-xs font-semibold text-slate-600 hover:text-[#071a3a] flex items-center gap-2 transition cursor-pointer">
+                        <button id="tab-ats-jobs" type="button" onclick="switchAtsTab('jobs')" class="flex-1 sm:flex-initial justify-center h-9 px-3 sm:px-4 rounded-[7px] text-xs font-semibold text-slate-600 hover:text-[#071a3a] flex items-center gap-1.5 sm:gap-2 whitespace-nowrap transition cursor-pointer">
                             <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
                             <span>Vagas Ativas</span>
                             <span id="ats-jobs-tab-count" class="tabular-nums inline-flex items-center justify-center min-w-[20px] h-[18px] px-1.5 rounded-full text-[10px] leading-none bg-white text-[#071a3a] border border-slate-200 font-bold">0</span>
                         </button>
-                        <button id="tab-ats-analytics" type="button" onclick="switchAtsTab('analytics')" class="h-9 px-4 rounded-[7px] text-xs font-semibold text-slate-600 hover:text-[#071a3a] flex items-center gap-2 transition cursor-pointer">
+                        <button id="tab-ats-analytics" type="button" onclick="switchAtsTab('analytics')" class="flex-1 sm:flex-initial justify-center h-9 px-3 sm:px-4 rounded-[7px] text-xs font-semibold text-slate-600 hover:text-[#071a3a] flex items-center gap-1.5 sm:gap-2 whitespace-nowrap transition cursor-pointer">
                             <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i>
                             <span>People Analytics</span>
                         </button>
-                        <button id="tab-ats-companies" type="button" style="display:none" onclick="switchAtsTab('companies')" class="h-9 px-4 rounded-[7px] text-xs font-semibold text-slate-600 hover:text-[#071a3a] flex items-center gap-2 transition cursor-pointer">
+                        <button id="tab-ats-companies" type="button" style="display:none" onclick="switchAtsTab('companies')" class="flex-1 sm:flex-initial justify-center h-9 px-3 sm:px-4 rounded-[7px] text-xs font-semibold text-slate-600 hover:text-[#071a3a] flex items-center gap-1.5 sm:gap-2 whitespace-nowrap transition cursor-pointer">
                             <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
                             <span>Empresas B2B</span>
                             <span id="ats-companies-tab-count" class="tabular-nums inline-flex items-center justify-center min-w-[20px] h-[18px] px-1.5 rounded-full text-[10px] leading-none bg-white text-[#071a3a] border border-slate-200 font-bold">0</span>
                         </button>
-                        <button id="tab-ats-users" type="button" onclick="switchAtsTab('users')" class="h-9 px-4 rounded-[7px] text-xs font-semibold text-slate-600 hover:text-[#071a3a] flex items-center gap-2 transition cursor-pointer">
+                        <button id="tab-ats-users" type="button" onclick="switchAtsTab('users')" class="flex-1 sm:flex-initial justify-center h-9 px-3 sm:px-4 rounded-[7px] text-xs font-semibold text-slate-600 hover:text-[#071a3a] flex items-center gap-1.5 sm:gap-2 whitespace-nowrap transition cursor-pointer">
                             <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
                             <span>Equipe &amp; Acessos</span>
                             <span id="ats-users-tab-count" class="tabular-nums inline-flex items-center justify-center min-w-[20px] h-[18px] px-1.5 rounded-full text-[10px] leading-none bg-white text-[#071a3a] border border-slate-200 font-bold">0</span>
                         </button>
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-3 w-full xl:w-auto">
-                        <div id="ats-company-filter-wrapper" class="hidden flex items-center gap-2 w-full sm:w-auto">
+                    <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 w-full xl:w-auto min-w-0">
+                        <div id="ats-company-filter-wrapper" class="hidden flex items-center gap-2 w-full sm:w-auto min-w-0">
                             <label for="ats-company-selector" class="text-xs font-semibold text-slate-500 shrink-0">Empresa:</label>
-                            <select id="ats-company-selector" onchange="handleAtsCompanyFilterChange()" class="brand-input h-10 px-3 text-xs font-semibold w-full sm:w-auto sm:min-w-[210px] cursor-pointer">
+                            <select id="ats-company-selector" onchange="handleAtsCompanyFilterChange()" class="brand-input flex-1 min-w-0 h-10 px-3 text-xs font-semibold w-full sm:w-auto sm:min-w-[200px] sm:max-w-[280px] truncate cursor-pointer">
                                 <option value="all">Todas as Empresas</option>
                             </select>
                         </div>
-                        <div id="kanban-job-filter-wrapper" class="flex items-center gap-2 w-full sm:w-auto">
+                        <div id="kanban-job-filter-wrapper" class="flex items-center gap-2 w-full sm:w-auto min-w-0">
                             <label for="ats-job-selector" class="text-xs font-semibold text-slate-500 shrink-0">Vaga:</label>
-                            <select id="ats-job-selector" onchange="renderKanban()" class="brand-input h-10 px-3.5 text-xs font-semibold w-full sm:w-auto sm:min-w-[240px] cursor-pointer">
+                            <select id="ats-job-selector" onchange="renderKanban()" class="brand-input flex-1 min-w-0 h-10 px-3 text-xs font-semibold w-full sm:w-auto sm:min-w-[220px] sm:max-w-[320px] truncate cursor-pointer">
                                 <option value="all">Todas as Vagas (Visão Geral)</option>
                             </select>
                         </div>
@@ -1637,31 +1682,31 @@
                 </div>
 
                 <!-- ==================== ABA 1: FUNIL DE CANDIDATOS ==================== -->
-                <div id="ats-content-kanban" class="brand-card p-4 sm:p-6 space-y-4">
-                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b border-slate-200/80">
-                        <div class="relative flex-1 w-full lg:max-w-md">
+                <div id="ats-content-kanban" class="brand-card p-3.5 sm:p-5 space-y-4">
+                    <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3 pb-3.5 border-b border-slate-200/80">
+                        <div class="relative flex-1 w-full xl:max-w-md min-w-0">
                             <i data-lucide="search" class="w-4 h-4 text-[#F57C00] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                             <input type="text" id="ats-candidate-search" oninput="renderKanban()" placeholder="Buscar nome, cidade, habilidade, cargo ou origem..." class="brand-input w-full h-10 pl-10 pr-4 text-xs">
                         </div>
 
-                        <div class="flex flex-wrap items-center gap-2">
-                            <div class="bg-[#F1F5F9] p-1 rounded-[10px] border border-[rgba(7,26,58,0.08)] inline-flex items-center gap-0.5">
-                                <button id="btn-pool-active" type="button" onclick="setFunnelPoolMode('active')" class="h-8 px-3 rounded-[7px] text-xs font-bold bg-white text-[#071a3a] shadow-xs inline-flex items-center justify-center transition cursor-pointer">
+                        <div class="flex flex-wrap items-center gap-2 w-full xl:w-auto">
+                            <div class="bg-[#F1F5F9] p-1 rounded-[10px] border border-[rgba(7,26,58,0.08)] flex items-center gap-0.5 w-full sm:w-auto">
+                                <button id="btn-pool-active" type="button" onclick="setFunnelPoolMode('active')" class="flex-1 sm:flex-initial h-8 px-2.5 sm:px-3 rounded-[7px] text-xs font-bold bg-white text-[#071a3a] shadow-sm inline-flex items-center justify-center whitespace-nowrap transition cursor-pointer">
                                     Funil Ativo (<span id="count-pool-active" class="tabular-nums">0</span>)
                                 </button>
-                                <button id="btn-pool-archived" type="button" onclick="setFunnelPoolMode('archived')" class="h-8 px-3 rounded-[7px] text-xs font-semibold text-slate-600 hover:text-[#071a3a] inline-flex items-center justify-center transition cursor-pointer">
+                                <button id="btn-pool-archived" type="button" onclick="setFunnelPoolMode('archived')" class="flex-1 sm:flex-initial h-8 px-2.5 sm:px-3 rounded-[7px] text-xs font-semibold text-slate-600 hover:text-[#071a3a] inline-flex items-center justify-center whitespace-nowrap transition cursor-pointer">
                                     Banco de Talentos (<span id="count-pool-archived" class="tabular-nums">0</span>)
                                 </button>
                             </div>
 
-                            <select id="funnel-sort-select" onchange="changeFunnelSort(this.value)" title="Ordenar candidatos" class="brand-input h-10 px-3 text-xs font-semibold cursor-pointer">
+                            <select id="funnel-sort-select" onchange="changeFunnelSort(this.value)" title="Ordenar candidatos" class="brand-input flex-1 sm:flex-initial min-w-[165px] h-10 px-3 text-xs font-semibold cursor-pointer">
                                 <option value="match">Ordenar: Maior Match (%)</option>
                                 <option value="scorecard">Ordenar: Maior Scorecard (★)</option>
                                 <option value="recent">Ordenar: Mais Recentes</option>
                             </select>
 
                             <div id="funnel-mode-switcher" class="bg-[#F1F5F9] p-1 rounded-[10px] border border-[rgba(7,26,58,0.08)] inline-flex items-center gap-0.5">
-                                <button id="btn-funnel-mode-kanban" type="button" onclick="setFunnelViewMode('kanban')" class="h-8 inline-flex items-center justify-center gap-1.5 px-3 rounded-[7px] text-xs font-bold bg-white text-[#071a3a] shadow-xs transition cursor-pointer">
+                                <button id="btn-funnel-mode-kanban" type="button" onclick="setFunnelViewMode('kanban')" class="h-8 inline-flex items-center justify-center gap-1.5 px-3 rounded-[7px] text-xs font-bold bg-white text-[#071a3a] shadow-sm transition cursor-pointer">
                                     <i data-lucide="columns-3" class="w-3.5 h-3.5 text-[#F57C00]"></i>
                                     <span>Kanban</span>
                                 </button>
@@ -1671,7 +1716,7 @@
                                 </button>
                             </div>
 
-                            <button id="btn-add-stage" type="button" onclick="openNewStageModal()" class="btn-brand-secondary h-10 px-3.5 text-xs cursor-pointer">
+                            <button id="btn-add-stage" type="button" onclick="openNewStageModal()" class="btn-brand-secondary flex-1 sm:flex-initial h-10 px-3.5 text-xs cursor-pointer">
                                 <i data-lucide="plus" class="w-3.5 h-3.5 text-[#F57C00]"></i>
                                 <span>Nova Etapa</span>
                             </button>
@@ -1693,8 +1738,8 @@
                         </button>
                     </div>
 
-                    <!-- Quadro Kanban -->
-                    <div id="kanban-board" class="flex gap-4 items-stretch overflow-x-auto pb-3"></div>
+                    <!-- Quadro Kanban (Grade Fluida sem Scroll Horizontal) -->
+                    <div id="kanban-board"></div>
 
                     <!-- Visão em Lista Paginada & Banco de Talentos -->
                     <div id="funnel-list-view" class="hidden space-y-4">
@@ -1733,13 +1778,13 @@
                 </div>
 
                 <!-- ==================== ABA 2: VAGAS ATIVAS ==================== -->
-                <div id="ats-content-jobs" class="hidden brand-card p-5 sm:p-7 space-y-5">
+                <div id="ats-content-jobs" class="hidden brand-card p-4 sm:p-6 space-y-5">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200/80">
-                        <div>
+                        <div class="min-w-0">
                             <h2 class="font-display-brand text-2xl sm:text-3xl font-bold text-[#071a3a]">Gestão de <span class="text-[#F57C00]">Vagas &amp; SLA</span></h2>
                             <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Monitore o prazo acordado de cada vaga, pause publicações ou atualize requisitos sem perder candidatos inscritos.</p>
                         </div>
-                        <button id="btn-jobs-panel-new" type="button" onclick="openNewJobModal()" class="btn-brand-primary h-10 px-4 text-xs self-start sm:self-auto cursor-pointer">
+                        <button id="btn-jobs-panel-new" type="button" onclick="openNewJobModal()" class="btn-brand-primary h-10 px-4 text-xs w-full sm:w-auto shrink-0 cursor-pointer">
                             <i data-lucide="plus" class="w-4 h-4"></i>
                             <span>Publicar Nova Vaga</span>
                         </button>
@@ -1764,7 +1809,7 @@
 
                 <!-- ==================== ABA 3: PEOPLE ANALYTICS (SVG PURO) ==================== -->
                 <div id="ats-content-analytics" class="hidden space-y-5">
-                    <div id="analytics-summary-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+                    <div id="analytics-summary-cards" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
 
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
                         <div class="lg:col-span-7 brand-card chart-card">
@@ -1817,13 +1862,13 @@
                 </div>
 
                 <!-- ==================== ABA 4: EMPRESAS ASSINANTES (B2B) ==================== -->
-                <div id="ats-content-companies" class="hidden brand-card p-5 sm:p-7 space-y-5">
+                <div id="ats-content-companies" class="hidden brand-card p-4 sm:p-6 space-y-5">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200/80">
-                        <div>
+                        <div class="min-w-0">
                             <h2 class="font-display-brand text-2xl sm:text-3xl font-bold text-[#071a3a]">Assinaturas <span class="text-[#F57C00]">Empresariais B2B</span></h2>
                             <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Empresas ativas na plataforma e solicitações recebidas pela página Para Empresas.</p>
                         </div>
-                        <button id="btn-ats-companies-new" type="button" onclick="openSuperAdminCompanyModal()" class="btn-brand-primary h-10 px-4 text-xs self-start sm:self-auto cursor-pointer">
+                        <button id="btn-ats-companies-new" type="button" onclick="openSuperAdminCompanyModal()" class="btn-brand-primary h-10 px-4 text-xs w-full sm:w-auto shrink-0 cursor-pointer">
                             <i data-lucide="plus" class="w-4 h-4"></i>
                             <span>Adicionar Empresa</span>
                         </button>
@@ -1837,18 +1882,19 @@
                         <button type="button" onclick="switchView('superadmin')" class="btn-brand-secondary h-8 px-3 text-xs shrink-0 cursor-pointer">Abrir Super Admin</button>
                     </div>
 
-                    <div id="ats-companies-kpis" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+                    <div id="ats-companies-kpis" class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4"></div>
 
                     <div class="table-shell">
                         <table class="w-full text-left border-collapse text-sm">
                             <thead>
                                 <tr class="border-b border-slate-200 text-[11px] uppercase tracking-wider">
-                                    <th class="py-3.5 pl-4 pr-4">Empresa &amp; CNPJ</th>
-                                    <th class="py-3.5 px-4">Responsável / Contato</th>
-                                    <th class="py-3.5 px-4">Plano &amp; Ciclo</th>
-                                    <th class="py-3.5 px-4 text-right">Mensalidade</th>
-                                    <th class="py-3.5 px-4 text-center">Status</th>
-                                    <th class="py-3.5 pl-4 pr-4 text-right">Ações</th>
+                                    <th class="py-3.5 pl-4 pr-3">Empresa &amp; CNPJ</th>
+                                    <th class="py-3.5 px-3">Responsável / Contato</th>
+                                    <th class="py-3.5 px-3">Plano &amp; Ciclo</th>
+                                    <th class="py-3.5 px-3 text-right">Mensalidade</th>
+                                    <th class="py-3.5 px-3 text-center">Vigência</th>
+                                    <th class="py-3.5 px-3 text-center">Status</th>
+                                    <th class="py-3.5 pl-3 pr-4 text-right">Ações</th>
                                 </tr>
                             </thead>
                             <tbody id="ats-companies-table-body" class="divide-y divide-slate-100"></tbody>
@@ -1857,13 +1903,13 @@
                 </div>
 
                 <!-- ==================== ABA 5: EQUIPE & ACESSOS ==================== -->
-                <div id="ats-content-users" class="hidden brand-card p-5 sm:p-7 space-y-5">
+                <div id="ats-content-users" class="hidden brand-card p-4 sm:p-6 space-y-5">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200/80">
-                        <div>
+                        <div class="min-w-0">
                             <h2 class="font-display-brand text-2xl sm:text-3xl font-bold text-[#071a3a]">Equipe &amp; <span class="text-[#F57C00]">Controle de Acessos</span></h2>
                             <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Governança de acessos para administradores de RH e colaboradores da empresa.</p>
                         </div>
-                        <button id="btn-users-panel-new" type="button" onclick="openNewUserModal()" class="btn-brand-primary h-10 px-4 text-xs self-start sm:self-auto cursor-pointer">
+                        <button id="btn-users-panel-new" type="button" onclick="openNewUserModal()" class="btn-brand-primary h-10 px-4 text-xs w-full sm:w-auto shrink-0 cursor-pointer">
                             <i data-lucide="user-plus" class="w-4 h-4"></i>
                             <span>Criar Login de Colaborador</span>
                         </button>
@@ -1898,11 +1944,11 @@
              VISÃO 4: PAINEL SUPER ADMIN (GESTÃO MULTIEMPRESA)
              ===================================================================== -->
         <section id="view-superadmin" class="hidden">
-            <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-10 space-y-6">
+            <div class="w-full max-w-[1600px] mx-auto px-3.5 sm:px-6 lg:px-8 py-6 sm:py-9 space-y-5 sm:space-y-6">
 
                 <!-- Cabeçalho Super Admin -->
-                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-                    <div>
+                <div class="flex flex-col md:flex-row md:items-start lg:items-end justify-between gap-4">
+                    <div class="min-w-0 flex-1">
                         <div class="flex flex-wrap items-center gap-2.5 mb-2">
                             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#071a3a] text-white text-[11px] font-bold tracking-wider uppercase">
                                 <i data-lucide="crown" class="w-3.5 h-3.5 text-[#ffab40]"></i>
@@ -1910,7 +1956,7 @@
                             </span>
                             <span class="eyebrow-v3 text-slate-500"><span class="syn">[</span> Multi-Tenant SaaS <span class="syn">]</span></span>
                         </div>
-                        <h1 class="font-display-brand text-3xl sm:text-4xl font-bold text-[#071a3a]">
+                        <h1 class="font-display-brand text-3xl sm:text-4xl font-bold text-[#071a3a] leading-tight">
                             Painel <span class="text-[#F57C00]">Super Admin</span>
                         </h1>
                         <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-[65ch]">
@@ -1918,12 +1964,12 @@
                         </p>
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-2.5">
-                        <button type="button" onclick="switchView('companies')" class="btn-brand-secondary h-10 px-4 text-xs cursor-pointer">
+                    <div class="flex items-center gap-2.5 shrink-0 w-full sm:w-auto">
+                        <button type="button" onclick="switchView('companies')" class="btn-brand-secondary flex-1 sm:flex-initial h-10 px-3.5 sm:px-4 text-xs cursor-pointer">
                             <i data-lucide="external-link" class="w-4 h-4 text-[#F57C00]"></i>
                             <span>Ver Página B2B</span>
                         </button>
-                        <button id="btn-superadmin-add-company" type="button" onclick="openSuperAdminCompanyModal()" class="btn-brand-primary h-10 px-5 text-xs cursor-pointer">
+                        <button id="btn-superadmin-add-company" type="button" onclick="openSuperAdminCompanyModal()" class="btn-brand-primary flex-1 sm:flex-initial h-10 px-4 sm:px-5 text-xs cursor-pointer">
                             <i data-lucide="building-2" class="w-4 h-4"></i>
                             <span>Adicionar Nova Empresa</span>
                         </button>
@@ -1950,10 +1996,10 @@
                 </div>
 
                 <!-- KPIs Globais Super Admin -->
-                <div id="superadmin-kpis" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+                <div id="superadmin-kpis" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
 
                 <!-- Tabela Principal de Empresas -->
-                <div class="brand-card p-5 sm:p-7 space-y-5">
+                <div class="brand-card p-4 sm:p-6 space-y-5">
                     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b border-slate-200/80">
                         <div>
                             <h2 class="font-display-brand text-2xl sm:text-3xl font-bold text-[#071a3a]">
@@ -1986,13 +2032,14 @@
                         <table class="w-full text-left border-collapse text-sm">
                             <thead>
                                 <tr class="border-b border-slate-200 text-[11px] uppercase tracking-wider">
-                                    <th class="py-3.5 pl-4 pr-4">Empresa &amp; CNPJ</th>
-                                    <th class="py-3.5 px-4">Responsável &amp; Contato</th>
-                                    <th class="py-3.5 px-4">Plano &amp; Origem</th>
-                                    <th class="py-3.5 px-4 text-center">Vagas / Acessos</th>
-                                    <th class="py-3.5 px-4 text-right">Mensalidade</th>
-                                    <th class="py-3.5 px-4 text-center">Status</th>
-                                    <th class="py-3.5 pl-4 pr-4 text-right">Ações</th>
+                                    <th class="py-3.5 pl-4 pr-3">Empresa &amp; CNPJ</th>
+                                    <th class="py-3.5 px-3">Responsável &amp; Contato</th>
+                                    <th class="py-3.5 px-3">Plano &amp; Origem</th>
+                                    <th class="py-3.5 px-3 text-center">Vagas / Acessos</th>
+                                    <th class="py-3.5 px-3 text-right">Mensalidade</th>
+                                    <th class="py-3.5 px-3 text-center">Vigência</th>
+                                    <th class="py-3.5 px-3 text-center">Status</th>
+                                    <th class="py-3.5 pl-3 pr-4 text-right">Ações</th>
                                 </tr>
                             </thead>
                             <tbody id="superadmin-companies-table-body" class="divide-y divide-slate-100"></tbody>
@@ -2001,7 +2048,7 @@
                 </div>
 
                 <!-- Acessos Administrativos por Empresa -->
-                <div class="brand-card p-5 sm:p-7 space-y-4">
+                <div class="brand-card p-4 sm:p-6 space-y-4">
                     <div class="pb-3.5 border-b border-slate-200/80">
                         <h2 class="font-display-brand text-2xl sm:text-3xl font-bold text-[#071a3a]">
                             Acessos <span class="text-[#F57C00]">Multiempresa</span>
@@ -2066,12 +2113,12 @@
     <!-- =========================================================================
          MODAL 1: DETALHES DA VAGA E FORMULÁRIO DE CANDIDATURA (VISÃO CANDIDATO)
          ========================================================================= -->
-    <div id="modal-job-details" role="dialog" aria-modal="true" aria-labelledby="modal-job-title" class="app-modal fixed inset-0 z-50 hidden overflow-y-auto p-4 sm:py-8">
+    <div id="modal-job-details" role="dialog" aria-modal="true" aria-labelledby="modal-job-title" class="app-modal fixed inset-0 z-50 hidden overflow-y-auto p-2.5 sm:p-4 sm:py-8">
         <div class="min-h-full flex items-center justify-center">
-            <div class="modal-dialog-card modal-panel-enter bg-white max-w-3xl w-full max-h-[90vh] overflow-y-auto relative">
+            <div class="modal-dialog-card modal-panel-enter bg-white max-w-3xl w-full max-h-[92vh] sm:max-h-[90vh] overflow-y-auto relative">
 
                 <!-- Cabeçalho Sticky Glass -->
-                <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-md px-6 sm:px-7 py-5 border-b border-slate-200/80 flex items-start justify-between gap-4">
+                <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-md px-4 sm:px-7 py-4 sm:py-5 border-b border-slate-200/80 flex items-start justify-between gap-3 sm:gap-4">
                     <div class="min-w-0 flex-1">
                         <div class="flex flex-wrap items-center gap-2 mb-2">
                             <span id="modal-job-dept" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-orange-50 text-[#9a3d00] border border-orange-200">Departamento</span>
@@ -2091,7 +2138,7 @@
                     </button>
                 </div>
 
-                <div class="p-6 sm:p-7 space-y-6">
+                <div class="p-4 sm:p-7 space-y-6">
                     <!-- Seção: Descrição da Vaga -->
                     <div id="job-description-section" class="space-y-6">
                         <div>
@@ -2118,7 +2165,7 @@
                     </div>
 
                     <!-- Seção: Formulário de Candidatura Digital -->
-                    <form id="job-application-form" onsubmit="submitApplication(event)" class="hidden space-y-5 bg-[#F8FAFC] p-5 sm:p-6 rounded-[16px] border border-slate-200/80">
+                    <form id="job-application-form" onsubmit="submitApplication(event)" class="hidden space-y-4 sm:space-y-5 bg-[#F8FAFC] p-3.5 sm:p-6 rounded-[16px] border border-slate-200/80">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-orange-50/90 border border-orange-200 rounded-[12px] px-4 py-3">
                             <div>
                                 <p class="text-xs font-bold text-[#9a3d00]">Preenchimento Rápido de Demonstração</p>
@@ -2236,10 +2283,10 @@
     <!-- =========================================================================
          MODAL 2: CADASTRAR OU EDITAR VAGA (VISÃO RECRUTADOR / ADMIN)
          ========================================================================= -->
-    <div id="modal-new-job" role="dialog" aria-modal="true" aria-labelledby="modal-job-form-heading" class="app-modal fixed inset-0 z-50 hidden overflow-y-auto p-4 sm:py-8">
+    <div id="modal-new-job" role="dialog" aria-modal="true" aria-labelledby="modal-job-form-heading" class="app-modal fixed inset-0 z-50 hidden overflow-y-auto p-2.5 sm:p-4 sm:py-8">
         <div class="min-h-full flex items-center justify-center">
-            <div class="modal-dialog-card modal-panel-enter bg-white max-w-2xl w-full max-h-[90vh] overflow-y-auto">
-                <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-md px-6 py-4 border-b border-slate-200/80 flex items-center justify-between gap-3">
+            <div class="modal-dialog-card modal-panel-enter bg-white max-w-2xl w-full max-h-[92vh] sm:max-h-[90vh] overflow-y-auto">
+                <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-md px-4 sm:px-6 py-4 border-b border-slate-200/80 flex items-center justify-between gap-3">
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="icon-box-v3">
                             <i data-lucide="briefcase-business" class="w-5 h-5"></i>
@@ -2254,7 +2301,7 @@
                     </button>
                 </div>
 
-                <form id="form-new-job" onsubmit="saveJobForm(event)" class="p-6 space-y-4">
+                <form id="form-new-job" onsubmit="saveJobForm(event)" class="p-4 sm:p-6 space-y-4">
                     <p class="form-section-title"><span class="syn">[</span> Identificação da vaga <span class="syn">]</span></p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
@@ -2346,12 +2393,12 @@
     <!-- =========================================================================
          MODAL 3: PERFIL DO CANDIDATO (CURRÍCULO, SCORECARD, ENTREVISTA & COMUNICAÇÃO)
          ========================================================================= -->
-    <div id="modal-candidate-profile" role="dialog" aria-modal="true" aria-labelledby="cand-modal-name" class="app-modal fixed inset-0 z-50 hidden overflow-y-auto p-4 sm:py-8">
+    <div id="modal-candidate-profile" role="dialog" aria-modal="true" aria-labelledby="cand-modal-name" class="app-modal fixed inset-0 z-50 hidden overflow-y-auto p-2.5 sm:p-4 sm:py-8">
         <div class="min-h-full flex items-center justify-center">
-            <div class="modal-dialog-card modal-panel-enter bg-white max-w-3xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="modal-dialog-card modal-panel-enter bg-white max-w-3xl w-full max-h-[92vh] sm:max-h-[90vh] overflow-y-auto">
 
                 <!-- Cabeçalho Sticky -->
-                <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-md px-6 py-4 flex items-center justify-between gap-3 border-b border-slate-200/80">
+                <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-md px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-3 border-b border-slate-200/80">
                     <div class="flex items-center gap-3.5 min-w-0">
                         <div id="cand-modal-avatar" class="w-12 h-12 rounded-xl bg-gradient-to-br from-[#0d2d5e] to-[#071a3a] text-[#ffab40] font-display-brand font-extrabold text-xl flex items-center justify-center shrink-0 shadow-sm">MC</div>
                         <div class="min-w-0">
@@ -2374,7 +2421,7 @@
                     </div>
                 </div>
 
-                <div class="p-6 space-y-5">
+                <div class="p-4 sm:p-6 space-y-5">
                     <!-- Resumo Topo -->
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                         <div class="metric-tile">
@@ -2418,7 +2465,7 @@
 
                     <!-- Abas Internas do Perfil -->
                     <div class="bg-[#F1F5F9] p-1 rounded-[10px] border border-[rgba(7,26,58,0.08)] flex flex-wrap items-center gap-1 no-print">
-                        <button id="cand-tab-btn-cv" type="button" onclick="switchCandidateModalTab('cv')" class="flex-1 sm:flex-initial min-h-[34px] px-3.5 py-1.5 rounded-[7px] text-xs font-bold bg-[#F57C00] text-[#071a3a] shadow-xs inline-flex items-center justify-center cursor-pointer">
+                        <button id="cand-tab-btn-cv" type="button" onclick="switchCandidateModalTab('cv')" class="flex-1 sm:flex-initial min-h-[34px] px-3.5 py-1.5 rounded-[7px] text-xs font-bold bg-[#F57C00] text-[#071a3a] shadow-sm inline-flex items-center justify-center cursor-pointer">
                             Currículo &amp; Notas
                         </button>
                         <button id="cand-tab-btn-eval" type="button" onclick="switchCandidateModalTab('eval')" class="flex-1 sm:flex-initial min-h-[34px] px-3.5 py-1.5 rounded-[7px] text-xs font-semibold text-slate-600 hover:text-[#071a3a] inline-flex items-center justify-center cursor-pointer">
@@ -2555,7 +2602,7 @@
                                     <i data-lucide="mail" class="w-3.5 h-3.5 text-[#0d2d5e]"></i>
                                     <span>Abrir E-mail</span>
                                 </button>
-                                <button type="button" onclick="sendCommViaWhatsApp()" class="h-9 px-4 rounded-[8px] bg-[#27AE60] hover:bg-[#219653] text-white text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer shadow-xs">
+                                <button type="button" onclick="sendCommViaWhatsApp()" class="h-9 px-4 rounded-[8px] bg-[#27AE60] hover:bg-[#219653] text-white text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer shadow-sm">
                                     <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
                                     <span>Enviar no WhatsApp</span>
                                 </button>
@@ -2609,10 +2656,10 @@
     <!-- =========================================================================
          MODAL 4: CRIAR NOVO LOGIN DE COLABORADOR (ADMIN RH)
          ========================================================================= -->
-    <div id="modal-new-user" role="dialog" aria-modal="true" aria-labelledby="modal-new-user-title" class="app-modal fixed inset-0 z-50 hidden overflow-y-auto p-4 sm:py-8">
+    <div id="modal-new-user" role="dialog" aria-modal="true" aria-labelledby="modal-new-user-title" class="app-modal fixed inset-0 z-50 hidden overflow-y-auto p-2.5 sm:p-4 sm:py-8">
         <div class="min-h-full flex items-center justify-center">
-            <div class="modal-dialog-card modal-panel-enter bg-white max-w-lg w-full max-h-[90vh] overflow-y-auto">
-                <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-md px-6 py-4 border-b border-slate-200/80 flex items-center justify-between gap-3">
+            <div class="modal-dialog-card modal-panel-enter bg-white max-w-lg w-full max-h-[92vh] sm:max-h-[90vh] overflow-y-auto">
+                <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-md px-4 sm:px-6 py-4 border-b border-slate-200/80 flex items-center justify-between gap-3">
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="icon-box-v3">
                             <i data-lucide="user-plus" class="w-5 h-5"></i>
@@ -2627,7 +2674,7 @@
                     </button>
                 </div>
 
-                <form id="form-new-user" onsubmit="createStaffUser(event)" class="p-6 space-y-4">
+                <form id="form-new-user" onsubmit="createStaffUser(event)" class="p-4 sm:p-6 space-y-4">
                     <div>
                         <label for="new-user-name" class="block text-xs font-semibold text-slate-700 mb-1.5">Nome Completo do Funcionário *</label>
                         <input type="text" id="new-user-name" required oninput="updateNewUserUsername()" placeholder="Ex: Fernanda Gusmão" class="brand-input w-full h-10 px-3.5 text-sm">
@@ -2709,7 +2756,7 @@
                     </button>
                 </div>
 
-                <div class="p-6 space-y-5">
+                <div class="p-4 sm:p-6 space-y-5">
                     <form onsubmit="handleEmployeeLogin(event)" class="space-y-4">
                         <div>
                             <label for="login-staff-email" class="block text-xs font-semibold text-slate-700 mb-1.5">Usuário ou E-mail Corporativo</label>
@@ -2887,10 +2934,10 @@
     <!-- =========================================================================
          MODAL 7B: ADESÃO / ASSINATURA PARA EMPRESAS (B2B)
          ========================================================================= -->
-    <div id="modal-company-subscription" role="dialog" aria-modal="true" aria-labelledby="modal-comp-sub-title" class="app-modal fixed inset-0 z-50 hidden overflow-y-auto p-4 sm:py-8">
+    <div id="modal-company-subscription" role="dialog" aria-modal="true" aria-labelledby="modal-comp-sub-title" class="app-modal fixed inset-0 z-50 hidden overflow-y-auto p-2.5 sm:p-4 sm:py-8">
         <div class="min-h-full flex items-center justify-center">
-            <div class="modal-dialog-card modal-panel-enter bg-white max-w-2xl w-full max-h-[90vh] overflow-y-auto">
-                <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-md px-6 py-4 border-b border-slate-200/80 flex items-center justify-between gap-3">
+            <div class="modal-dialog-card modal-panel-enter bg-white max-w-2xl w-full max-h-[92vh] sm:max-h-[90vh] overflow-y-auto">
+                <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-md px-4 sm:px-6 py-4 border-b border-slate-200/80 flex items-center justify-between gap-3">
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="icon-box-v3">
                             <i data-lucide="building-2" class="w-5 h-5"></i>
@@ -2905,7 +2952,7 @@
                     </button>
                 </div>
 
-                <form id="form-company-subscription" onsubmit="submitCompanySubscription(event)" class="p-6 space-y-4">
+                <form id="form-company-subscription" onsubmit="submitCompanySubscription(event)" class="p-4 sm:p-6 space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-orange-50/90 border border-orange-200 rounded-[12px] px-4 py-3">
                         <div>
                             <p class="text-xs font-bold text-[#9a3d00]">Demonstração B2B Rápida</p>
@@ -3004,10 +3051,10 @@
     <!-- =========================================================================
          MODAL 7C: ADICIONAR / EDITAR EMPRESA (EXCLUSIVO SUPER ADMIN)
          ========================================================================= -->
-    <div id="modal-superadmin-company" role="dialog" aria-modal="true" aria-labelledby="modal-sa-comp-title" class="app-modal fixed inset-0 z-50 hidden overflow-y-auto p-4 sm:py-8">
+    <div id="modal-superadmin-company" role="dialog" aria-modal="true" aria-labelledby="modal-sa-comp-title" class="app-modal fixed inset-0 z-50 hidden overflow-y-auto p-2.5 sm:p-4 sm:py-8">
         <div class="min-h-full flex items-center justify-center">
-            <div class="modal-dialog-card modal-panel-enter bg-white max-w-2xl w-full max-h-[90vh] overflow-y-auto">
-                <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-md px-6 py-4 border-b border-slate-200/80 flex items-center justify-between gap-3">
+            <div class="modal-dialog-card modal-panel-enter bg-white max-w-2xl w-full max-h-[92vh] sm:max-h-[90vh] overflow-y-auto">
+                <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-md px-4 sm:px-6 py-4 border-b border-slate-200/80 flex items-center justify-between gap-3">
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="w-11 h-11 rounded-[10px] bg-[#071a3a] text-[#ffab40] flex items-center justify-center shrink-0">
                             <i data-lucide="crown" class="w-5 h-5"></i>
@@ -3022,7 +3069,7 @@
                     </button>
                 </div>
 
-                <form id="form-superadmin-company" onsubmit="saveSuperAdminCompany(event)" class="p-6 space-y-4">
+                <form id="form-superadmin-company" onsubmit="saveSuperAdminCompany(event)" class="p-4 sm:p-6 space-y-4">
                     <div id="sa-comp-demo-shortcut" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-orange-50/90 border border-orange-200 rounded-[12px] px-4 py-3">
                         <div>
                             <p class="text-xs font-bold text-[#9a3d00]">Atalho de Apresentação (Super Admin)</p>
@@ -3085,7 +3132,7 @@
                         </div>
                         <div>
                             <label for="sa-comp-cycle" class="block text-xs font-semibold text-slate-700 mb-1.5">Ciclo *</label>
-                            <select id="sa-comp-cycle" required class="brand-input w-full h-10 px-3 text-sm font-semibold">
+                            <select id="sa-comp-cycle" onchange="syncSuperAdminDefaultExpiry()" required class="brand-input w-full h-10 px-3 text-sm font-semibold">
                                 <option value="monthly">Mensal</option>
                                 <option value="annual">Anual (20% OFF)</option>
                             </select>
@@ -3098,12 +3145,22 @@
                         </div>
                         <div>
                             <label for="sa-comp-status" class="block text-xs font-semibold text-slate-700 mb-1.5">Status *</label>
-                            <select id="sa-comp-status" required class="brand-input w-full h-10 px-3 text-sm font-semibold">
+                            <select id="sa-comp-status" onchange="syncSuperAdminDefaultExpiry()" required class="brand-input w-full h-10 px-3 text-sm font-semibold">
                                 <option value="Ativa">Ativa</option>
                                 <option value="Pendente">Pendente</option>
                                 <option value="Suspensa">Suspensa</option>
                             </select>
                         </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
+                        <div>
+                            <label for="sa-comp-expires" class="block text-xs font-semibold text-slate-700 mb-1.5">Vencimento da Assinatura</label>
+                            <input type="date" id="sa-comp-expires" oninput="this.dataset.manual='1'" class="brand-input w-full h-10 px-3.5 text-sm tabular-nums">
+                        </div>
+                        <p class="text-[11px] text-slate-500 leading-relaxed pb-1">
+                            Se deixado em branco ao ativar, o sistema calcula automaticamente <strong>+30 dias</strong> (Mensal) ou <strong>+365 dias</strong> (Anual).
+                        </p>
                     </div>
 
                     <div id="sa-comp-create-admin-wrap" class="p-3.5 rounded-[12px] bg-[#F8FAFC] border border-slate-200/80">
@@ -3692,7 +3749,8 @@
                         status: 'Ativa',
                         isPrimary: true,
                         origin: 'Cadastro Super Admin',
-                        createdAt: '01/01/2026'
+                        createdAt: '01/01/2026',
+                        subscriptionEndsAt: addDaysToIsoDate(new Date(), 285)
                     },
                     {
                         id: 'comp-sub-1',
@@ -3710,7 +3768,8 @@
                         status: 'Ativa',
                         isPrimary: false,
                         origin: 'Aquisição Portal',
-                        createdAt: '25/11/2026'
+                        createdAt: '25/11/2026',
+                        subscriptionEndsAt: addDaysToIsoDate(new Date(), 19)
                     },
                     {
                         id: 'comp-sub-2',
@@ -3728,7 +3787,8 @@
                         status: 'Ativa',
                         isPrimary: false,
                         origin: 'Aquisição Portal',
-                        createdAt: '29/11/2026'
+                        createdAt: '29/11/2026',
+                        subscriptionEndsAt: addDaysToIsoDate(new Date(), 5)
                     }
                 ]
             };
@@ -3793,6 +3853,7 @@
                     if (!parsed.staffUsers.some(u => u.role === 'Super Admin')) {
                         parsed.staffUsers.unshift(defaults.staffUsers[0]);
                     }
+                    let backfilledExpiry = false;
                     parsed.companySubscriptions.forEach(c => {
                         if (c.origin === 'Empresa Base (Fran)') c.origin = 'Cadastro Super Admin';
                         c.paymentMethod = 'PIX';
@@ -3803,6 +3864,11 @@
                             c.monthlyValue = c.cycle === 'annual' ? 279 : 349;
                         } else if (c.planId === 'profissional' && (c.monthlyValue === 349 || c.monthlyValue === 279 || c.monthlyValue === 690 || c.monthlyValue === 552)) {
                             c.monthlyValue = c.cycle === 'annual' ? 519 : 649;
+                        }
+                        if (c.status === 'Ativa' && !c.subscriptionEndsAt) {
+                            const seedDays = c.id === 'comp-fran' ? 285 : (c.id === 'comp-sub-1' ? 19 : (c.id === 'comp-sub-2' ? 5 : getCycleDurationDays(c.cycle)));
+                            c.subscriptionEndsAt = addDaysToIsoDate(new Date(), seedDays);
+                            backfilledExpiry = true;
                         }
                     });
                     parsed.staffUsers.forEach(u => {
@@ -3817,6 +3883,7 @@
                     });
                     parsed.schemaVersion = SCHEMA_VERSION;
                     appState = parsed;
+                    if (backfilledExpiry) saveState();
                 } else {
                     appState = createDefaultState();
                     saveState();
@@ -4148,6 +4215,109 @@
             refreshAtsViews();
         }
 
+        function renderAtsSubscriptionClientNotice(user, superAdmin) {
+            const validityPill = document.getElementById('ats-subscription-validity-pill');
+            const expiryBanner = document.getElementById('ats-subscription-expiry-banner');
+            if (!validityPill || !expiryBanner) return;
+
+            const saFilter = superAdmin ? getSuperAdminCompanyFilter() : null;
+            const targetCompId = superAdmin
+                ? (saFilter && saFilter !== 'all' ? saFilter : null)
+                : (user?.companyId || 'comp-fran');
+
+            const comp = targetCompId ? getCompanyById(targetCompId) : null;
+            if (!comp) {
+                validityPill.classList.add('hidden');
+                expiryBanner.classList.add('hidden');
+                expiryBanner.innerHTML = '';
+                return;
+            }
+
+            const plan = COMPANY_PLANS[comp.planId] || COMPANY_PLANS.profissional;
+            const days = getSubscriptionRemainingDays(comp.subscriptionEndsAt);
+            const dateBr = formatIsoDateBr(comp.subscriptionEndsAt);
+            validityPill.classList.remove('hidden');
+
+            if (comp.status === 'Suspensa') {
+                validityPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tabular-nums bg-rose-50 border border-rose-200 text-rose-700';
+                validityPill.innerHTML = `<i data-lucide="pause-circle" class="w-3.5 h-3.5"></i><span>Assinatura suspensa</span>`;
+                expiryBanner.className = 'p-4 rounded-[12px] bg-rose-50 border border-rose-200 text-xs text-rose-900 flex items-start sm:items-center justify-between gap-3';
+                expiryBanner.innerHTML = `
+                    <div class="flex items-start sm:items-center gap-2.5">
+                        <i data-lucide="alert-octagon" class="w-4 h-4 text-rose-600 shrink-0 mt-0.5 sm:mt-0"></i>
+                        <span>A assinatura de <strong>${escapeHtml(comp.companyName)}</strong> (${escapeHtml(plan.name)}) está <strong>suspensa</strong>. Regularize o pagamento via PIX com a administração para reativar suas vagas no portal.</span>
+                    </div>
+                `;
+                refreshIcons(validityPill);
+                refreshIcons(expiryBanner);
+                return;
+            }
+
+            if (comp.status === 'Pendente') {
+                validityPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tabular-nums bg-amber-50 border border-amber-200 text-[#9a3d00]';
+                validityPill.innerHTML = `<i data-lucide="hourglass" class="w-3.5 h-3.5 text-[#F57C00]"></i><span>Aguardando ativação</span>`;
+                expiryBanner.className = 'p-4 rounded-[12px] bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start sm:items-center justify-between gap-3';
+                expiryBanner.innerHTML = `
+                    <div class="flex items-start sm:items-center gap-2.5">
+                        <i data-lucide="clock" class="w-4 h-4 text-[#F57C00] shrink-0 mt-0.5 sm:mt-0"></i>
+                        <span>Assinatura de <strong>${escapeHtml(comp.companyName)}</strong> (${escapeHtml(plan.name)}) aguardando confirmação do PIX. O prazo de vigência iniciará assim que for ativada.</span>
+                    </div>
+                `;
+                refreshIcons(validityPill);
+                refreshIcons(expiryBanner);
+                return;
+            }
+
+            if (days === null) {
+                validityPill.classList.add('hidden');
+                expiryBanner.classList.add('hidden');
+                expiryBanner.innerHTML = '';
+                return;
+            }
+
+            if (days < 0) {
+                const abs = Math.abs(days);
+                validityPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tabular-nums bg-rose-50 border border-rose-200 text-rose-700';
+                validityPill.innerHTML = `<i data-lucide="alert-octagon" class="w-3.5 h-3.5"></i><span>Pagamento vencido há ${abs} ${abs === 1 ? 'dia' : 'dias'} (${dateBr})</span>`;
+                expiryBanner.className = 'p-4 rounded-[12px] bg-rose-50 border border-rose-200 text-xs text-rose-900 flex items-start sm:items-center justify-between gap-3';
+                expiryBanner.innerHTML = `
+                    <div class="flex items-start sm:items-center gap-2.5">
+                        <i data-lucide="alert-octagon" class="w-4 h-4 text-rose-600 shrink-0 mt-0.5 sm:mt-0"></i>
+                        <span>O pagamento do seu <strong>${escapeHtml(plan.name)}</strong> venceu há <strong>${abs} ${abs === 1 ? 'dia' : 'dias'}</strong> (${dateBr}). Envie o comprovante PIX para a administração e evite a suspensão das suas vagas no portal.</span>
+                    </div>
+                `;
+            } else if (days === 0) {
+                validityPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tabular-nums bg-amber-50 border border-amber-300 text-[#9a3d00]';
+                validityPill.innerHTML = `<span class="w-2 h-2 rounded-full bg-[#F57C00] animate-brand-pulse"></span><span>Renovação vence hoje (${dateBr})</span>`;
+                expiryBanner.className = 'p-4 rounded-[12px] bg-amber-50 border border-amber-300 text-xs text-amber-950 flex items-start sm:items-center justify-between gap-3';
+                expiryBanner.innerHTML = `
+                    <div class="flex items-start sm:items-center gap-2.5">
+                        <i data-lucide="clock" class="w-4 h-4 text-[#F57C00] shrink-0 mt-0.5 sm:mt-0"></i>
+                        <span>Sua assinatura do <strong>${escapeHtml(plan.name)}</strong> <strong>vence hoje (${dateBr})</strong>. Realize a renovação via PIX com o suporte comercial para manter suas vagas ativas sem interrupção.</span>
+                    </div>
+                `;
+            } else if (days <= 7) {
+                const labelDias = days === 1 ? 'Falta 1 dia para renovar' : `Faltam ${days} dias para renovar`;
+                validityPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tabular-nums bg-amber-50 border border-amber-200 text-[#9a3d00]';
+                validityPill.innerHTML = `<i data-lucide="clock" class="w-3.5 h-3.5 text-[#F57C00]"></i><span>${labelDias} · Vence ${dateBr}</span>`;
+                expiryBanner.className = 'p-4 rounded-[12px] bg-amber-50/90 border border-amber-200 text-xs text-amber-950 flex items-start sm:items-center justify-between gap-3';
+                expiryBanner.innerHTML = `
+                    <div class="flex items-start sm:items-center gap-2.5">
+                        <i data-lucide="bell-ring" class="w-4 h-4 text-[#F57C00] shrink-0 mt-0.5 sm:mt-0"></i>
+                        <span><strong>Aviso de Renovação:</strong> ${days === 1 ? 'falta <strong>1 dia</strong>' : `faltam <strong>${days} dias</strong>`} para o vencimento da sua assinatura (${escapeHtml(plan.name)} · vence em <strong>${dateBr}</strong>). Programe o PIX para manter suas vagas no ar continuamente.</span>
+                    </div>
+                `;
+            } else {
+                validityPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tabular-nums bg-emerald-50 border border-emerald-200 text-[#15803d]';
+                validityPill.innerHTML = `<i data-lucide="calendar-check" class="w-3.5 h-3.5 text-[#27AE60]"></i><span>Faltam ${days} dias para renovar · Vence ${dateBr}</span>`;
+                expiryBanner.classList.add('hidden');
+                expiryBanner.innerHTML = '';
+            }
+
+            refreshIcons(validityPill);
+            if (!expiryBanner.classList.contains('hidden')) refreshIcons(expiryBanner);
+        }
+
         function getScopedJobs() {
             const user = getCurrentStaffUser();
             if (!user) return [];
@@ -4243,6 +4413,8 @@
                     planPill.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-orange-50 border border-orange-200 text-[#9a3d00]';
                 }
             }
+
+            renderAtsSubscriptionClientNotice(user, superAdmin);
 
             const limits = getEffectivePlanLimits();
             const btnArc = document.getElementById('btn-pool-archived');
@@ -4356,9 +4528,9 @@
                 superadmin: { section: document.getElementById('view-superadmin'), btn: document.getElementById('btn-view-superadmin') }
             };
 
-            const activeBtnCls = 'flex-1 sm:flex-initial min-h-[36px] flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-[7px] text-[13px] font-bold transition-all duration-150 bg-[#F57C00] text-[#071a3a] shadow-sm cursor-pointer';
-            const activeSuperBtnCls = 'flex-1 sm:flex-initial min-h-[36px] flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-[7px] text-[13px] font-bold transition-all duration-150 bg-[#071a3a] text-white shadow-sm cursor-pointer';
-            const inactiveBtnCls = 'flex-1 sm:flex-initial min-h-[36px] flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-[7px] text-[13px] font-semibold transition-all duration-150 text-[#334155] hover:text-[#071a3a] cursor-pointer';
+            const activeBtnCls = 'flex-1 min-w-[132px] sm:min-w-0 sm:flex-initial min-h-[36px] flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-[7px] text-xs sm:text-[13px] font-bold transition-all duration-150 bg-[#F57C00] text-[#071a3a] shadow-sm whitespace-nowrap cursor-pointer';
+            const activeSuperBtnCls = 'flex-1 min-w-[132px] sm:min-w-0 sm:flex-initial min-h-[36px] flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-[7px] text-xs sm:text-[13px] font-bold transition-all duration-150 bg-[#071a3a] text-white shadow-sm whitespace-nowrap cursor-pointer';
+            const inactiveBtnCls = 'flex-1 min-w-[132px] sm:min-w-0 sm:flex-initial min-h-[36px] flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-[7px] text-xs sm:text-[13px] font-semibold transition-all duration-150 text-[#334155] hover:text-[#071a3a] whitespace-nowrap cursor-pointer';
 
             Object.entries(viewsMap).forEach(([key, item]) => {
                 if (!item.section || !item.btn) return;
@@ -4396,10 +4568,10 @@
                 if (!btn || !content) return;
 
                 if (t === tab) {
-                    btn.className = 'h-9 px-4 rounded-[7px] text-xs font-bold bg-[#F57C00] text-[#071a3a] shadow-sm flex items-center gap-2 transition cursor-pointer';
+                    btn.className = 'flex-1 sm:flex-initial justify-center h-9 px-3 sm:px-4 rounded-[7px] text-xs font-bold bg-[#F57C00] text-[#071a3a] shadow-sm flex items-center gap-1.5 sm:gap-2 whitespace-nowrap transition cursor-pointer';
                     content.classList.remove('hidden');
                 } else {
-                    btn.className = 'h-9 px-4 rounded-[7px] text-xs font-semibold text-slate-600 hover:text-[#071a3a] flex items-center gap-2 transition cursor-pointer';
+                    btn.className = 'flex-1 sm:flex-initial justify-center h-9 px-3 sm:px-4 rounded-[7px] text-xs font-semibold text-slate-600 hover:text-[#071a3a] flex items-center gap-1.5 sm:gap-2 whitespace-nowrap transition cursor-pointer';
                     content.classList.add('hidden');
                 }
             });
@@ -5200,12 +5372,12 @@ ${canDeleteJobs ? `
             const modeSwitcher = document.getElementById('funnel-mode-switcher');
 
             if (mode === 'active') {
-                btnAct.className = 'h-8 px-3 rounded-[7px] text-xs font-bold bg-white text-[#071a3a] shadow-xs inline-flex items-center justify-center transition cursor-pointer';
-                btnArc.className = 'h-8 px-3 rounded-[7px] text-xs font-semibold text-slate-600 hover:text-[#071a3a] inline-flex items-center justify-center transition cursor-pointer';
+                btnAct.className = 'flex-1 sm:flex-initial h-8 px-2.5 sm:px-3 rounded-[7px] text-xs font-bold bg-white text-[#071a3a] shadow-sm inline-flex items-center justify-center whitespace-nowrap transition cursor-pointer';
+                btnArc.className = 'flex-1 sm:flex-initial h-8 px-2.5 sm:px-3 rounded-[7px] text-xs font-semibold text-slate-600 hover:text-[#071a3a] inline-flex items-center justify-center whitespace-nowrap transition cursor-pointer';
                 modeSwitcher?.classList.remove('hidden');
             } else {
-                btnArc.className = 'h-8 px-3 rounded-[7px] text-xs font-bold bg-white text-[#071a3a] shadow-xs inline-flex items-center justify-center transition cursor-pointer';
-                btnAct.className = 'h-8 px-3 rounded-[7px] text-xs font-semibold text-slate-600 hover:text-[#071a3a] inline-flex items-center justify-center transition cursor-pointer';
+                btnArc.className = 'flex-1 sm:flex-initial h-8 px-2.5 sm:px-3 rounded-[7px] text-xs font-bold bg-white text-[#071a3a] shadow-sm inline-flex items-center justify-center whitespace-nowrap transition cursor-pointer';
+                btnAct.className = 'flex-1 sm:flex-initial h-8 px-2.5 sm:px-3 rounded-[7px] text-xs font-semibold text-slate-600 hover:text-[#071a3a] inline-flex items-center justify-center whitespace-nowrap transition cursor-pointer';
                 setFunnelViewMode('list', false);
                 modeSwitcher?.classList.add('hidden');
             }
@@ -5228,12 +5400,12 @@ ${canDeleteJobs ? `
             if (mode === 'kanban') {
                 kanbanBoard?.classList.remove('hidden');
                 listView?.classList.add('hidden');
-                if (btnKanban) btnKanban.className = 'h-8 inline-flex items-center justify-center gap-1.5 px-3 rounded-[7px] text-xs font-bold bg-white text-[#071a3a] shadow-xs transition cursor-pointer';
+                if (btnKanban) btnKanban.className = 'h-8 inline-flex items-center justify-center gap-1.5 px-3 rounded-[7px] text-xs font-bold bg-white text-[#071a3a] shadow-sm transition cursor-pointer';
                 if (btnList) btnList.className = 'h-8 inline-flex items-center justify-center gap-1.5 px-3 rounded-[7px] text-xs font-semibold text-slate-600 hover:text-[#071a3a] transition cursor-pointer';
             } else {
                 kanbanBoard?.classList.add('hidden');
                 listView?.classList.remove('hidden');
-                if (btnList) btnList.className = 'h-8 inline-flex items-center justify-center gap-1.5 px-3 rounded-[7px] text-xs font-bold bg-white text-[#071a3a] shadow-xs transition cursor-pointer';
+                if (btnList) btnList.className = 'h-8 inline-flex items-center justify-center gap-1.5 px-3 rounded-[7px] text-xs font-bold bg-white text-[#071a3a] shadow-sm transition cursor-pointer';
                 if (btnKanban) btnKanban.className = 'h-8 inline-flex items-center justify-center gap-1.5 px-3 rounded-[7px] text-xs font-semibold text-slate-600 hover:text-[#071a3a] transition cursor-pointer';
             }
 
@@ -5282,7 +5454,8 @@ ${canDeleteJobs ? `
             }
 
             const stageCount = appState.pipelineStages.length;
-            board.className = `flex gap-4 items-stretch overflow-x-auto pb-3 ${!isKanbanVisible ? 'hidden' : ''}`;
+            board.style.setProperty('--stage-cols', String(Math.min(Math.max(1, stageCount), 7)));
+            board.className = isKanbanVisible ? '' : 'hidden';
 
             board.innerHTML = appState.pipelineStages.map((stage, stageIdx) => {
                 const stageCandidates = filteredCandidates.filter(c => c.stage === stage.id);
@@ -5291,9 +5464,9 @@ ${canDeleteJobs ? `
                 const hiddenCount = stageCandidates.length - visibleCandidates.length;
 
                 const cardsHtml = visibleCandidates.length === 0
-                    ? `<div class="border border-dashed border-slate-300/80 rounded-xl py-10 px-3 text-center text-xs text-slate-500 bg-white/60 flex flex-col items-center gap-2">
+                    ? `<div class="border border-dashed border-slate-300/80 rounded-xl py-7 lg:py-8 px-2.5 text-center text-[11.5px] text-slate-500 bg-white/60 flex flex-col items-center gap-1.5">
                            <i data-lucide="mouse-pointer-click" class="w-4 h-4 text-slate-400"></i>
-                           <span>Arraste candidatos para "${escapeHtml(stage.label)}"</span>
+                           <span class="leading-snug">Arraste candidatos para "${escapeHtml(stage.label)}"</span>
                        </div>`
                     : visibleCandidates.map(cand => {
                         const job = appState.jobs.find(j => j.id === cand.jobId);
@@ -5308,78 +5481,78 @@ ${canDeleteJobs ? `
                                  data-action="open-candidate"
                                  data-cand-id="${escapeHtml(cand.id)}"
                                  role="button" tabindex="0" aria-label="Abrir ficha de ${escapeHtml(cand.name)}"
-                                 class="candidate-card space-y-2.5">
-                                <div class="flex items-start gap-2.5">
+                                 class="candidate-card space-y-2">
+                                <div class="flex items-start gap-2 min-w-0">
                                     <span class="cand-avatar" aria-hidden="true">${escapeHtml(getInitials(cand.name))}</span>
                                     <div class="min-w-0 flex-1 leading-tight">
-                                        <p class="text-sm font-bold text-[#071a3a] truncate">${escapeHtml(cand.name)}</p>
-                                        <p class="text-xs text-slate-500 truncate mt-0.5">${escapeHtml(cand.city || '')}</p>
+                                        <p class="text-[13px] font-bold text-[#071a3a] truncate" title="${escapeHtml(cand.name)}">${escapeHtml(cand.name)}</p>
+                                        <p class="text-[11px] text-slate-500 truncate mt-0.5">${escapeHtml(cand.city || '')}</p>
                                     </div>
                                     <div class="flex flex-col items-end gap-1 shrink-0">
                                         ${getEffectivePlanLimits().hasMatchRanking
-                                            ? `<span class="tabular-nums px-1.5 py-0.5 rounded-md bg-emerald-50 text-[#15803d] border border-emerald-200 text-[11px] font-bold leading-4">${cand.matchScore || 85}%</span>`
+                                            ? `<span class="tabular-nums px-1.5 py-0.5 rounded-md bg-emerald-50 text-[#15803d] border border-emerald-200 text-[10.5px] font-bold leading-4">${cand.matchScore || 85}%</span>`
                                             : `<span title="Ranqueamento automático disponível no Plano Profissional" class="px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-500 border border-slate-200 text-[10px] font-bold leading-4">Match Pro</span>`
                                         }
-                                        ${scAvg !== null ? `<span class="tabular-nums px-1.5 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-200 text-[11px] font-bold leading-4">★ ${scAvg.toFixed(1)}</span>` : ''}
+                                        ${scAvg !== null ? `<span class="tabular-nums px-1.5 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-200 text-[10.5px] font-bold leading-4">★ ${scAvg.toFixed(1)}</span>` : ''}
                                     </div>
                                 </div>
 
-                                ${job ? `<p class="inline-flex max-w-full items-center gap-1.5 rounded-md bg-orange-50/75 px-2 py-1 text-xs font-semibold text-[#9a3d00]"><i data-lucide="briefcase" class="w-3 h-3 shrink-0"></i><span class="truncate">${escapeHtml(job.title)}</span></p>` : ''}
+                                ${job ? `<p title="${escapeHtml(job.title)}" class="inline-flex max-w-full min-w-0 items-center gap-1 rounded-md bg-orange-50/75 px-2 py-0.5 text-[11px] font-semibold text-[#9a3d00]"><i data-lucide="briefcase" class="w-3 h-3 shrink-0"></i><span class="truncate">${escapeHtml(job.title)}</span></p>` : ''}
 
                                 ${topExp ? `
-                                    <p class="text-xs text-slate-600 truncate">
+                                    <p class="text-[11px] text-slate-600 truncate">
                                         ${escapeHtml(topExp.role)} · <span class="text-slate-500">${escapeHtml(topExp.company)}</span>
-                                        ${extraExpCount > 0 ? `<span class="tabular-nums ml-1 text-[11px] font-bold text-[#9a3d00]">+${extraExpCount}</span>` : ''}
+                                        ${extraExpCount > 0 ? `<span class="tabular-nums ml-1 text-[10.5px] font-bold text-[#9a3d00]">+${extraExpCount}</span>` : ''}
                                     </p>
                                 ` : ''}
 
-                                <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
-                                    ${topSkills.slice(0, 2).map(sk => `<span class="px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[11px] font-medium">${escapeHtml(sk)}</span>`).join('')}
-                                    ${hasInterview ? `<span class="tabular-nums inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-sky-50 text-sky-700 border border-sky-200 text-[11px] font-bold"><i data-lucide="calendar-clock" class="w-3 h-3"></i>${escapeHtml(formatShortDate(cand.interview.date))} ${escapeHtml(cand.interview.time || '')}</span>` : ''}
-                                    <span class="drag-grip ml-auto" aria-hidden="true"><i data-lucide="grip-vertical" class="w-4 h-4"></i></span>
+                                <div class="flex flex-wrap items-center gap-1 pt-0.5 min-w-0">
+                                    ${topSkills.slice(0, 2).map(sk => `<span class="max-w-full truncate px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10.5px] font-medium">${escapeHtml(sk)}</span>`).join('')}
+                                    ${hasInterview ? `<span class="tabular-nums inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-sky-50 text-sky-700 border border-sky-200 text-[10.5px] font-bold"><i data-lucide="calendar-clock" class="w-3 h-3"></i>${escapeHtml(formatShortDate(cand.interview.date))} ${escapeHtml(cand.interview.time || '')}</span>` : ''}
+                                    <span class="drag-grip ml-auto" aria-hidden="true"><i data-lucide="grip-vertical" class="w-3.5 h-3.5"></i></span>
                                 </div>
                             </div>
                         `;
                     }).join('');
 
                 const expandBtnHtml = stageCandidates.length > KANBAN_COLLAPSED_LIMIT
-                    ? `<button type="button" data-action="toggle-stage-expand" data-stage-id="${escapeHtml(stage.id)}" class="w-full h-9 px-3 rounded-[8px] bg-white hover:bg-orange-50 border border-slate-200 hover:border-orange-200 text-xs font-bold text-[#9a3d00] transition cursor-pointer">
+                    ? `<button type="button" data-action="toggle-stage-expand" data-stage-id="${escapeHtml(stage.id)}" class="w-full h-8 px-2.5 rounded-[8px] bg-white hover:bg-orange-50 border border-slate-200 hover:border-orange-200 text-[11.5px] font-bold text-[#9a3d00] transition cursor-pointer">
                            ${isExpanded ? 'Recolher lista' : `Ver mais ${hiddenCount} candidato(s)`}
                        </button>`
                     : '';
 
                 return `
                     <div data-stage-id="${escapeHtml(stage.id)}"
-                         class="kanban-column flex-1 basis-0 min-w-[280px] sm:min-w-[300px] min-h-[420px] p-3.5 flex flex-col gap-3">
-                        <div class="flex items-center justify-between gap-2 px-0.5 pb-2.5 border-b border-slate-200/80">
-                            <div class="flex items-center gap-2 min-w-0">
-                                ${canDeleteStages && stageCount > 1 ? `<span class="stage-grip" draggable="true" data-stage-id="${escapeHtml(stage.id)}" title="Arraste para reordenar a etapa" aria-hidden="true"><i data-lucide="grip-vertical" class="w-4 h-4"></i></span>` : ''}
+                         class="kanban-column min-w-0 w-full min-h-[180px] lg:min-h-[380px] p-2.5 xl:p-3 flex flex-col gap-2.5">
+                        <div class="flex items-center justify-between gap-1.5 px-0.5 pb-2 border-b border-slate-200/80 min-w-0">
+                            <div class="flex items-center gap-1.5 min-w-0 flex-1">
+                                ${canDeleteStages && stageCount > 1 ? `<span class="stage-grip" draggable="true" data-stage-id="${escapeHtml(stage.id)}" title="Arraste para reordenar a etapa" aria-hidden="true"><i data-lucide="grip-vertical" class="w-3.5 h-3.5"></i></span>` : ''}
                                 <span class="w-2 h-2 rounded-full ${stage.dot} shrink-0"></span>
-                                <h3 class="font-display-brand text-lg font-bold text-[#071a3a] truncate">${escapeHtml(stage.label)}</h3>
+                                <h3 title="${escapeHtml(stage.label)}" class="font-display-brand text-[15px] xl:text-[16.5px] font-bold text-[#071a3a] truncate leading-tight">${escapeHtml(stage.label)}</h3>
                             </div>
-                            <div class="flex items-center gap-1 shrink-0">
-                                <span class="tabular-nums inline-flex items-center justify-center min-w-[22px] h-5 px-2 rounded-full text-[11px] font-bold leading-none ${stage.badge}">
+                            <div class="flex items-center gap-0.5 shrink-0">
+                                <span class="tabular-nums inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-[10.5px] font-bold leading-none ${stage.badge}">
                                     ${stageCandidates.length}
                                 </span>
                                 ${canDeleteStages && stageCount > 1 && stageIdx > 0 ? `
-                                    <button type="button" data-action="move-stage" data-dir="-1" data-stage-id="${escapeHtml(stage.id)}" title="Mover etapa para a esquerda" aria-label="Mover etapa ${escapeHtml(stage.label)} para a esquerda" class="stage-delete w-7 h-7 inline-flex items-center justify-center rounded-md text-slate-500 hover:text-[#9a3d00] hover:bg-orange-50 cursor-pointer">
+                                    <button type="button" data-action="move-stage" data-dir="-1" data-stage-id="${escapeHtml(stage.id)}" title="Mover etapa para a esquerda" aria-label="Mover etapa ${escapeHtml(stage.label)} para a esquerda" class="stage-delete w-6 h-6 inline-flex items-center justify-center rounded-md text-slate-500 hover:text-[#9a3d00] hover:bg-orange-50 cursor-pointer">
                                         <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
                                     </button>
                                 ` : ''}
                                 ${canDeleteStages && stageCount > 1 && stageIdx < stageCount - 1 ? `
-                                    <button type="button" data-action="move-stage" data-dir="1" data-stage-id="${escapeHtml(stage.id)}" title="Mover etapa para a direita" aria-label="Mover etapa ${escapeHtml(stage.label)} para a direita" class="stage-delete w-7 h-7 inline-flex items-center justify-center rounded-md text-slate-500 hover:text-[#9a3d00] hover:bg-orange-50 cursor-pointer">
+                                    <button type="button" data-action="move-stage" data-dir="1" data-stage-id="${escapeHtml(stage.id)}" title="Mover etapa para a direita" aria-label="Mover etapa ${escapeHtml(stage.label)} para a direita" class="stage-delete w-6 h-6 inline-flex items-center justify-center rounded-md text-slate-500 hover:text-[#9a3d00] hover:bg-orange-50 cursor-pointer">
                                         <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
                                     </button>
                                 ` : ''}
                                 ${canDeleteStages && stageCount > 1 ? `
-                                    <button type="button" data-action="delete-stage" data-stage-id="${escapeHtml(stage.id)}" title="Remover etapa" aria-label="Remover etapa ${escapeHtml(stage.label)}" class="stage-delete w-7 h-7 inline-flex items-center justify-center rounded-md text-slate-500 hover:text-rose-600 hover:bg-rose-50 cursor-pointer">
+                                    <button type="button" data-action="delete-stage" data-stage-id="${escapeHtml(stage.id)}" title="Remover etapa" aria-label="Remover etapa ${escapeHtml(stage.label)}" class="stage-delete w-6 h-6 inline-flex items-center justify-center rounded-md text-slate-500 hover:text-rose-600 hover:bg-rose-50 cursor-pointer">
                                         <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                                     </button>
                                 ` : ''}
                             </div>
                         </div>
 
-                        <div class="space-y-2.5 flex-1 ${isExpanded ? 'max-h-[520px] overflow-y-auto pr-1' : ''}">
+                        <div class="space-y-2 flex-1 min-w-0 ${isExpanded ? 'max-h-[520px] overflow-y-auto pr-1' : ''}">
                             ${cardsHtml}
                         </div>
 
@@ -5423,7 +5596,7 @@ ${canDeleteJobs ? `
             } else {
                 const allPillActive = listStageFilter === 'all';
                 let pillsHtml = `
-                    <button type="button" data-action="list-stage-filter" data-stage-id="all" class="h-8 px-3.5 rounded-full text-xs font-bold inline-flex items-center justify-center transition cursor-pointer ${allPillActive ? 'bg-[#071a3a] text-white shadow-xs' : 'bg-white text-slate-600 border border-slate-200 hover:border-slate-300'}">
+                    <button type="button" data-action="list-stage-filter" data-stage-id="all" class="h-8 px-3.5 rounded-full text-xs font-bold inline-flex items-center justify-center transition cursor-pointer ${allPillActive ? 'bg-[#071a3a] text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:border-slate-300'}">
                         Todas (${filteredCandidates.length})
                     </button>
                 `;
@@ -5431,7 +5604,7 @@ ${canDeleteJobs ? `
                     const count = filteredCandidates.filter(c => c.stage === st.id).length;
                     const active = listStageFilter === st.id;
                     pillsHtml += `
-                        <button type="button" data-action="list-stage-filter" data-stage-id="${escapeHtml(st.id)}" class="h-8 inline-flex items-center gap-1.5 px-3.5 rounded-full text-xs font-bold transition cursor-pointer ${active ? 'bg-[#F57C00] text-[#071a3a] shadow-xs' : 'bg-white text-slate-600 border border-slate-200 hover:border-orange-300'}">
+                        <button type="button" data-action="list-stage-filter" data-stage-id="${escapeHtml(st.id)}" class="h-8 inline-flex items-center gap-1.5 px-3.5 rounded-full text-xs font-bold transition cursor-pointer ${active ? 'bg-[#F57C00] text-[#071a3a] shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:border-orange-300'}">
                             <span class="w-2 h-2 rounded-full ${active ? 'bg-[#071a3a]' : st.dot}"></span>
                             <span>${escapeHtml(st.label)} (${count})</span>
                         </button>
@@ -5626,7 +5799,7 @@ ${canDeleteJobs ? `
                 const panel = document.getElementById(`cand-tab-${t}`);
                 if (!btn || !panel) return;
                 if (t === tab) {
-                    btn.className = 'flex-1 sm:flex-initial min-h-[34px] px-3.5 py-1.5 rounded-[7px] text-xs font-bold bg-[#F57C00] text-[#071a3a] shadow-xs inline-flex items-center justify-center cursor-pointer';
+                    btn.className = 'flex-1 sm:flex-initial min-h-[34px] px-3.5 py-1.5 rounded-[7px] text-xs font-bold bg-[#F57C00] text-[#071a3a] shadow-sm inline-flex items-center justify-center cursor-pointer';
                     panel.classList.remove('hidden');
                 } else {
                     btn.className = 'flex-1 sm:flex-initial min-h-[34px] px-3.5 py-1.5 rounded-[7px] text-xs font-semibold text-slate-600 hover:text-[#071a3a] inline-flex items-center justify-center cursor-pointer';
@@ -5742,7 +5915,7 @@ ${canDeleteJobs ? `
                     const isCurrent = cand.stage === st.id;
                     return `
                         <button type="button" data-action="move-cand-stage" data-cand-id="${escapeHtml(cand.id)}" data-stage-id="${escapeHtml(st.id)}"
-                            class="h-8 px-3.5 rounded-[8px] text-xs font-bold inline-flex items-center justify-center transition cursor-pointer ${isCurrent ? 'bg-[#F57C00] text-[#071a3a] shadow-xs' : 'bg-slate-100 hover:bg-orange-50 text-slate-700 hover:text-[#9a3d00] border border-slate-200'}">
+                            class="h-8 px-3.5 rounded-[8px] text-xs font-bold inline-flex items-center justify-center transition cursor-pointer ${isCurrent ? 'bg-[#F57C00] text-[#071a3a] shadow-sm' : 'bg-slate-100 hover:bg-orange-50 text-slate-700 hover:text-[#9a3d00] border border-slate-200'}">
                             ${escapeHtml(st.label)}
                         </button>
                     `;
@@ -6271,7 +6444,7 @@ ${canDeleteJobs ? `
             }).join('');
 
             funnelWrap.innerHTML = `
-                <svg viewBox="0 0 640 ${svgHeight}" class="w-full min-w-[460px]" role="img" aria-label="Funil de conversão por etapa">
+                <svg viewBox="0 0 640 ${svgHeight}" class="w-full h-auto block" role="img" aria-label="Funil de conversão por etapa">
                     ${funnelRowsSvg}
                 </svg>
             `;
@@ -6354,7 +6527,7 @@ ${canDeleteJobs ? `
             }).join('');
 
             slaWrap.innerHTML = `
-                <svg viewBox="0 0 580 ${slaHeight}" class="w-full min-w-[440px]" role="img" aria-label="SLA por vaga">
+                <svg viewBox="0 0 580 ${slaHeight}" class="w-full h-auto block" role="img" aria-label="SLA por vaga">
                     ${slaBars}
                 </svg>
                 <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-slate-500">
@@ -6890,7 +7063,6 @@ ${canDeleteJobs ? `
                                         <span class="pulse-dot-v3"></span>
                                         <span>${escapeHtml(plan.badge)}</span>
                                     </span>
-                                    <span class="font-mono text-[11px] text-white/50">[ PRO ]</span>
                                 </div>
 
                                 <h3 class="font-display-brand text-3xl font-extrabold text-white">
@@ -7061,17 +7233,132 @@ ${canDeleteJobs ? `
                 status: 'Pendente',
                 isPrimary: false,
                 origin: 'Aquisição Portal',
-                createdAt: formatNowTimestamp().split(' ')[0]
+                createdAt: formatNowTimestamp().split(' ')[0],
+                subscriptionEndsAt: null
             });
 
             saveState();
             refreshAtsViews();
             closeModal('modal-company-subscription');
             showToast(
-                'Solicitação Registrada!',
-                `${companyName} aderiu ao ${plan.name}. A liberação pode ser feita imediatamente no Painel Super Admin.`,
+                'Solicitação Recebida!',
+                `Recebemos os dados de ${companyName} para o ${plan.name}. Nossa equipe entrará em contato pelo WhatsApp informado para envio do PIX e liberação imediata do seu painel.`,
                 'success'
             );
+        }
+
+        function toLocalIsoDate(dateObj = new Date()) {
+            const y = dateObj.getFullYear();
+            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const d = String(dateObj.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function parseLocalIsoDate(isoStr) {
+            if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return null;
+            const [y, m, d] = isoStr.split('-').map(Number);
+            return new Date(y, m - 1, d, 12, 0, 0, 0);
+        }
+
+        function getCycleDurationDays(cycle) {
+            return cycle === 'annual' ? 365 : 30;
+        }
+
+        function addDaysToIsoDate(baseDateOrIso, days) {
+            const base = typeof baseDateOrIso === 'string'
+                ? (parseLocalIsoDate(baseDateOrIso) || new Date())
+                : new Date(baseDateOrIso.getFullYear(), baseDateOrIso.getMonth(), baseDateOrIso.getDate(), 12, 0, 0, 0);
+            base.setDate(base.getDate() + Number(days || 0));
+            return toLocalIsoDate(base);
+        }
+
+        function formatIsoDateBr(isoStr) {
+            const dt = parseLocalIsoDate(isoStr);
+            if (!dt) return '—';
+            const d = String(dt.getDate()).padStart(2, '0');
+            const m = String(dt.getMonth() + 1).padStart(2, '0');
+            return `${d}/${m}/${dt.getFullYear()}`;
+        }
+
+        function getSubscriptionRemainingDays(isoStr) {
+            const target = parseLocalIsoDate(isoStr);
+            if (!target) return null;
+            const now = new Date();
+            const todayNoon = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12, 0, 0, 0);
+            return Math.round((target.getTime() - todayNoon.getTime()) / 86400000);
+        }
+
+        function getCompanyValidityHtml(comp) {
+            const cycleDays = getCycleDurationDays(comp.cycle);
+            if (comp.status === 'Pendente') {
+                return `
+                    <div class="inline-flex flex-col items-center whitespace-nowrap">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">
+                            <i data-lucide="hourglass" class="w-3 h-3 text-amber-500"></i>
+                            Inicia ao ativar
+                        </span>
+                        <span class="text-[10px] text-slate-400 mt-1 tabular-nums">Ciclo de ${cycleDays} dias</span>
+                    </div>
+                `;
+            }
+            if (comp.status === 'Suspensa') {
+                return `
+                    <div class="inline-flex flex-col items-center whitespace-nowrap">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-600 border border-rose-200">
+                            <i data-lucide="pause-circle" class="w-3 h-3"></i>
+                            Pausada
+                        </span>
+                        <span class="text-[10px] text-slate-400 mt-1 tabular-nums">${comp.subscriptionEndsAt ? `Venc.: ${formatIsoDateBr(comp.subscriptionEndsAt)}` : 'Aguardando PIX'}</span>
+                    </div>
+                `;
+            }
+            const days = getSubscriptionRemainingDays(comp.subscriptionEndsAt);
+            if (days === null) {
+                return `<span class="text-[11px] text-slate-400">—</span>`;
+            }
+            if (days < 0) {
+                const abs = Math.abs(days);
+                return `
+                    <div class="inline-flex flex-col items-center whitespace-nowrap">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200 tabular-nums">
+                            <i data-lucide="alert-octagon" class="w-3 h-3"></i>
+                            Vencida há ${abs} ${abs === 1 ? 'dia' : 'dias'}
+                        </span>
+                        <span class="text-[10px] font-semibold text-rose-600 mt-1 tabular-nums">Venceu ${formatIsoDateBr(comp.subscriptionEndsAt)}</span>
+                    </div>
+                `;
+            }
+            if (days === 0) {
+                return `
+                    <div class="inline-flex flex-col items-center whitespace-nowrap">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-[#9a3d00] border border-amber-300 tabular-nums">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#F57C00] animate-brand-pulse"></span>
+                            Vence hoje
+                        </span>
+                        <span class="text-[10px] font-semibold text-[#9a3d00] mt-1 tabular-nums">${formatIsoDateBr(comp.subscriptionEndsAt)}</span>
+                    </div>
+                `;
+            }
+            if (days <= 7) {
+                return `
+                    <div class="inline-flex flex-col items-center whitespace-nowrap">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-[#9a3d00] border border-amber-200 tabular-nums">
+                            <i data-lucide="clock" class="w-3 h-3 text-[#F57C00]"></i>
+                            ${days === 1 ? 'Falta 1 dia' : `Faltam ${days} dias`}
+                        </span>
+                        <span class="text-[10px] font-semibold text-[#9a3d00] mt-1 tabular-nums">Vence ${formatIsoDateBr(comp.subscriptionEndsAt)}</span>
+                    </div>
+                `;
+            }
+            return `
+                <div class="inline-flex flex-col items-center whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-[#15803d] border border-emerald-200 tabular-nums">
+                        <i data-lucide="calendar-check" class="w-3 h-3 text-[#27AE60]"></i>
+                        Faltam ${days} dias
+                    </span>
+                    <span class="text-[10px] text-slate-500 mt-1 tabular-nums">Vence ${formatIsoDateBr(comp.subscriptionEndsAt)}</span>
+                </div>
+            `;
         }
 
         function getCompanyStatusBadgeHtml(status) {
@@ -7099,11 +7386,16 @@ ${canDeleteJobs ? `
             const pendingList = list.filter(s => s.status === 'Pendente');
             const mrr = activeList.reduce((acc, s) => acc + (Number(s.monthlyValue) || 0), 0);
             const hasFranB2B = list.some(c => c.isPrimary || c.id === 'comp-fran');
+            const expiringSoonCount = activeList.filter(s => {
+                const d = getSubscriptionRemainingDays(s.subscriptionEndsAt);
+                return d !== null && d <= 7;
+            }).length;
 
             kpisEl.innerHTML = [
                 kpiCardHtml({ label: 'Receita Recorrente B2B (MRR)', icon: 'banknote', tone: 'emerald',
                     valueHtml: `R$ ${mrr.toLocaleString('pt-BR')}<span class="text-sm font-bold text-slate-500">/mês</span>`, valueCls: 'text-[#27AE60]',
-                    subHtml: `${activeList.length} assinatura(s) ativa(s)`, subCls: 'text-slate-600' }),
+                    subHtml: expiringSoonCount > 0 ? `${activeList.length} ativa(s) · ${expiringSoonCount} vence(m) em ≤ 7 dias` : `${activeList.length} assinatura(s) ativa(s)`,
+                    subCls: expiringSoonCount > 0 ? 'text-[#9a3d00] font-semibold' : 'text-slate-600' }),
                 kpiCardHtml({ label: 'Empresas Cadastradas', icon: 'building-2', tone: 'navy',
                     valueHtml: `${list.length}`,
                     subHtml: hasFranB2B ? 'Fran + empresas parceiras' : 'Empresas parceiras', subCls: 'text-slate-600' }),
@@ -7118,7 +7410,7 @@ ${canDeleteJobs ? `
             if (list.length === 0) {
                 tbody.innerHTML = `
                     <tr>
-                        <td colspan="6" class="py-10 text-center text-xs text-slate-500">
+                        <td colspan="7" class="py-10 text-center text-xs text-slate-500">
                             Nenhuma empresa assinante cadastrada ainda.
                         </td>
                     </tr>
@@ -7128,29 +7420,33 @@ ${canDeleteJobs ? `
 
             tbody.innerHTML = list.map(sub => {
                 const plan = COMPANY_PLANS[sub.planId] || COMPANY_PLANS.profissional;
+                const cycleDays = getCycleDurationDays(sub.cycle);
                 return `
                     <tr class="hover:bg-slate-50/80 transition">
-                        <td class="py-3.5 pl-4 pr-4">
+                        <td class="py-3.5 pl-4 pr-3">
                             <p class="font-bold text-[#071a3a]">${escapeHtml(sub.companyName)}</p>
                             <p class="text-[11px] text-slate-500 mt-0.5">CNPJ: ${escapeHtml(sub.cnpj)} · ${escapeHtml(sub.city || '')}</p>
                         </td>
-                        <td class="py-3.5 px-4 text-xs">
+                        <td class="py-3.5 px-3 text-xs">
                             <p class="font-semibold text-[#071a3a]">${escapeHtml(sub.contactName)}</p>
                             <p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(sub.phone)} · ${escapeHtml(sub.email)}</p>
                         </td>
-                        <td class="py-3.5 px-4 text-xs">
+                        <td class="py-3.5 px-3 text-xs">
                             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-orange-50 text-[#9a3d00] border border-orange-200">
                                 ${escapeHtml(plan.name)}
                             </span>
                             <span class="block text-[10px] text-slate-500 mt-1">${sub.cycle === 'annual' ? 'Ciclo Anual (20% OFF)' : 'Ciclo Mensal'} · ${escapeHtml(sub.paymentMethod)}</span>
                         </td>
-                        <td class="py-3.5 px-4 text-right tabular-nums font-bold text-[#071a3a]">
+                        <td class="py-3.5 px-3 text-right tabular-nums font-bold text-[#071a3a] whitespace-nowrap">
                             R$ ${Number(sub.monthlyValue).toLocaleString('pt-BR')}/mês
                         </td>
-                        <td class="py-3.5 px-4 text-center">
+                        <td class="py-3.5 px-3 text-center">
+                            ${getCompanyValidityHtml(sub)}
+                        </td>
+                        <td class="py-3.5 px-3 text-center">
                             ${getCompanyStatusBadgeHtml(sub.status)}
                         </td>
-                        <td class="py-3.5 pl-4 pr-4 text-right whitespace-nowrap">
+                        <td class="py-3.5 pl-3 pr-4 text-right whitespace-nowrap">
                             ${superAdmin ? `
                                 <div class="inline-flex items-center justify-end gap-1.5">
                                     ${(sub.status !== 'Ativa' ? `
@@ -7158,6 +7454,9 @@ ${canDeleteJobs ? `
                                             Ativar
                                         </button>
                                     ` : `
+                                        <button type="button" data-action="renew-company-sub" data-sub-id="${escapeHtml(sub.id)}" title="Renovar ciclo (+${cycleDays} dias)" class="icon-action-btn text-[#15803d] hover:bg-emerald-50 hover:border-emerald-200 cursor-pointer">
+                                            <i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i>
+                                        </button>
                                         <button type="button" data-action="suspend-company-sub" data-sub-id="${escapeHtml(sub.id)}" class="btn-brand-secondary h-8 px-3 text-xs cursor-pointer">
                                             Suspender
                                         </button>
@@ -7180,9 +7479,43 @@ ${canDeleteJobs ? `
             const sub = (appState.companySubscriptions || []).find(s => s.id === subId);
             if (!sub) return;
             sub.status = newStatus;
+            let validityMsg = '';
+            if (newStatus === 'Ativa') {
+                const rem = getSubscriptionRemainingDays(sub.subscriptionEndsAt);
+                if (rem === null || rem <= 0) {
+                    const days = getCycleDurationDays(sub.cycle);
+                    sub.subscriptionEndsAt = addDaysToIsoDate(new Date(), days);
+                    validityMsg = ` · Vigência de ${days} dias até ${formatIsoDateBr(sub.subscriptionEndsAt)}`;
+                }
+            }
             saveState();
             refreshAllViews();
-            showToast('Empresa Atualizada', `Status de ${sub.companyName} alterado para "${newStatus}".`, 'success');
+            showToast('Empresa Atualizada', `Status de ${sub.companyName} alterado para "${newStatus}"${validityMsg}.`, 'success');
+        }
+
+        function renewCompanySubscription(compId) {
+            if (!hasPermission(['Super Admin'], 'renovar assinaturas de empresas')) return;
+            const comp = (appState.companySubscriptions || []).find(s => s.id === compId);
+            if (!comp) return;
+            const days = getCycleDurationDays(comp.cycle);
+            const rem = getSubscriptionRemainingDays(comp.subscriptionEndsAt);
+            const baseIso = (rem !== null && rem > 0) ? comp.subscriptionEndsAt : toLocalIsoDate(new Date());
+            const nextIso = addDaysToIsoDate(baseIso, days);
+            const cycleLabel = comp.cycle === 'annual' ? 'Anual (+365 dias)' : 'Mensal (+30 dias)';
+
+            openConfirmModal({
+                title: `Renovar assinatura de ${comp.companyName}?`,
+                description: `Confirma o recebimento do PIX do ciclo ${cycleLabel}? A vigência passará a vencer em ${formatIsoDateBr(nextIso)}.`,
+                confirmLabel: `Renovar +${days} dias`,
+                tone: 'warning',
+                onConfirm: () => {
+                    comp.status = 'Ativa';
+                    comp.subscriptionEndsAt = nextIso;
+                    saveState();
+                    refreshAllViews();
+                    showToast('Assinatura Renovada!', `${comp.companyName} renovada até ${formatIsoDateBr(nextIso)}.`, 'success');
+                }
+            });
         }
 
         function confirmDeleteCompanySubscription(subId) {
@@ -7212,6 +7545,14 @@ ${canDeleteJobs ? `
             }
         }
 
+        function syncSuperAdminDefaultExpiry() {
+            const expiresInput = document.getElementById('sa-comp-expires');
+            if (!expiresInput || editingCompanyId || expiresInput.dataset.manual === '1') return;
+            const status = document.getElementById('sa-comp-status')?.value || 'Ativa';
+            const cycle = document.getElementById('sa-comp-cycle')?.value || 'monthly';
+            expiresInput.value = status === 'Ativa' ? addDaysToIsoDate(new Date(), getCycleDurationDays(cycle)) : '';
+        }
+
         function openSuperAdminCompanyModal() {
             if (!hasPermission(['Super Admin'], 'adicionar outras empresas além da Fran')) return;
             editingCompanyId = null;
@@ -7222,6 +7563,11 @@ ${canDeleteJobs ? `
             document.getElementById('sa-comp-plan').value = 'profissional';
             document.getElementById('sa-comp-cycle').value = 'monthly';
             document.getElementById('sa-comp-status').value = 'Ativa';
+            const expInput = document.getElementById('sa-comp-expires');
+            if (expInput) {
+                delete expInput.dataset.manual;
+                expInput.value = addDaysToIsoDate(new Date(), 30);
+            }
             document.getElementById('sa-comp-create-admin').checked = true;
             document.getElementById('sa-comp-demo-shortcut')?.classList.remove('hidden');
             document.getElementById('sa-comp-create-admin-wrap')?.classList.remove('hidden');
@@ -7235,7 +7581,7 @@ ${canDeleteJobs ? `
             editingCompanyId = comp.id;
 
             document.getElementById('modal-sa-comp-title').innerHTML = 'Editar <span class="text-[#F57C00]">Empresa</span>';
-            document.getElementById('modal-sa-comp-sub').textContent = `Atualize plano, status e dados de contato de ${comp.companyName}.`;
+            document.getElementById('modal-sa-comp-sub').textContent = `Atualize plano, vigência, status e dados de contato de ${comp.companyName}.`;
             document.getElementById('btn-sa-comp-submit').innerHTML = '<i data-lucide="save" class="w-4 h-4"></i><span>Salvar Alterações</span>';
 
             document.getElementById('sa-comp-name').value = comp.companyName || '';
@@ -7249,6 +7595,11 @@ ${canDeleteJobs ? `
             document.getElementById('sa-comp-cycle').value = comp.cycle || 'monthly';
             document.getElementById('sa-comp-payment').value = 'PIX';
             document.getElementById('sa-comp-status').value = comp.status || 'Ativa';
+            const expInput = document.getElementById('sa-comp-expires');
+            if (expInput) {
+                expInput.dataset.manual = '1';
+                expInput.value = comp.subscriptionEndsAt || '';
+            }
 
             document.getElementById('sa-comp-demo-shortcut')?.classList.add('hidden');
             document.getElementById('sa-comp-create-admin-wrap')?.classList.add('hidden');
@@ -7269,6 +7620,11 @@ ${canDeleteJobs ? `
             document.getElementById('sa-comp-cycle').value = sample.cycle;
             document.getElementById('sa-comp-payment').value = sample.paymentMethod;
             document.getElementById('sa-comp-status').value = sample.status;
+            const expInput = document.getElementById('sa-comp-expires');
+            if (expInput) {
+                delete expInput.dataset.manual;
+                expInput.value = sample.status === 'Ativa' ? addDaysToIsoDate(new Date(), getCycleDurationDays(sample.cycle)) : '';
+            }
             showToast('Empresa de Exemplo Preenchida', `${sample.companyName} pronta para cadastrar.`, 'info');
         }
 
@@ -7280,6 +7636,11 @@ ${canDeleteJobs ? `
             const cycle = document.getElementById('sa-comp-cycle').value;
             const plan = COMPANY_PLANS[planId] || COMPANY_PLANS.profissional;
             const monthlyValue = cycle === 'annual' ? plan.annualMonthlyPrice : plan.monthlyPrice;
+            const status = document.getElementById('sa-comp-status').value;
+            const rawExpires = (document.getElementById('sa-comp-expires')?.value || '').trim();
+            const subscriptionEndsAt = rawExpires
+                ? rawExpires
+                : (status === 'Ativa' ? addDaysToIsoDate(new Date(), getCycleDurationDays(cycle)) : null);
 
             const payload = {
                 companyName: document.getElementById('sa-comp-name').value.trim(),
@@ -7293,7 +7654,8 @@ ${canDeleteJobs ? `
                 cycle,
                 monthlyValue,
                 paymentMethod: document.getElementById('sa-comp-payment').value,
-                status: document.getElementById('sa-comp-status').value
+                status,
+                subscriptionEndsAt
             };
 
             appState.companySubscriptions = appState.companySubscriptions || [];
@@ -7368,11 +7730,18 @@ ${canDeleteJobs ? `
             const partnerCount = allCompanies.filter(c => !c.isPrimary && c.id !== 'comp-fran').length;
             const hasFran = allCompanies.some(c => c.isPrimary || c.id === 'comp-fran');
             const mrr = activeCompanies.reduce((acc, c) => acc + (Number(c.monthlyValue) || 0), 0);
+            const expiringSoonCount = activeCompanies.filter(c => {
+                const d = getSubscriptionRemainingDays(c.subscriptionEndsAt);
+                return d !== null && d <= 7;
+            }).length;
 
             kpisEl.innerHTML = [
                 kpiCardHtml({ label: 'Empresas Ativas', icon: 'building-2', tone: 'orange',
                     valueHtml: `${activeCompanies.length}`,
-                    subHtml: hasFran ? `Fran + ${partnerCount} empresa(s) parceira(s)` : `${partnerCount} empresa(s) cadastrada(s)`, subCls: 'text-slate-600' }),
+                    subHtml: expiringSoonCount > 0
+                        ? `${expiringSoonCount} assinatura(s) vence(m) em ≤ 7 dias`
+                        : (hasFran ? `Fran + ${partnerCount} empresa(s) parceira(s)` : `${partnerCount} empresa(s) cadastrada(s)`),
+                    subCls: expiringSoonCount > 0 ? 'text-[#9a3d00] font-semibold' : 'text-slate-600' }),
                 kpiCardHtml({ label: 'Aguardando Aprovação', icon: 'clock', tone: 'amber',
                     valueHtml: `${pendingCompanies.length}`, valueCls: 'text-[#F57C00]',
                     subHtml: 'Solicitações da página B2B', subCls: 'text-slate-600' }),
@@ -7401,7 +7770,7 @@ ${canDeleteJobs ? `
             if (filtered.length === 0) {
                 tbody.innerHTML = `
                     <tr>
-                        <td colspan="7" class="py-10 text-center text-xs text-slate-500">
+                        <td colspan="8" class="py-10 text-center text-xs text-slate-500">
                             Nenhuma empresa encontrada com os filtros informados.
                         </td>
                     </tr>
@@ -7411,37 +7780,41 @@ ${canDeleteJobs ? `
                     const plan = COMPANY_PLANS[comp.planId] || COMPANY_PLANS.profissional;
                     const jobsCount = appState.jobs.filter(j => (j.companyId || 'comp-fran') === comp.id).length;
                     const usersCount = appState.staffUsers.filter(u => u.companyId === comp.id).length;
+                    const cycleDays = getCycleDurationDays(comp.cycle);
 
                     return `
                         <tr class="hover:bg-slate-50/80 transition">
-                            <td class="py-3.5 pl-4 pr-4 max-w-[240px]">
+                            <td class="py-3.5 pl-4 pr-3 max-w-[230px]">
                                 <p class="font-bold text-[#071a3a]">${escapeHtml(comp.companyName)}</p>
                                 <p class="text-[11px] text-slate-500 mt-0.5">
                                     CNPJ: ${escapeHtml(comp.cnpj)} · ${escapeHtml(comp.segment || 'Empresarial')} · ${escapeHtml(comp.city || '')}
                                 </p>
                             </td>
-                            <td class="py-3.5 px-4 text-xs max-w-[210px]">
+                            <td class="py-3.5 px-3 text-xs max-w-[200px]">
                                 <p class="font-semibold text-[#071a3a]">${escapeHtml(comp.contactName)}</p>
                                 <p class="text-[11px] text-slate-500 break-words mt-0.5">${escapeHtml(comp.phone)} · ${escapeHtml(comp.email)}</p>
                             </td>
-                            <td class="py-3.5 px-4 text-xs">
+                            <td class="py-3.5 px-3 text-xs whitespace-nowrap">
                                 <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-orange-50 text-[#9a3d00] border border-orange-200">
                                     ${escapeHtml(plan.name)}
                                 </span>
                                 <span class="block text-[10px] text-slate-500 mt-1">${escapeHtml(comp.origin || 'Aquisição Portal')} · ${comp.cycle === 'annual' ? 'Anual' : 'Mensal'}</span>
                             </td>
-                            <td class="py-3.5 px-4 text-center text-xs tabular-nums whitespace-nowrap">
+                            <td class="py-3.5 px-3 text-center text-xs tabular-nums whitespace-nowrap">
                                 <span class="font-bold text-[#071a3a]">${jobsCount}</span> <span class="text-slate-500">vaga(s)</span>
                                 <span class="mx-1 text-slate-300">·</span>
                                 <span class="font-bold text-[#9a3d00]">${usersCount}</span> <span class="text-slate-500">login(s)</span>
                             </td>
-                            <td class="py-3.5 px-4 text-right tabular-nums font-bold text-[#071a3a] whitespace-nowrap">
+                            <td class="py-3.5 px-3 text-right tabular-nums font-bold text-[#071a3a] whitespace-nowrap">
                                 R$ ${Number(comp.monthlyValue).toLocaleString('pt-BR')}/mês
                             </td>
-                            <td class="py-3.5 px-4 text-center">
+                            <td class="py-3.5 px-3 text-center">
+                                ${getCompanyValidityHtml(comp)}
+                            </td>
+                            <td class="py-3.5 px-3 text-center">
                                 ${getCompanyStatusBadgeHtml(comp.status)}
                             </td>
-                            <td class="py-3.5 pl-4 pr-4 text-right whitespace-nowrap">
+                            <td class="py-3.5 pl-3 pr-4 text-right whitespace-nowrap">
                                 ${superAdmin ? `
                                     <div class="inline-flex items-center justify-end gap-1.5">
                                         <span class="inline-flex w-[88px] justify-end">
@@ -7455,6 +7828,11 @@ ${canDeleteJobs ? `
                                             </button>
                                         `)}
                                         </span>
+                                        ${comp.status === 'Ativa' ? `
+                                            <button type="button" data-action="sa-renew-company" data-comp-id="${escapeHtml(comp.id)}" title="Renovar ciclo (+${cycleDays} dias)" class="icon-action-btn text-[#15803d] hover:bg-emerald-50 hover:border-emerald-200 cursor-pointer">
+                                                <i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i>
+                                            </button>
+                                        ` : ''}
                                         <button type="button" data-action="sa-create-admin" data-comp-id="${escapeHtml(comp.id)}" title="Criar login Admin RH para esta empresa" class="h-8 px-2.5 inline-flex items-center justify-center rounded-[8px] text-xs font-semibold border border-slate-200 bg-white hover:border-orange-300 hover:bg-orange-50 text-slate-600 hover:text-[#9a3d00] transition cursor-pointer">
                                             + Acesso RH
                                         </button>
@@ -7699,6 +8077,7 @@ ${canDeleteJobs ? `
                 if (!btn) return;
                 const { action, subId } = btn.dataset;
                 if (action === 'activate-company-sub') updateCompanySubscriptionStatus(subId, 'Ativa');
+                if (action === 'renew-company-sub') renewCompanySubscription(subId);
                 if (action === 'suspend-company-sub') updateCompanySubscriptionStatus(subId, 'Suspensa');
                 if (action === 'delete-company-sub') confirmDeleteCompanySubscription(subId);
             });
@@ -7726,6 +8105,7 @@ ${canDeleteJobs ? `
                 if (!btn) return;
                 const { action, compId } = btn.dataset;
                 if (action === 'sa-activate-company') updateCompanySubscriptionStatus(compId, 'Ativa');
+                if (action === 'sa-renew-company') renewCompanySubscription(compId);
                 if (action === 'sa-suspend-company') updateCompanySubscriptionStatus(compId, 'Suspensa');
                 if (action === 'sa-edit-company') openEditSuperAdminCompanyModal(compId);
                 if (action === 'sa-create-admin') createCompanyAdminAccess(compId);
