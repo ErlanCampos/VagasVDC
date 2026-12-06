@@ -1517,7 +1517,7 @@
                             <span id="ats-company-scope-pill" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white border border-slate-200 text-[#0d2d5e] shadow-xs">Fran Consultoria &amp; RH</span>
                             <span id="ats-plan-usage-pill" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-orange-50 border border-orange-200 text-[#9a3d00]">Plano Profissional</span>
                         </div>
-                        <p id="ats-role-scope-hint" class="hidden text-xs font-semibold text-[#9a3d00] mt-1.5">Visão de Gestor(a) de Área · Avaliação Técnica &amp; Scorecard</p>
+                        <p id="ats-role-scope-hint" class="hidden text-xs font-semibold text-[#9a3d00] mt-1.5">Perfil Colaborador · sem exclusão, redefinição de senha ou reordenação do funil</p>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2.5">
@@ -1860,7 +1860,7 @@
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200/80">
                         <div>
                             <h2 class="font-display-brand text-2xl sm:text-3xl font-bold text-[#071a3a]">Equipe &amp; <span class="text-[#F57C00]">Controle de Acessos</span></h2>
-                            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Governança RBAC para recrutadores, gestores requisitantes e administradores de RH.</p>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Governança de acessos para administradores de RH e colaboradores da empresa.</p>
                         </div>
                         <button id="btn-users-panel-new" type="button" onclick="openNewUserModal()" class="btn-brand-primary h-10 px-4 text-xs self-start sm:self-auto cursor-pointer">
                             <i data-lucide="user-plus" class="w-4 h-4"></i>
@@ -1870,7 +1870,7 @@
 
                     <div id="users-readonly-banner" class="hidden p-4 rounded-[12px] bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-center gap-2.5">
                         <i data-lucide="lock" class="w-4 h-4 text-[#F57C00] shrink-0"></i>
-                        <span>Conectado com perfil <strong id="readonly-role-name">Recrutador(a)</strong>. Apenas usuários <strong>Admin RH</strong> podem criar logins, redefinir senhas ou bloquear acessos.</span>
+                        <span>Conectado com perfil <strong id="readonly-role-name">Colaborador</strong>. Apenas usuários <strong>Admin RH</strong> podem criar logins, redefinir senhas ou bloquear acessos.</span>
                     </div>
 
                     <div class="table-shell">
@@ -2663,16 +2663,19 @@
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Departamento / Área *</label>
-                            <select id="new-user-dept" required class="brand-input w-full h-10 px-3.5 text-sm"></select>
+                            <label for="new-user-dept" class="block text-xs font-semibold text-slate-700 mb-1.5">Departamento / Área *</label>
+                            <input type="text" id="new-user-dept" list="new-user-dept-options" maxlength="60" required autocomplete="off" placeholder="Ex: Financeiro, Logística" class="brand-input w-full h-10 px-3.5 text-sm">
+                            <datalist id="new-user-dept-options"></datalist>
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Perfil de Acesso *</label>
-                            <select id="new-user-role" onchange="updateRoleHelperText()" required class="brand-input w-full h-10 px-3.5 text-sm">
-                                <option value="Recrutador(a)">Recrutador(a)</option>
-                                <option value="Gestor(a) de Área">Gestor(a) de Área</option>
-                                <option value="Admin RH">Admin RH</option>
-                            </select>
+                            <label for="new-user-role" class="block text-xs font-semibold text-slate-700 mb-1.5">Função do Colaborador *</label>
+                            <input type="text" id="new-user-role" list="new-user-role-options" maxlength="60" required autocomplete="off" placeholder="Ex: Recrutadora" class="brand-input w-full h-10 px-3.5 text-sm">
+                            <datalist id="new-user-role-options">
+                                <option value="Recrutador(a)"></option>
+                                <option value="Analista de RH"></option>
+                                <option value="Gestor(a) de Área"></option>
+                                <option value="Assistente Administrativo(a)"></option>
+                            </datalist>
                         </div>
                     </div>
 
@@ -3824,6 +3827,10 @@
                         }
                     });
                     parsed.staffUsers.forEach(u => {
+                        if (u.role === 'Recrutador(a)' || u.role === 'Gestor(a) de Área') {
+                            u.jobTitle = u.jobTitle || u.role;
+                            u.role = 'Colaborador';
+                        }
                         if (u.role !== 'Super Admin' && !u.companyId) u.companyId = 'comp-fran';
                     });
                     parsed.jobs.forEach(j => {
@@ -4087,6 +4094,11 @@
             if (!superAdmin && compTabOpen) switchAtsTab('kanban');
         }
 
+        function getRoleLabel(user) {
+            if (!user) return '';
+            return (user.role === 'Colaborador' && user.jobTitle) ? user.jobTitle : user.role;
+        }
+
         function isSuperAdminUser(user = getCurrentStaffUser()) {
             return user?.role === 'Super Admin';
         }
@@ -4213,12 +4225,12 @@
 
             document.getElementById('header-user-avatar').textContent = getInitials(user.name);
             document.getElementById('header-user-name').textContent = user.name;
-            document.getElementById('header-user-role').textContent = user.role;
+            document.getElementById('header-user-role').textContent = getRoleLabel(user);
 
             const superAdmin = isSuperAdminUser(user);
             const isAdmin = user.role === 'Admin RH' || superAdmin;
-            const canManageJobsAndStages = superAdmin || user.role === 'Admin RH' || user.role === 'Recrutador(a)';
-            const isManager = user.role === 'Gestor(a) de Área';
+            const canManageJobsAndStages = superAdmin || user.role === 'Admin RH' || user.role === 'Colaborador';
+            const isManager = user.role === 'Colaborador';
 
             const compFilterWrapper = document.getElementById('ats-company-filter-wrapper');
             if (compFilterWrapper) {
@@ -4278,14 +4290,14 @@
 
             document.getElementById('users-readonly-banner')?.classList.toggle('hidden', isAdmin);
             const roRoleName = document.getElementById('readonly-role-name');
-            if (roRoleName) roRoleName.textContent = user.role;
+            if (roRoleName) roRoleName.textContent = getRoleLabel(user);
 
             document.getElementById('ats-companies-readonly-banner')?.classList.toggle('hidden', superAdmin);
             document.getElementById('btn-ats-companies-new')?.classList.toggle('hidden', !superAdmin);
 
             document.getElementById('superadmin-readonly-banner')?.classList.toggle('hidden', superAdmin);
             const saActorEl = document.getElementById('superadmin-current-actor');
-            if (saActorEl) saActorEl.textContent = `${user.name} (${user.role})`;
+            if (saActorEl) saActorEl.textContent = `${user.name} (${getRoleLabel(user)})`;
             document.getElementById('btn-superadmin-add-company')?.classList.toggle('opacity-60', !superAdmin);
 
             document.getElementById('btn-ats-create-user-top')?.classList.toggle('hidden', !isAdmin);
@@ -4848,12 +4860,12 @@
         // ==================== GESTÃO DE ÁREAS E VAGAS (ATS) ====================
         function renderJobDepartmentOptions(selectedDept = '') {
             const jobDeptSelect = document.getElementById('new-job-dept');
-            const userDeptSelect = document.getElementById('new-user-dept');
             const optionsHtml = appState.jobDepartments.map(dept =>
                 `<option value="${escapeHtml(dept)}" ${dept === selectedDept ? 'selected' : ''}>${escapeHtml(dept)}</option>`
             ).join('');
             if (jobDeptSelect) jobDeptSelect.innerHTML = optionsHtml;
-            if (userDeptSelect) userDeptSelect.innerHTML = optionsHtml;
+            const userDeptList = document.getElementById('new-user-dept-options');
+            if (userDeptList) userDeptList.innerHTML = appState.jobDepartments.map(dept => `<option value="${escapeHtml(dept)}"></option>`).join('');
         }
 
         function toggleNewDeptForm(forceState) {
@@ -4917,7 +4929,7 @@
         }
 
         function openNewJobModal() {
-            if (!hasPermission(['Admin RH', 'Recrutador(a)'], 'publicar novas vagas')) return;
+            if (!hasPermission(['Admin RH', 'Colaborador'], 'publicar novas vagas')) return;
             const currentUser = getCurrentStaffUser();
             if (!isSuperAdminUser(currentUser)) {
                 const check = checkActiveJobLimitForCompany(currentUser.companyId || 'comp-fran');
@@ -4947,7 +4959,7 @@
         }
 
         function openEditJobModal(jobId) {
-            if (!hasPermission(['Admin RH', 'Recrutador(a)'], 'editar vagas')) return;
+            if (!hasPermission(['Admin RH', 'Colaborador'], 'editar vagas')) return;
             const job = appState.jobs.find(j => j.id === jobId);
             if (!job) return;
             editingJobId = job.id;
@@ -4983,7 +4995,7 @@
 
         function saveJobForm(event) {
             event.preventDefault();
-            if (!hasPermission(['Admin RH', 'Recrutador(a)'], 'salvar vagas')) return;
+            if (!hasPermission(['Admin RH', 'Colaborador'], 'salvar vagas')) return;
 
             const user = getCurrentStaffUser();
             const selectedCompanyId = document.getElementById('new-job-company')?.value || user?.companyId || 'comp-fran';
@@ -5036,7 +5048,7 @@
         }
 
         function toggleJobStatus(jobId) {
-            if (!hasPermission(['Admin RH', 'Recrutador(a)'], 'alterar o status da vaga')) return;
+            if (!hasPermission(['Admin RH', 'Colaborador'], 'alterar o status da vaga')) return;
             const job = appState.jobs.find(j => j.id === jobId);
             if (!job) return;
             if (job.status === 'Pausada') {
@@ -5057,7 +5069,7 @@
         }
 
         function confirmDeleteJob(jobId) {
-            if (!hasPermission(['Admin RH', 'Recrutador(a)'], 'encerrar vagas')) return;
+            if (!hasPermission(['Admin RH'], 'excluir vagas (apenas administradores)')) return;
             const job = appState.jobs.find(j => j.id === jobId);
             if (!job) return;
             const linkedCount = appState.candidates.filter(c => c.jobId === jobId).length;
@@ -5092,7 +5104,8 @@
             if (!tbody) return;
 
             const user = getCurrentStaffUser();
-            const canManage = user && (isSuperAdminUser(user) || user.role === 'Admin RH' || user.role === 'Recrutador(a)');
+            const canManage = user && (isSuperAdminUser(user) || user.role === 'Admin RH' || user.role === 'Colaborador');
+            const canDeleteJobs = user && (isSuperAdminUser(user) || user.role === 'Admin RH');
             const scopedJobs = getScopedJobs();
 
             if (scopedJobs.length === 0) {
@@ -5163,9 +5176,11 @@
                                     <button type="button" data-action="toggle-job-status" data-job-id="${escapeHtml(job.id)}" title="${isPaused ? 'Reabrir vaga no portal' : 'Pausar vaga'}" class="icon-action-btn text-slate-600 hover:text-[#9a3d00] hover:bg-orange-50 hover:border-orange-200 cursor-pointer">
                                         <i data-lucide="${isPaused ? 'play-circle' : 'pause-circle'}" class="w-3.5 h-3.5"></i>
                                     </button>
+${canDeleteJobs ? `
                                     <button type="button" data-action="delete-job" data-job-id="${escapeHtml(job.id)}" title="Excluir vaga" class="icon-action-btn text-slate-500 hover:text-rose-600 hover:bg-rose-50 hover:border-rose-200 cursor-pointer">
                                         <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                                     </button>
+                                    ` : ''}
                                 ` : ''}
                             </div>
                         </td>
@@ -5765,7 +5780,7 @@
             const interviewerSel = document.getElementById('cand-int-interviewer');
             if (interviewerSel) {
                 interviewerSel.innerHTML = appState.staffUsers.filter(u => u.active).map(u =>
-                    `<option value="${escapeHtml(u.name)}">${escapeHtml(u.name)} (${escapeHtml(u.role)})</option>`
+                    `<option value="${escapeHtml(u.name)}">${escapeHtml(u.name)} (${escapeHtml(getRoleLabel(u))})</option>`
                 ).join('');
             }
             const intv = cand.interview || {};
@@ -6111,14 +6126,14 @@
 
         // ==================== CRIAR E REMOVER ETAPAS DO KANBAN ====================
         function openNewStageModal() {
-            if (!hasPermission(['Admin RH', 'Recrutador(a)'], 'criar etapas no funil')) return;
+            if (!hasPermission(['Admin RH', 'Colaborador'], 'criar etapas no funil')) return;
             document.getElementById('form-new-stage')?.reset();
             openModal('modal-new-stage');
         }
 
         function createKanbanStage(event) {
             event.preventDefault();
-            if (!hasPermission(['Admin RH', 'Recrutador(a)'], 'criar etapas no funil')) return;
+            if (!hasPermission(['Admin RH', 'Colaborador'], 'criar etapas no funil')) return;
 
             const label = document.getElementById('new-stage-name')?.value.trim();
             const colorVal = document.querySelector('input[name="stage-color"]:checked')?.value || 'orange';
@@ -6472,8 +6487,7 @@
             const roleBadgeColors = {
                 'Super Admin': 'bg-[#071a3a] text-white border-[#071a3a]',
                 'Admin RH': 'bg-orange-50 text-[#9a3d00] border-orange-200',
-                'Recrutador(a)': 'bg-sky-50 text-sky-700 border-sky-200',
-                'Gestor(a) de Área': 'bg-emerald-50 text-[#15803d] border-emerald-200'
+                'Colaborador': 'bg-sky-50 text-sky-700 border-sky-200'
             };
 
             tbody.innerHTML = usersList.map(user => {
@@ -6503,7 +6517,7 @@
                         </td>
                         <td class="py-3.5 px-4">
                             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${roleBadge}">
-                                ${escapeHtml(user.role)}
+                                ${escapeHtml(getRoleLabel(user))}
                             </span>
                         </td>
                         <td class="py-3.5 px-4 text-xs text-slate-600">
@@ -6636,6 +6650,8 @@
             if (el) el.value = generateUniqueUsername(document.getElementById('new-user-name')?.value);
         }
 
+        let newUserAccessRole = 'Colaborador';
+
         function openNewUserModal(preset = null) {
             if (!hasPermission(['Admin RH'], 'criar novos logins')) return;
             const currentUser = getCurrentStaffUser();
@@ -6659,7 +6675,11 @@
 
             if (preset?.name) document.getElementById('new-user-name').value = preset.name;
             updateNewUserUsername();
-            if (preset?.role) document.getElementById('new-user-role').value = preset.role;
+            newUserAccessRole = preset?.role === 'Admin RH' ? 'Admin RH' : 'Colaborador';
+            if (newUserAccessRole === 'Admin RH') {
+                document.getElementById('new-user-role').value = 'Administrador(a) de RH';
+                document.getElementById('new-user-dept').value = 'Recursos Humanos (RH)';
+            }
 
             updateRoleHelperText();
             generateTempPassword();
@@ -6667,15 +6687,13 @@
         }
 
         function updateRoleHelperText() {
-            const role = document.getElementById('new-user-role')?.value;
             const descEl = document.getElementById('new-user-role-desc');
             if (!descEl) return;
-            const descriptions = {
-                'Recrutador(a)': '<strong class="text-[#9a3d00]">Recrutador(a):</strong> Publica/edita vagas, tria currículos, agenda entrevistas e movimenta candidatos no funil.',
-                'Gestor(a) de Área': '<strong class="text-[#9a3d00]">Gestor(a) de Área:</strong> Avalia candidatos, preenche Scorecards técnicos e acompanha People Analytics.',
-                'Admin RH': '<strong class="text-[#9a3d00]">Admin RH:</strong> Gerencia equipe, vagas e candidatos da sua empresa.'
-            };
-            descEl.innerHTML = descriptions[role] || descriptions['Recrutador(a)'];
+            if (newUserAccessRole === 'Admin RH') {
+                descEl.innerHTML = '<strong class="text-[#9a3d00]">Admin RH:</strong> Gerencia equipe, vagas, candidatos e etapas do funil da sua empresa, inclusive excluir, redefinir senhas e reordenar o Kanban.';
+            } else {
+                descEl.innerHTML = '<strong class="text-[#9a3d00]">Colaborador:</strong> A função acima é só um rótulo informativo. O acesso é de colaborador: publica, edita e pausa vagas, cria etapas, movimenta candidatos, agenda entrevistas e lança Scorecard. <strong>Não pode</strong> excluir, redefinir senhas, reordenar o Kanban nem gerenciar a equipe (somente Admin RH).';
+            }
         }
 
         function buildRandomPassword() {
@@ -6711,13 +6729,22 @@
             const username = generateUniqueUsername(name);
             const selectedCompanyId = document.getElementById('new-user-company')?.value || currentUser?.companyId || 'comp-fran';
             const companyId = isSuperAdminUser(currentUser) ? selectedCompanyId : (currentUser?.companyId || selectedCompanyId);
-            const department = document.getElementById('new-user-dept').value;
-            const role = document.getElementById('new-user-role').value;
+            let department = document.getElementById('new-user-dept').value.trim().slice(0, 60);
+            const jobTitle = document.getElementById('new-user-role').value.trim().slice(0, 60);
+            const role = newUserAccessRole === 'Admin RH' ? 'Admin RH' : 'Colaborador';
             const password = document.getElementById('new-user-password').value.trim();
             const mustChangePassword = document.getElementById('new-user-must-change').checked;
 
             if (!username) {
                 showToast('Nome inválido', 'Informe o nome completo do colaborador.', 'warning');
+                return;
+            }
+            if (!department) {
+                showToast('Departamento obrigatório', 'Informe o departamento ou área do colaborador.', 'warning');
+                return;
+            }
+            if (!jobTitle) {
+                showToast('Função obrigatória', 'Informe a função do colaborador (ex: Recrutadora).', 'warning');
                 return;
             }
 
@@ -6733,9 +6760,16 @@
                 }
             }
 
+            const existingDept = appState.jobDepartments.find(d => d.toLowerCase() === department.toLowerCase());
+            if (existingDept) {
+                department = existingDept;
+            } else {
+                appState.jobDepartments.push(department);
+            }
+
             appState.staffUsers.push({
                 id: 'user-' + Date.now(),
-                name, username, companyId, department, role, password,
+                name, username, companyId, department, role, jobTitle, password,
                 active: true,
                 mustChangePassword
             });
@@ -6743,7 +6777,7 @@
             saveState();
             refreshAtsViews();
             closeModal('modal-new-user');
-            showToast('Login Criado!', `Usuário "${username}" (${role} · ${getCompanyName(companyId)}) criado com sucesso.`, 'success');
+            showToast('Login Criado!', `Usuário "${username}" (${jobTitle} · ${getCompanyName(companyId)}) criado com sucesso.`, 'success');
         }
 
         // ==================== LOGIN / TROCA DE SESSÃO & PRIMEIRO ACESSO ====================
@@ -6767,7 +6801,7 @@
                                 </div>
                             </div>
                             <span class="px-2 py-0.5 rounded-full ${isSA ? 'bg-[#071a3a] text-white border-[#071a3a]' : 'bg-white border-slate-200 text-[#9a3d00]'} border text-[10px] font-bold shrink-0">
-                                ${escapeHtml(user.role)}
+                                ${escapeHtml(getRoleLabel(user))}
                             </span>
                         </button>
                     `;
@@ -6853,7 +6887,7 @@
             ['login-staff-email','login-staff-password'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
             switchView(isSuperAdminUser(user) ? 'superadmin' : 'recruiter');
             refreshAtsViews();
-            showToast('Sessão Iniciada', `Conectado como ${user.name} (${user.role}).`, 'success');
+            showToast('Sessão Iniciada', `Conectado como ${user.name} (${getRoleLabel(user)}).`, 'success');
         }
 
         function logoutStaff() {
@@ -7498,8 +7532,7 @@
             const rolePillCls = {
                 'Super Admin': 'bg-[#071a3a] text-[#ffab40] border-[#071a3a]',
                 'Admin RH': 'bg-orange-50 text-[#9a3d00] border-orange-200',
-                'Recrutador(a)': 'bg-sky-50 text-sky-700 border-sky-200',
-                'Gestor(a) de Área': 'bg-emerald-50 text-[#15803d] border-emerald-200'
+                'Colaborador': 'bg-sky-50 text-sky-700 border-sky-200'
             };
             usersGrid.innerHTML = activeStaff.map(u => {
                 const isSelf = u.id === appState.currentStaffUserId;
@@ -7520,7 +7553,7 @@
                         </div>
                         <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
                             <div class="flex flex-wrap items-center gap-1.5 min-w-0">
-                                <span class="inline-flex items-center px-2 py-0.5 rounded-full border text-[10px] font-bold ${roleCls}">${escapeHtml(u.role)}</span>
+                                <span class="inline-flex items-center px-2 py-0.5 rounded-full border text-[10px] font-bold ${roleCls}">${escapeHtml(getRoleLabel(u))}</span>
                                 <span class="inline-flex items-center gap-1 text-[10px] font-semibold ${isSelf ? 'text-[#15803d]' : 'text-slate-500'}">
                                     <span class="w-1.5 h-1.5 rounded-full ${isSelf ? 'bg-[#27AE60] animate-brand-pulse' : 'bg-slate-300'}"></span>
                                     ${isSelf ? 'Conectado' : 'Ativo'}
