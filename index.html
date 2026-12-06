@@ -1083,9 +1083,10 @@
             to { transform: translateX(0); opacity: 1; }
         }
         body .toast-enter {
+            background-color: #ffffff;
             animation: slideInRight 220ms var(--ease-out) forwards;
             border-radius: 12px;
-            box-shadow: inset 0 1px 0 #ffffff, 0 18px 40px -12px rgba(7, 26, 58, 0.24);
+            box-shadow: inset 0 1px 0 #ffffff, 0 20px 44px -10px rgba(3, 10, 24, 0.34), 0 0 0 1px rgba(7, 26, 58, 0.06);
         }
 
         @keyframes modalEnter {
@@ -3941,14 +3942,14 @@
 
             const cfg = styles[type] || styles.info;
             const toast = document.createElement('div');
-            toast.className = `toast-enter pointer-events-auto bg-white/98 backdrop-blur-md border ${cfg.border} p-4 flex items-start gap-3`;
+            toast.className = `toast-enter pointer-events-auto bg-white border ${cfg.border} p-4 flex items-start gap-3`;
             toast.innerHTML = `
                 <div class="w-8 h-8 rounded-[8px] ${cfg.iconBg} flex items-center justify-center shrink-0 mt-0.5">
                     <i data-lucide="${cfg.icon}" class="w-4 h-4"></i>
                 </div>
                 <div class="flex-1 min-w-0">
                     <p class="text-xs font-bold text-[#071a3a]">${escapeHtml(title)}</p>
-                    <p class="text-[11.5px] text-slate-600 mt-0.5 leading-snug">${escapeHtml(message)}</p>
+                    <p class="text-[11.5px] text-slate-700 mt-0.5 leading-snug">${escapeHtml(message)}</p>
                 </div>
                 <button type="button" aria-label="Fechar aviso" class="toast-close text-slate-400 hover:text-[#071a3a] p-1 rounded-md hover:bg-slate-100 cursor-pointer">
                     <i data-lucide="x" class="w-3.5 h-3.5"></i>
