@@ -1888,13 +1888,13 @@
                         <table class="w-full text-left border-collapse text-sm">
                             <thead>
                                 <tr class="border-b border-slate-200 text-[11px] uppercase tracking-wider">
-                                    <th class="py-3.5 pl-4 pr-3">Empresa &amp; CNPJ</th>
-                                    <th class="py-3.5 px-3">Responsável / Contato</th>
-                                    <th class="py-3.5 px-3">Plano &amp; Ciclo</th>
-                                    <th class="py-3.5 px-3 text-right">Mensalidade</th>
-                                    <th class="py-3.5 px-3 text-center">Vigência</th>
-                                    <th class="py-3.5 px-3 text-center">Status</th>
-                                    <th class="py-3.5 pl-3 pr-4 text-right">Ações</th>
+                                    <th class="py-3.5 pl-4 pr-2.5">Empresa &amp; CNPJ/CPF</th>
+                                    <th class="py-3.5 px-2.5">Responsável / Contato</th>
+                                    <th class="py-3.5 px-2.5">Plano &amp; Ciclo</th>
+                                    <th class="py-3.5 px-2.5 text-right">Mensalidade</th>
+                                    <th class="py-3.5 px-2.5 text-center">Vigência</th>
+                                    <th class="py-3.5 px-2.5 text-center">Status</th>
+                                    <th class="py-3.5 pl-2.5 pr-4 text-center">Ações</th>
                                 </tr>
                             </thead>
                             <tbody id="ats-companies-table-body" class="divide-y divide-slate-100"></tbody>
@@ -2011,7 +2011,7 @@
                         <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto">
                             <div class="relative w-full sm:w-auto sm:min-w-[240px]">
                                 <i data-lucide="search" class="w-4 h-4 text-[#F57C00] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                                <input type="text" id="superadmin-company-search" oninput="renderSuperAdminPanel()" placeholder="Empresa, CNPJ ou cidade..." class="brand-input w-full h-10 pl-9 pr-3 text-xs">
+                                <input type="text" id="superadmin-company-search" oninput="renderSuperAdminPanel()" placeholder="Empresa, CNPJ/CPF ou cidade..." class="brand-input w-full h-10 pl-9 pr-3 text-xs">
                             </div>
                             <select id="superadmin-company-status" onchange="renderSuperAdminPanel()" class="brand-input flex-1 sm:flex-initial h-10 px-3 text-xs font-semibold cursor-pointer">
                                 <option value="">Todos os Status</option>
@@ -2032,14 +2032,14 @@
                         <table class="w-full text-left border-collapse text-sm">
                             <thead>
                                 <tr class="border-b border-slate-200 text-[11px] uppercase tracking-wider">
-                                    <th class="py-3.5 pl-4 pr-3">Empresa &amp; CNPJ</th>
-                                    <th class="py-3.5 px-3">Responsável &amp; Contato</th>
-                                    <th class="py-3.5 px-3">Plano &amp; Origem</th>
-                                    <th class="py-3.5 px-3 text-center">Vagas / Acessos</th>
-                                    <th class="py-3.5 px-3 text-right">Mensalidade</th>
-                                    <th class="py-3.5 px-3 text-center">Vigência</th>
-                                    <th class="py-3.5 px-3 text-center">Status</th>
-                                    <th class="py-3.5 pl-3 pr-4 text-right">Ações</th>
+                                    <th class="py-3.5 pl-4 pr-2.5">Empresa &amp; CNPJ/CPF</th>
+                                    <th class="py-3.5 px-2.5">Responsável &amp; Contato</th>
+                                    <th class="py-3.5 px-2.5">Plano &amp; Origem</th>
+                                    <th class="py-3.5 px-2.5 text-center">Uso</th>
+                                    <th class="py-3.5 px-2.5 text-right">Mensalidade</th>
+                                    <th class="py-3.5 px-2.5 text-center">Vigência</th>
+                                    <th class="py-3.5 px-2.5 text-center">Status</th>
+                                    <th class="py-3.5 pl-2.5 pr-4 text-center">Ações</th>
                                 </tr>
                             </thead>
                             <tbody id="superadmin-companies-table-body" class="divide-y divide-slate-100"></tbody>
@@ -3002,8 +3002,8 @@
                             <input type="text" id="comp-sub-name" required placeholder="Ex: Construtora Sudoeste Ltda" class="brand-input w-full h-10 px-3.5 text-sm">
                         </div>
                         <div>
-                            <label for="comp-sub-cnpj" class="block text-xs font-semibold text-slate-700 mb-1.5">CNPJ *</label>
-                            <input type="text" id="comp-sub-cnpj" required placeholder="00.000.000/0001-00" class="brand-input w-full h-10 px-3.5 text-sm">
+                            <label for="comp-sub-cnpj" class="block text-xs font-semibold text-slate-700 mb-1.5">CNPJ ou CPF *</label>
+                            <input type="text" id="comp-sub-cnpj" required maxlength="18" inputmode="numeric" autocomplete="off" oninput="formatCpfOrCnpjInput(this)" placeholder="00.000.000/0001-00 ou 000.000.000-00" class="brand-input w-full h-10 px-3.5 text-sm tabular-nums">
                         </div>
                     </div>
 
@@ -3088,8 +3088,8 @@
                             <input type="text" id="sa-comp-name" required placeholder="Ex: Fazenda Boa Vista Agro Ltda" class="brand-input w-full h-10 px-3.5 text-sm">
                         </div>
                         <div>
-                            <label for="sa-comp-cnpj" class="block text-xs font-semibold text-slate-700 mb-1.5">CNPJ *</label>
-                            <input type="text" id="sa-comp-cnpj" required placeholder="00.000.000/0001-00" class="brand-input w-full h-10 px-3.5 text-sm">
+                            <label for="sa-comp-cnpj" class="block text-xs font-semibold text-slate-700 mb-1.5">CNPJ ou CPF *</label>
+                            <input type="text" id="sa-comp-cnpj" required maxlength="18" inputmode="numeric" autocomplete="off" oninput="formatCpfOrCnpjInput(this)" placeholder="00.000.000/0001-00 ou 000.000.000-00" class="brand-input w-full h-10 px-3.5 text-sm tabular-nums">
                         </div>
                     </div>
 
@@ -3307,6 +3307,15 @@
                 contactName: 'Dra. Helena Vasconcelos',
                 email: 'gestao@clinicaconquista.com.br',
                 phone: '(77) 98834-5510',
+                city: 'Vitória da Conquista, BA',
+                paymentMethod: 'PIX'
+            },
+            {
+                companyName: 'Consultoria Contábil Henrique Prado',
+                cnpj: '418.729.630-15',
+                contactName: 'Henrique Prado',
+                email: 'henrique@pradocontabil.com.br',
+                phone: '(77) 99152-6430',
                 city: 'Vitória da Conquista, BA',
                 paymentMethod: 'PIX'
             }
@@ -3916,6 +3925,7 @@
                     listCurrentPage = 1;
                     funnelPoolMode = 'active';
                     try { sessionStorage.removeItem(SESSION_KEY); } catch (_) {}
+                    try { localStorage.removeItem(B2B_SUB_FLOOD_KEY); } catch (_) {}
                     saveState();
                     switchView('candidate');
                     refreshAllViews();
@@ -7188,11 +7198,167 @@ ${canDeleteJobs ? `
                 : 'Cobrança Mensal Recorrente';
         }
 
+        const B2B_SUB_FLOOD_KEY = 'vagas_vdc_b2b_sub_log';
+        let isSubmittingCompanySub = false;
+
+        function onlyTaxIdDigits(val) {
+            return String(val || '').replace(/\D/g, '').slice(0, 14);
+        }
+
+        function formatCpfOrCnpjValue(val) {
+            const d = onlyTaxIdDigits(val);
+            if (d.length <= 11) {
+                if (d.length <= 3) return d;
+                if (d.length <= 6) return `${d.slice(0, 3)}.${d.slice(3)}`;
+                if (d.length <= 9) return `${d.slice(0, 3)}.${d.slice(3, 6)}.${d.slice(6)}`;
+                return `${d.slice(0, 3)}.${d.slice(3, 6)}.${d.slice(6, 9)}-${d.slice(9, 11)}`;
+            }
+            if (d.length <= 12) return `${d.slice(0, 2)}.${d.slice(2, 5)}.${d.slice(5, 8)}/${d.slice(8)}`;
+            return `${d.slice(0, 2)}.${d.slice(2, 5)}.${d.slice(5, 8)}/${d.slice(8, 12)}-${d.slice(12, 14)}`;
+        }
+
+        function formatCpfOrCnpjInput(inputEl) {
+            if (!inputEl) return;
+            inputEl.value = formatCpfOrCnpjValue(inputEl.value);
+        }
+
+        function validateCpfOrCnpj(val) {
+            const digits = onlyTaxIdDigits(val);
+            if (digits.length !== 11 && digits.length !== 14) {
+                return { valid: false, message: 'Informe um CPF com 11 números ou um CNPJ com 14 números.' };
+            }
+            if (/^(\d)\1+$/.test(digits)) {
+                return { valid: false, message: 'O CPF ou CNPJ informado não pode ter todos os dígitos iguais.' };
+            }
+            const type = digits.length === 11 ? 'CPF' : 'CNPJ';
+            return { valid: true, digits, type, formatted: formatCpfOrCnpjValue(digits) };
+        }
+
+        function formatTaxIdDisplay(val) {
+            const d = onlyTaxIdDigits(val);
+            if (!d) return escapeHtml(val || '—');
+            const label = d.length === 11 ? 'CPF' : 'CNPJ';
+            return `${label}: ${escapeHtml(formatCpfOrCnpjValue(d))}`;
+        }
+
+        function normalizeCompanyKey(name) {
+            return String(name || '')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase()
+                .replace(/[^a-z0-9\s]/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function findDuplicateCompanySubscription({ companyName, taxDigits, email, phone }, { excludeId = null, checkPendingContact = false } = {}) {
+            const list = appState.companySubscriptions || [];
+            const normName = normalizeCompanyKey(companyName);
+            const normEmail = String(email || '').trim().toLowerCase();
+            const normPhone = String(phone || '').replace(/\D/g, '');
+
+            for (const item of list) {
+                if (excludeId && item.id === excludeId) continue;
+                const itemTax = onlyTaxIdDigits(item.cnpj);
+                if (taxDigits && itemTax && itemTax === taxDigits) {
+                    return { matchType: itemTax.length === 11 ? 'CPF' : 'CNPJ', record: item };
+                }
+                if (normName && normalizeCompanyKey(item.companyName) === normName) {
+                    return { matchType: 'empresa', record: item };
+                }
+                if (checkPendingContact && item.status === 'Pendente') {
+                    if (normEmail && String(item.email || '').trim().toLowerCase() === normEmail) {
+                        return { matchType: 'e-mail', record: item };
+                    }
+                    const itemPhone = String(item.phone || '').replace(/\D/g, '');
+                    if (normPhone && normPhone.length >= 10 && itemPhone === normPhone) {
+                        return { matchType: 'WhatsApp', record: item };
+                    }
+                }
+            }
+            return null;
+        }
+
+        function showDuplicateSubscriptionToast(dup) {
+            const existing = dup.record;
+            const what = dup.matchType === 'empresa'
+                ? `a empresa "${existing.companyName}"`
+                : `este ${dup.matchType}`;
+            if (existing.status === 'Pendente') {
+                showToast(
+                    'Solicitação já registrada',
+                    `Já existe um pedido de adesão em análise para ${what}. Aguarde nosso contato no WhatsApp para envio do PIX.`,
+                    'warning'
+                );
+            } else if (existing.status === 'Ativa') {
+                showToast(
+                    'Assinatura já ativa',
+                    `Já existe cadastro ativo para ${what} (${existing.companyName}). Acesse pela Área RH ou fale com o suporte.`,
+                    'warning'
+                );
+            } else {
+                showToast(
+                    'Cadastro já existente',
+                    `Já existe cadastro registrado para ${what} (${existing.companyName}). Fale com nossa equipe comercial para reativar via PIX.`,
+                    'warning'
+                );
+            }
+        }
+
+        function checkPublicSubscriptionFlood() {
+            if (isSuperAdminUser(getCurrentStaffUser())) return { allowed: true };
+            const now = Date.now();
+            const windowMs = 15 * 60 * 1000;
+            const cooldownMs = 20 * 1000;
+            const maxInWindow = 3;
+            let recent = [];
+            try {
+                const raw = JSON.parse(localStorage.getItem(B2B_SUB_FLOOD_KEY) || '[]');
+                if (Array.isArray(raw)) recent = raw.filter(ts => typeof ts === 'number' && now - ts < windowMs);
+            } catch (_) {
+                recent = [];
+            }
+            if (recent.length > 0 && now - recent[recent.length - 1] < cooldownMs) {
+                const waitSec = Math.max(1, Math.ceil((cooldownMs - (now - recent[recent.length - 1])) / 1000));
+                return {
+                    allowed: false,
+                    title: 'Aguarde alguns segundos',
+                    message: `Você acabou de enviar uma solicitação. Aguarde ${waitSec}s antes de enviar outro cadastro.`
+                };
+            }
+            if (recent.length >= maxInWindow) {
+                return {
+                    allowed: false,
+                    title: 'Limite temporário atingido',
+                    message: 'Muitas solicitações seguidas foram enviadas deste dispositivo. Aguarde alguns minutos ou fale conosco pelo WhatsApp.'
+                };
+            }
+            return {
+                allowed: true,
+                recordSuccess: () => {
+                    recent.push(now);
+                    try { localStorage.setItem(B2B_SUB_FLOOD_KEY, JSON.stringify(recent)); } catch (_) {}
+                }
+            };
+        }
+
         function fillExampleCompanySubscription() {
-            const sample = EXAMPLE_COMPANIES_POOL[companyExampleCursor % EXAMPLE_COMPANIES_POOL.length];
-            companyExampleCursor++;
+            const existingDocs = new Set((appState.companySubscriptions || []).map(c => onlyTaxIdDigits(c.cnpj)));
+            let sample = null;
+            for (let i = 0; i < EXAMPLE_COMPANIES_POOL.length; i++) {
+                const candidate = EXAMPLE_COMPANIES_POOL[(companyExampleCursor + i) % EXAMPLE_COMPANIES_POOL.length];
+                if (!existingDocs.has(onlyTaxIdDigits(candidate.cnpj))) {
+                    sample = candidate;
+                    companyExampleCursor = companyExampleCursor + i + 1;
+                    break;
+                }
+            }
+            if (!sample) {
+                sample = EXAMPLE_COMPANIES_POOL[companyExampleCursor % EXAMPLE_COMPANIES_POOL.length];
+                companyExampleCursor++;
+            }
             document.getElementById('comp-sub-name').value = sample.companyName;
-            document.getElementById('comp-sub-cnpj').value = sample.cnpj;
+            document.getElementById('comp-sub-cnpj').value = formatCpfOrCnpjValue(sample.cnpj);
             document.getElementById('comp-sub-contact').value = sample.contactName;
             document.getElementById('comp-sub-email').value = sample.email;
             document.getElementById('comp-sub-phone').value = sample.phone;
@@ -7203,48 +7369,78 @@ ${canDeleteJobs ? `
 
         function submitCompanySubscription(event) {
             event.preventDefault();
+            if (isSubmittingCompanySub) return;
+
             const planId = document.getElementById('comp-sub-plan').value;
             const cycle = document.getElementById('comp-sub-cycle').value;
             const plan = COMPANY_PLANS[planId] || COMPANY_PLANS.profissional;
             const monthlyValue = cycle === 'annual' ? plan.annualMonthlyPrice : plan.monthlyPrice;
 
             const companyName = document.getElementById('comp-sub-name').value.trim();
-            const cnpj = document.getElementById('comp-sub-cnpj').value.trim();
+            const rawDoc = document.getElementById('comp-sub-cnpj').value.trim();
             const contactName = document.getElementById('comp-sub-contact').value.trim();
             const email = document.getElementById('comp-sub-email').value.trim().toLowerCase();
             const phone = document.getElementById('comp-sub-phone').value.trim();
             const city = document.getElementById('comp-sub-city').value.trim();
             const paymentMethod = document.getElementById('comp-sub-payment').value;
 
-            appState.companySubscriptions = appState.companySubscriptions || [];
-            appState.companySubscriptions.unshift({
-                id: 'comp-sub-' + Date.now(),
-                companyName,
-                cnpj,
-                segment: 'Empresa Parceira',
-                contactName,
-                email,
-                phone,
-                city,
-                planId: plan.id,
-                cycle,
-                monthlyValue,
-                paymentMethod,
-                status: 'Pendente',
-                isPrimary: false,
-                origin: 'Aquisição Portal',
-                createdAt: formatNowTimestamp().split(' ')[0],
-                subscriptionEndsAt: null
-            });
+            const docCheck = validateCpfOrCnpj(rawDoc);
+            if (!docCheck.valid) {
+                showToast('CNPJ ou CPF inválido', docCheck.message, 'warning');
+                document.getElementById('comp-sub-cnpj')?.focus();
+                return;
+            }
 
-            saveState();
-            refreshAtsViews();
-            closeModal('modal-company-subscription');
-            showToast(
-                'Solicitação Recebida!',
-                `Recebemos os dados de ${companyName} para o ${plan.name}. Nossa equipe entrará em contato pelo WhatsApp informado para envio do PIX e liberação imediata do seu painel.`,
-                'success'
+            const duplicate = findDuplicateCompanySubscription(
+                { companyName, taxDigits: docCheck.digits, email, phone },
+                { checkPendingContact: true }
             );
+            if (duplicate) {
+                showDuplicateSubscriptionToast(duplicate);
+                return;
+            }
+
+            const floodCheck = checkPublicSubscriptionFlood();
+            if (!floodCheck.allowed) {
+                showToast(floodCheck.title, floodCheck.message, 'warning');
+                return;
+            }
+
+            isSubmittingCompanySub = true;
+            try {
+                appState.companySubscriptions = appState.companySubscriptions || [];
+                appState.companySubscriptions.unshift({
+                    id: 'comp-sub-' + Date.now(),
+                    companyName,
+                    cnpj: docCheck.formatted,
+                    segment: 'Empresa Parceira',
+                    contactName,
+                    email,
+                    phone,
+                    city,
+                    planId: plan.id,
+                    cycle,
+                    monthlyValue,
+                    paymentMethod,
+                    status: 'Pendente',
+                    isPrimary: false,
+                    origin: 'Aquisição Portal',
+                    createdAt: formatNowTimestamp().split(' ')[0],
+                    subscriptionEndsAt: null
+                });
+
+                if (typeof floodCheck.recordSuccess === 'function') floodCheck.recordSuccess();
+                saveState();
+                refreshAtsViews();
+                closeModal('modal-company-subscription');
+                showToast(
+                    'Solicitação Recebida!',
+                    `Recebemos os dados de ${companyName} para o ${plan.name}. Nossa equipe entrará em contato pelo WhatsApp informado para envio do PIX e liberação imediata do seu painel.`,
+                    'success'
+                );
+            } finally {
+                isSubmittingCompanySub = false;
+            }
         }
 
         function toLocalIsoDate(dateObj = new Date()) {
@@ -7288,88 +7484,159 @@ ${canDeleteJobs ? `
             return Math.round((target.getTime() - todayNoon.getTime()) / 86400000);
         }
 
+        function buildCompanyWhatsappHref(comp) {
+            const digits = String(comp?.phone || '').replace(/\D/g, '');
+            if (digits.length < 10) return '';
+            const waNum = digits.startsWith('55') ? digits : `55${digits}`;
+            const plan = COMPANY_PLANS[comp.planId] || COMPANY_PLANS.profissional;
+            const text = comp.status === 'Pendente'
+                ? `Olá ${comp.contactName || ''}! Recebemos a solicitação de assinatura da ${comp.companyName} (${plan.name}) no Vagas VDC. Segue a chave PIX para liberação imediata do painel:`
+                : `Olá ${comp.contactName || ''}! Passando sobre a assinatura da ${comp.companyName} (${plan.name}) no Vagas VDC.`;
+            return `https://wa.me/${waNum}?text=${encodeURIComponent(text)}`;
+        }
+
         function getCompanyValidityHtml(comp) {
             const cycleDays = getCycleDurationDays(comp.cycle);
+            const cycleLabel = comp.cycle === 'annual' ? 'Anual' : 'Mensal';
+            const dateBr = formatIsoDateBr(comp.subscriptionEndsAt);
+
             if (comp.status === 'Pendente') {
                 return `
-                    <div class="inline-flex flex-col items-center whitespace-nowrap">
-                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">
-                            <i data-lucide="hourglass" class="w-3 h-3 text-amber-500"></i>
-                            Inicia ao ativar
-                        </span>
-                        <span class="text-[10px] text-slate-400 mt-1 tabular-nums">Ciclo de ${cycleDays} dias</span>
+                    <div class="w-[136px] mx-auto text-left">
+                        <div class="flex items-center justify-between gap-1.5 text-[11px] leading-none">
+                            <span class="inline-flex items-center gap-1 font-bold text-slate-700">
+                                <i data-lucide="hourglass" class="w-3.5 h-3.5 text-amber-500"></i>
+                                Aguardando PIX
+                            </span>
+                            <span class="text-[9.5px] font-semibold uppercase tracking-wider text-slate-400">${cycleLabel}</span>
+                        </div>
+                        <div class="mt-1.5 w-full h-1.5 rounded-full bg-slate-200/80 overflow-hidden"></div>
+                        <div class="mt-1.5 flex items-center justify-between text-[10.5px] text-slate-500 tabular-nums">
+                            <span>Inicia ao ativar</span>
+                            <span class="font-semibold text-slate-600">${cycleDays}d</span>
+                        </div>
                     </div>
                 `;
             }
             if (comp.status === 'Suspensa') {
                 return `
-                    <div class="inline-flex flex-col items-center whitespace-nowrap">
-                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-600 border border-rose-200">
-                            <i data-lucide="pause-circle" class="w-3 h-3"></i>
-                            Pausada
-                        </span>
-                        <span class="text-[10px] text-slate-400 mt-1 tabular-nums">${comp.subscriptionEndsAt ? `Venc.: ${formatIsoDateBr(comp.subscriptionEndsAt)}` : 'Aguardando PIX'}</span>
+                    <div class="w-[136px] mx-auto text-left">
+                        <div class="flex items-center justify-between gap-1.5 text-[11px] leading-none">
+                            <span class="inline-flex items-center gap-1 font-bold text-rose-600">
+                                <i data-lucide="pause-circle" class="w-3.5 h-3.5"></i>
+                                Pausada
+                            </span>
+                            <span class="text-[9.5px] font-semibold uppercase tracking-wider text-slate-400">${cycleLabel}</span>
+                        </div>
+                        <div class="mt-1.5 w-full h-1.5 rounded-full bg-rose-100 overflow-hidden"></div>
+                        <div class="mt-1.5 flex items-center justify-between text-[10.5px] text-slate-500 tabular-nums">
+                            <span>${comp.subscriptionEndsAt ? 'Vencimento' : 'Situação'}</span>
+                            <span class="font-semibold text-rose-600">${comp.subscriptionEndsAt ? dateBr : 'Sem PIX'}</span>
+                        </div>
                     </div>
                 `;
             }
+
             const days = getSubscriptionRemainingDays(comp.subscriptionEndsAt);
             if (days === null) {
                 return `<span class="text-[11px] text-slate-400">—</span>`;
             }
+
             if (days < 0) {
                 const abs = Math.abs(days);
                 return `
-                    <div class="inline-flex flex-col items-center whitespace-nowrap">
-                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200 tabular-nums">
-                            <i data-lucide="alert-octagon" class="w-3 h-3"></i>
-                            Vencida há ${abs} ${abs === 1 ? 'dia' : 'dias'}
-                        </span>
-                        <span class="text-[10px] font-semibold text-rose-600 mt-1 tabular-nums">Venceu ${formatIsoDateBr(comp.subscriptionEndsAt)}</span>
+                    <div class="w-[136px] mx-auto text-left">
+                        <div class="flex items-center justify-between gap-1.5 text-[11px] leading-none">
+                            <span class="inline-flex items-center gap-1 font-bold text-rose-700 tabular-nums">
+                                <i data-lucide="alert-octagon" class="w-3.5 h-3.5 text-rose-600"></i>
+                                Vencida há ${abs}d
+                            </span>
+                            <span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 text-[9px] font-bold uppercase tracking-wider">Atraso</span>
+                        </div>
+                        <div class="mt-1.5 w-full h-1.5 rounded-full bg-rose-100 overflow-hidden">
+                            <div class="h-full rounded-full bg-rose-500" style="width: 100%"></div>
+                        </div>
+                        <div class="mt-1.5 flex items-center justify-between text-[10.5px] tabular-nums">
+                            <span class="text-rose-600/80">Venceu</span>
+                            <span class="font-bold text-rose-700">${dateBr}</span>
+                        </div>
                     </div>
                 `;
             }
+
             if (days === 0) {
                 return `
-                    <div class="inline-flex flex-col items-center whitespace-nowrap">
-                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-[#9a3d00] border border-amber-300 tabular-nums">
-                            <span class="w-1.5 h-1.5 rounded-full bg-[#F57C00] animate-brand-pulse"></span>
-                            Vence hoje
-                        </span>
-                        <span class="text-[10px] font-semibold text-[#9a3d00] mt-1 tabular-nums">${formatIsoDateBr(comp.subscriptionEndsAt)}</span>
+                    <div class="w-[136px] mx-auto text-left">
+                        <div class="flex items-center justify-between gap-1.5 text-[11px] leading-none">
+                            <span class="inline-flex items-center gap-1.5 font-bold text-[#9a3d00] tabular-nums">
+                                <span class="w-2 h-2 rounded-full bg-[#F57C00] animate-brand-pulse"></span>
+                                Vence hoje
+                            </span>
+                            <span class="px-1.5 py-0.5 rounded bg-amber-100 text-[#9a3d00] text-[9px] font-bold uppercase tracking-wider">Hoje</span>
+                        </div>
+                        <div class="mt-1.5 w-full h-1.5 rounded-full bg-amber-100 overflow-hidden">
+                            <div class="h-full rounded-full bg-[#F57C00]" style="width: 100%"></div>
+                        </div>
+                        <div class="mt-1.5 flex items-center justify-between text-[10.5px] tabular-nums">
+                            <span class="text-[#9a3d00]/80">Vencimento</span>
+                            <span class="font-bold text-[#9a3d00]">${dateBr}</span>
+                        </div>
                     </div>
                 `;
             }
+
+            const pct = Math.max(8, Math.min(100, Math.round((days / cycleDays) * 100)));
+
             if (days <= 7) {
                 return `
-                    <div class="inline-flex flex-col items-center whitespace-nowrap">
-                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-[#9a3d00] border border-amber-200 tabular-nums">
-                            <i data-lucide="clock" class="w-3 h-3 text-[#F57C00]"></i>
-                            ${days === 1 ? 'Falta 1 dia' : `Faltam ${days} dias`}
-                        </span>
-                        <span class="text-[10px] font-semibold text-[#9a3d00] mt-1 tabular-nums">Vence ${formatIsoDateBr(comp.subscriptionEndsAt)}</span>
+                    <div class="w-[136px] mx-auto text-left">
+                        <div class="flex items-center justify-between gap-1.5 text-[11px] leading-none">
+                            <span class="inline-flex items-center gap-1 font-bold text-[#9a3d00] tabular-nums">
+                                <i data-lucide="clock" class="w-3.5 h-3.5 text-[#F57C00]"></i>
+                                ${days === 1 ? 'Falta 1 dia' : `Faltam ${days} dias`}
+                            </span>
+                            <span class="px-1.5 py-0.5 rounded bg-amber-100 text-[#9a3d00] text-[9px] font-bold uppercase tracking-wider">Renovar</span>
+                        </div>
+                        <div class="mt-1.5 w-full h-1.5 rounded-full bg-amber-100 overflow-hidden">
+                            <div class="h-full rounded-full bg-[#F57C00]" style="width: ${pct}%"></div>
+                        </div>
+                        <div class="mt-1.5 flex items-center justify-between text-[10.5px] tabular-nums">
+                            <span class="text-slate-500">Vence</span>
+                            <span class="font-bold text-[#9a3d00]">${dateBr}</span>
+                        </div>
                     </div>
                 `;
             }
+
             return `
-                <div class="inline-flex flex-col items-center whitespace-nowrap">
-                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-[#15803d] border border-emerald-200 tabular-nums">
-                        <i data-lucide="calendar-check" class="w-3 h-3 text-[#27AE60]"></i>
-                        Faltam ${days} dias
-                    </span>
-                    <span class="text-[10px] text-slate-500 mt-1 tabular-nums">Vence ${formatIsoDateBr(comp.subscriptionEndsAt)}</span>
+                <div class="w-[136px] mx-auto text-left">
+                    <div class="flex items-center justify-between gap-1.5 text-[11px] leading-none">
+                        <span class="inline-flex items-center gap-1 font-bold text-[#071a3a] tabular-nums">
+                            <i data-lucide="calendar-check" class="w-3.5 h-3.5 text-[#27AE60]"></i>
+                            ${days} dias
+                        </span>
+                        <span class="text-[9.5px] font-semibold uppercase tracking-wider text-slate-400">${cycleLabel}</span>
+                    </div>
+                    <div class="mt-1.5 w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                        <div class="h-full rounded-full bg-[#27AE60]" style="width: ${pct}%"></div>
+                    </div>
+                    <div class="mt-1.5 flex items-center justify-between text-[10.5px] tabular-nums">
+                        <span class="text-slate-400">Vence</span>
+                        <span class="font-semibold text-slate-600">${dateBr}</span>
+                    </div>
                 </div>
             `;
         }
 
         function getCompanyStatusBadgeHtml(status) {
             const statusStyles = {
-                'Ativa': { badge: 'bg-emerald-50 text-[#15803d] border-emerald-200', dot: 'bg-[#27AE60]' },
-                'Pendente': { badge: 'bg-amber-50 text-amber-700 border-amber-200', dot: 'bg-amber-500' },
-                'Suspensa': { badge: 'bg-rose-50 text-rose-600 border-rose-200', dot: 'bg-rose-500' }
+                'Ativa': { badge: 'bg-emerald-50/90 text-[#15803d] border-emerald-200/90', dot: 'bg-[#27AE60]' },
+                'Pendente': { badge: 'bg-amber-50/90 text-[#9a3d00] border-amber-200/90', dot: 'bg-[#F57C00] animate-brand-pulse' },
+                'Suspensa': { badge: 'bg-rose-50/90 text-rose-600 border-rose-200/90', dot: 'bg-rose-500' }
             };
             const st = statusStyles[status] || statusStyles['Pendente'];
             return `
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${st.badge}">
+                <span class="inline-flex items-center justify-center min-w-[82px] h-6 gap-1.5 px-2.5 rounded-full text-[11px] font-bold border ${st.badge}">
                     <span class="w-1.5 h-1.5 rounded-full ${st.dot}"></span>
                     ${escapeHtml(status)}
                 </span>
@@ -7421,49 +7688,75 @@ ${canDeleteJobs ? `
             tbody.innerHTML = list.map(sub => {
                 const plan = COMPANY_PLANS[sub.planId] || COMPANY_PLANS.profissional;
                 const cycleDays = getCycleDurationDays(sub.cycle);
+                const remDays = sub.status === 'Ativa' ? getSubscriptionRemainingDays(sub.subscriptionEndsAt) : null;
+                const isUrgent = remDays !== null && remDays <= 7;
+                const rowTone = (remDays !== null && remDays < 0)
+                    ? 'bg-rose-50/30 hover:bg-rose-50/55'
+                    : isUrgent
+                        ? 'bg-amber-50/30 hover:bg-amber-50/55'
+                        : sub.status === 'Pendente'
+                            ? 'bg-orange-50/20 hover:bg-orange-50/45'
+                            : 'hover:bg-slate-50/80';
+                const waHref = buildCompanyWhatsappHref(sub);
+                const renewBtnCls = isUrgent
+                    ? 'h-8 px-2.5 inline-flex items-center gap-1.5 rounded-[8px] text-[11.5px] font-bold bg-[#27AE60] hover:bg-[#219653] text-white border border-[#27AE60] shadow-sm transition cursor-pointer'
+                    : 'h-8 px-2.5 inline-flex items-center gap-1.5 rounded-[8px] text-[11.5px] font-bold bg-emerald-50 hover:bg-emerald-100 text-[#15803d] border border-emerald-200/90 hover:border-emerald-300 transition cursor-pointer';
+
                 return `
-                    <tr class="hover:bg-slate-50/80 transition">
-                        <td class="py-3.5 pl-4 pr-3">
-                            <p class="font-bold text-[#071a3a]">${escapeHtml(sub.companyName)}</p>
-                            <p class="text-[11px] text-slate-500 mt-0.5">CNPJ: ${escapeHtml(sub.cnpj)} · ${escapeHtml(sub.city || '')}</p>
+                    <tr class="${rowTone} transition">
+                        <td class="py-3.5 pl-4 pr-2.5 max-w-[210px]">
+                            <p class="font-bold text-[#071a3a] truncate" title="${escapeHtml(sub.companyName)}">${escapeHtml(sub.companyName)}</p>
+                            <p class="text-[11px] text-slate-500 mt-0.5 truncate">${formatTaxIdDisplay(sub.cnpj)} · ${escapeHtml(sub.city || '')}</p>
                         </td>
-                        <td class="py-3.5 px-3 text-xs">
-                            <p class="font-semibold text-[#071a3a]">${escapeHtml(sub.contactName)}</p>
-                            <p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(sub.phone)} · ${escapeHtml(sub.email)}</p>
+                        <td class="py-3.5 px-2.5 text-xs max-w-[185px]">
+                            <p class="font-semibold text-[#071a3a] truncate">${escapeHtml(sub.contactName)}</p>
+                            <div class="text-[11px] mt-0.5">
+                                ${waHref
+                                    ? `<a href="${waHref}" target="_blank" rel="noopener noreferrer" title="Enviar PIX ou mensagem no WhatsApp" class="inline-flex items-center gap-1 text-[#15803d] hover:underline font-semibold tabular-nums"><i data-lucide="message-circle" class="w-3 h-3"></i>${escapeHtml(sub.phone)}</a>`
+                                    : `<span class="text-slate-500 tabular-nums">${escapeHtml(sub.phone)}</span>`}
+                            </div>
+                            <p class="text-[10.5px] text-slate-500 truncate mt-0.5" title="${escapeHtml(sub.email)}">${escapeHtml(sub.email)}</p>
                         </td>
-                        <td class="py-3.5 px-3 text-xs">
+                        <td class="py-3.5 px-2.5 text-xs whitespace-nowrap">
                             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-orange-50 text-[#9a3d00] border border-orange-200">
                                 ${escapeHtml(plan.name)}
                             </span>
                             <span class="block text-[10px] text-slate-500 mt-1">${sub.cycle === 'annual' ? 'Ciclo Anual (20% OFF)' : 'Ciclo Mensal'} · ${escapeHtml(sub.paymentMethod)}</span>
                         </td>
-                        <td class="py-3.5 px-3 text-right tabular-nums font-bold text-[#071a3a] whitespace-nowrap">
-                            R$ ${Number(sub.monthlyValue).toLocaleString('pt-BR')}/mês
+                        <td class="py-3.5 px-2.5 text-right tabular-nums font-bold text-[#071a3a] whitespace-nowrap">
+                            R$ ${Number(sub.monthlyValue).toLocaleString('pt-BR')}<span class="text-[11px] font-medium text-slate-500">/mês</span>
                         </td>
-                        <td class="py-3.5 px-3 text-center">
+                        <td class="py-3.5 px-2.5 text-center">
                             ${getCompanyValidityHtml(sub)}
                         </td>
-                        <td class="py-3.5 px-3 text-center">
+                        <td class="py-3.5 px-2.5 text-center">
                             ${getCompanyStatusBadgeHtml(sub.status)}
                         </td>
-                        <td class="py-3.5 pl-3 pr-4 text-right whitespace-nowrap">
+                        <td class="py-3.5 pl-2.5 pr-4 text-center whitespace-nowrap">
                             ${superAdmin ? `
-                                <div class="inline-flex items-center justify-end gap-1.5">
-                                    ${(sub.status !== 'Ativa' ? `
-                                        <button type="button" data-action="activate-company-sub" data-sub-id="${escapeHtml(sub.id)}" class="btn-brand-primary h-8 px-3 text-xs cursor-pointer">
-                                            Ativar
+                                <div class="inline-flex items-center justify-center gap-1.5">
+                                    ${sub.status !== 'Ativa' ? `
+                                        <button type="button" data-action="activate-company-sub" data-sub-id="${escapeHtml(sub.id)}" class="btn-brand-primary h-8 px-3 text-[11.5px] cursor-pointer">
+                                            <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                                            <span>Ativar</span>
                                         </button>
                                     ` : `
-                                        <button type="button" data-action="renew-company-sub" data-sub-id="${escapeHtml(sub.id)}" title="Renovar ciclo (+${cycleDays} dias)" class="icon-action-btn text-[#15803d] hover:bg-emerald-50 hover:border-emerald-200 cursor-pointer">
+                                        <button type="button" data-action="renew-company-sub" data-sub-id="${escapeHtml(sub.id)}" title="Confirmar PIX e renovar ciclo (+${cycleDays} dias)" class="${renewBtnCls}">
                                             <i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i>
+                                            <span>Renovar</span>
                                         </button>
-                                        <button type="button" data-action="suspend-company-sub" data-sub-id="${escapeHtml(sub.id)}" class="btn-brand-secondary h-8 px-3 text-xs cursor-pointer">
-                                            Suspender
+                                    `}
+                                    <div class="inline-flex items-center rounded-[8px] border border-slate-200/90 bg-white divide-x divide-slate-200/80 overflow-hidden shadow-sm">
+                                        ${sub.status === 'Ativa' ? `
+                                            <button type="button" data-action="suspend-company-sub" data-sub-id="${escapeHtml(sub.id)}" title="Suspender assinatura" class="h-8 px-2.5 inline-flex items-center gap-1 text-[11.5px] font-semibold text-slate-600 hover:bg-amber-50 hover:text-[#9a3d00] transition cursor-pointer">
+                                                <i data-lucide="pause-circle" class="w-3.5 h-3.5"></i>
+                                                <span>Suspender</span>
+                                            </button>
+                                        ` : ''}
+                                        <button type="button" data-action="delete-company-sub" data-sub-id="${escapeHtml(sub.id)}" title="Excluir assinatura" aria-label="Excluir assinatura de ${escapeHtml(sub.companyName)}" class="w-8 h-8 inline-flex items-center justify-center text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer">
+                                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                                         </button>
-                                    `)}
-                                    <button type="button" data-action="delete-company-sub" data-sub-id="${escapeHtml(sub.id)}" title="Excluir assinatura" class="icon-action-btn text-slate-500 hover:text-rose-600 hover:bg-rose-50 hover:border-rose-200 cursor-pointer">
-                                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                                    </button>
+                                    </div>
                                 </div>
                             ` : '<span class="text-[11px] text-slate-500">Exclusivo Super Admin</span>'}
                         </td>
@@ -7585,7 +7878,7 @@ ${canDeleteJobs ? `
             document.getElementById('btn-sa-comp-submit').innerHTML = '<i data-lucide="save" class="w-4 h-4"></i><span>Salvar Alterações</span>';
 
             document.getElementById('sa-comp-name').value = comp.companyName || '';
-            document.getElementById('sa-comp-cnpj').value = comp.cnpj || '';
+            document.getElementById('sa-comp-cnpj').value = formatCpfOrCnpjValue(comp.cnpj || '');
             document.getElementById('sa-comp-segment').value = comp.segment || 'Empresarial';
             document.getElementById('sa-comp-city').value = comp.city || '';
             document.getElementById('sa-comp-contact').value = comp.contactName || '';
@@ -7607,10 +7900,22 @@ ${canDeleteJobs ? `
         }
 
         function fillExampleSuperAdminCompany() {
-            const sample = EXAMPLE_SA_COMPANIES_POOL[saCompanyExampleCursor % EXAMPLE_SA_COMPANIES_POOL.length];
-            saCompanyExampleCursor++;
+            const existingDocs = new Set((appState.companySubscriptions || []).map(c => onlyTaxIdDigits(c.cnpj)));
+            let sample = null;
+            for (let i = 0; i < EXAMPLE_SA_COMPANIES_POOL.length; i++) {
+                const candidate = EXAMPLE_SA_COMPANIES_POOL[(saCompanyExampleCursor + i) % EXAMPLE_SA_COMPANIES_POOL.length];
+                if (!existingDocs.has(onlyTaxIdDigits(candidate.cnpj))) {
+                    sample = candidate;
+                    saCompanyExampleCursor = saCompanyExampleCursor + i + 1;
+                    break;
+                }
+            }
+            if (!sample) {
+                sample = EXAMPLE_SA_COMPANIES_POOL[saCompanyExampleCursor % EXAMPLE_SA_COMPANIES_POOL.length];
+                saCompanyExampleCursor++;
+            }
             document.getElementById('sa-comp-name').value = sample.companyName;
-            document.getElementById('sa-comp-cnpj').value = sample.cnpj;
+            document.getElementById('sa-comp-cnpj').value = formatCpfOrCnpjValue(sample.cnpj);
             document.getElementById('sa-comp-segment').value = sample.segment;
             document.getElementById('sa-comp-city').value = sample.city;
             document.getElementById('sa-comp-contact').value = sample.contactName;
@@ -7642,9 +7947,27 @@ ${canDeleteJobs ? `
                 ? rawExpires
                 : (status === 'Ativa' ? addDaysToIsoDate(new Date(), getCycleDurationDays(cycle)) : null);
 
+            const companyName = document.getElementById('sa-comp-name').value.trim();
+            const rawDoc = document.getElementById('sa-comp-cnpj').value.trim();
+            const docCheck = validateCpfOrCnpj(rawDoc);
+            if (!docCheck.valid) {
+                showToast('CNPJ ou CPF inválido', docCheck.message, 'warning');
+                document.getElementById('sa-comp-cnpj')?.focus();
+                return;
+            }
+
+            const duplicate = findDuplicateCompanySubscription(
+                { companyName, taxDigits: docCheck.digits },
+                { excludeId: editingCompanyId }
+            );
+            if (duplicate) {
+                showDuplicateSubscriptionToast(duplicate);
+                return;
+            }
+
             const payload = {
-                companyName: document.getElementById('sa-comp-name').value.trim(),
-                cnpj: document.getElementById('sa-comp-cnpj').value.trim(),
+                companyName,
+                cnpj: docCheck.formatted,
                 segment: document.getElementById('sa-comp-segment').value.trim() || 'Empresarial',
                 city: document.getElementById('sa-comp-city').value.trim(),
                 contactName: document.getElementById('sa-comp-contact').value.trim(),
@@ -7761,8 +8084,9 @@ ${canDeleteJobs ? `
                 if (statusFilter && c.status !== statusFilter) return false;
                 if (planFilter && c.planId !== planFilter) return false;
                 if (!search) return true;
-                const hay = [c.companyName, c.cnpj, c.contactName, c.city, c.segment, c.email].join(' ').toLowerCase();
-                return hay.includes(search);
+                const searchDigits = search.replace(/\D/g, '');
+                const hay = [c.companyName, c.cnpj, onlyTaxIdDigits(c.cnpj), c.contactName, c.city, c.segment, c.email].join(' ').toLowerCase();
+                return hay.includes(search) || (searchDigits.length >= 3 && onlyTaxIdDigits(c.cnpj).includes(searchDigits));
             });
 
             const superAdmin = isSuperAdminUser();
@@ -7781,67 +8105,89 @@ ${canDeleteJobs ? `
                     const jobsCount = appState.jobs.filter(j => (j.companyId || 'comp-fran') === comp.id).length;
                     const usersCount = appState.staffUsers.filter(u => u.companyId === comp.id).length;
                     const cycleDays = getCycleDurationDays(comp.cycle);
+                    const remDays = comp.status === 'Ativa' ? getSubscriptionRemainingDays(comp.subscriptionEndsAt) : null;
+                    const isUrgent = remDays !== null && remDays <= 7;
+                    const rowTone = (remDays !== null && remDays < 0)
+                        ? 'bg-rose-50/30 hover:bg-rose-50/55'
+                        : isUrgent
+                            ? 'bg-amber-50/30 hover:bg-amber-50/55'
+                            : comp.status === 'Pendente'
+                                ? 'bg-orange-50/20 hover:bg-orange-50/45'
+                                : 'hover:bg-slate-50/80';
+                    const waHref = buildCompanyWhatsappHref(comp);
+                    const renewBtnCls = isUrgent
+                        ? 'h-8 px-2.5 inline-flex items-center gap-1.5 rounded-[8px] text-[11.5px] font-bold bg-[#27AE60] hover:bg-[#219653] text-white border border-[#27AE60] shadow-sm transition cursor-pointer'
+                        : 'h-8 px-2.5 inline-flex items-center gap-1.5 rounded-[8px] text-[11.5px] font-bold bg-emerald-50 hover:bg-emerald-100 text-[#15803d] border border-emerald-200/90 hover:border-emerald-300 transition cursor-pointer';
 
                     return `
-                        <tr class="hover:bg-slate-50/80 transition">
-                            <td class="py-3.5 pl-4 pr-3 max-w-[230px]">
-                                <p class="font-bold text-[#071a3a]">${escapeHtml(comp.companyName)}</p>
-                                <p class="text-[11px] text-slate-500 mt-0.5">
-                                    CNPJ: ${escapeHtml(comp.cnpj)} · ${escapeHtml(comp.segment || 'Empresarial')} · ${escapeHtml(comp.city || '')}
+                        <tr class="${rowTone} transition">
+                            <td class="py-3.5 pl-4 pr-2.5 max-w-[195px]">
+                                <p class="font-bold text-[#071a3a] truncate" title="${escapeHtml(comp.companyName)}">${escapeHtml(comp.companyName)}</p>
+                                <p class="text-[11px] text-slate-500 mt-0.5 truncate" title="${formatTaxIdDisplay(comp.cnpj)} · ${escapeHtml(comp.segment || 'Empresarial')} · ${escapeHtml(comp.city || '')}">
+                                    ${formatTaxIdDisplay(comp.cnpj)}
                                 </p>
+                                <p class="text-[10.5px] text-slate-400 truncate">${escapeHtml(comp.city || comp.segment || '')}</p>
                             </td>
-                            <td class="py-3.5 px-3 text-xs max-w-[200px]">
-                                <p class="font-semibold text-[#071a3a]">${escapeHtml(comp.contactName)}</p>
-                                <p class="text-[11px] text-slate-500 break-words mt-0.5">${escapeHtml(comp.phone)} · ${escapeHtml(comp.email)}</p>
+                            <td class="py-3.5 px-2.5 text-xs max-w-[175px]">
+                                <p class="font-semibold text-[#071a3a] truncate" title="${escapeHtml(comp.contactName)}">${escapeHtml(comp.contactName)}</p>
+                                <div class="text-[11px] mt-0.5">
+                                    ${waHref
+                                        ? `<a href="${waHref}" target="_blank" rel="noopener noreferrer" title="Enviar PIX ou mensagem no WhatsApp" class="inline-flex items-center gap-1 text-[#15803d] hover:underline font-semibold tabular-nums"><i data-lucide="message-circle" class="w-3 h-3"></i>${escapeHtml(comp.phone)}</a>`
+                                        : `<span class="text-slate-500 tabular-nums">${escapeHtml(comp.phone)}</span>`}
+                                </div>
+                                <p class="text-[10.5px] text-slate-500 truncate mt-0.5" title="${escapeHtml(comp.email)}">${escapeHtml(comp.email)}</p>
                             </td>
-                            <td class="py-3.5 px-3 text-xs whitespace-nowrap">
+                            <td class="py-3.5 px-2.5 text-xs whitespace-nowrap">
                                 <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-orange-50 text-[#9a3d00] border border-orange-200">
                                     ${escapeHtml(plan.name)}
                                 </span>
                                 <span class="block text-[10px] text-slate-500 mt-1">${escapeHtml(comp.origin || 'Aquisição Portal')} · ${comp.cycle === 'annual' ? 'Anual' : 'Mensal'}</span>
                             </td>
-                            <td class="py-3.5 px-3 text-center text-xs tabular-nums whitespace-nowrap">
-                                <span class="font-bold text-[#071a3a]">${jobsCount}</span> <span class="text-slate-500">vaga(s)</span>
-                                <span class="mx-1 text-slate-300">·</span>
-                                <span class="font-bold text-[#9a3d00]">${usersCount}</span> <span class="text-slate-500">login(s)</span>
+                            <td class="py-3.5 px-2.5 text-center text-[11px] tabular-nums whitespace-nowrap leading-tight">
+                                <p><span class="font-bold text-[#071a3a]">${jobsCount}</span> <span class="text-slate-500">vaga(s)</span></p>
+                                <p class="mt-0.5"><span class="font-bold text-[#9a3d00]">${usersCount}</span> <span class="text-slate-500">login(s)</span></p>
                             </td>
-                            <td class="py-3.5 px-3 text-right tabular-nums font-bold text-[#071a3a] whitespace-nowrap">
-                                R$ ${Number(comp.monthlyValue).toLocaleString('pt-BR')}/mês
+                            <td class="py-3.5 px-2.5 text-right tabular-nums font-bold text-[#071a3a] whitespace-nowrap">
+                                R$ ${Number(comp.monthlyValue).toLocaleString('pt-BR')}<span class="text-[11px] font-medium text-slate-500">/mês</span>
                             </td>
-                            <td class="py-3.5 px-3 text-center">
+                            <td class="py-3.5 px-2.5 text-center">
                                 ${getCompanyValidityHtml(comp)}
                             </td>
-                            <td class="py-3.5 px-3 text-center">
+                            <td class="py-3.5 px-2.5 text-center">
                                 ${getCompanyStatusBadgeHtml(comp.status)}
                             </td>
-                            <td class="py-3.5 pl-3 pr-4 text-right whitespace-nowrap">
+                            <td class="py-3.5 pl-2.5 pr-4 text-center whitespace-nowrap">
                                 ${superAdmin ? `
-                                    <div class="inline-flex items-center justify-end gap-1.5">
-                                        <span class="inline-flex w-[88px] justify-end">
-                                        ${(comp.status !== 'Ativa' ? `
-                                            <button type="button" data-action="sa-activate-company" data-comp-id="${escapeHtml(comp.id)}" class="btn-brand-primary w-full h-8 px-2.5 text-xs cursor-pointer">
-                                                Ativar
+                                    <div class="inline-flex items-center justify-center gap-1.5">
+                                        ${comp.status !== 'Ativa' ? `
+                                            <button type="button" data-action="sa-activate-company" data-comp-id="${escapeHtml(comp.id)}" class="btn-brand-primary h-8 px-2.5 text-[11px] cursor-pointer">
+                                                <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                                                <span>Ativar</span>
                                             </button>
                                         ` : `
-                                            <button type="button" data-action="sa-suspend-company" data-comp-id="${escapeHtml(comp.id)}" class="btn-brand-secondary w-full h-8 px-2.5 text-xs cursor-pointer">
-                                                Suspender
-                                            </button>
-                                        `)}
-                                        </span>
-                                        ${comp.status === 'Ativa' ? `
-                                            <button type="button" data-action="sa-renew-company" data-comp-id="${escapeHtml(comp.id)}" title="Renovar ciclo (+${cycleDays} dias)" class="icon-action-btn text-[#15803d] hover:bg-emerald-50 hover:border-emerald-200 cursor-pointer">
+                                            <button type="button" data-action="sa-renew-company" data-comp-id="${escapeHtml(comp.id)}" title="Confirmar PIX e renovar ciclo (+${cycleDays} dias)" class="${renewBtnCls}">
                                                 <i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i>
+                                                <span>Renovar</span>
                                             </button>
-                                        ` : ''}
-                                        <button type="button" data-action="sa-create-admin" data-comp-id="${escapeHtml(comp.id)}" title="Criar login Admin RH para esta empresa" class="h-8 px-2.5 inline-flex items-center justify-center rounded-[8px] text-xs font-semibold border border-slate-200 bg-white hover:border-orange-300 hover:bg-orange-50 text-slate-600 hover:text-[#9a3d00] transition cursor-pointer">
-                                            + Acesso RH
+                                        `}
+                                        <button type="button" data-action="sa-create-admin" data-comp-id="${escapeHtml(comp.id)}" title="Criar login Admin RH para esta empresa" class="h-8 px-2.5 inline-flex items-center justify-center gap-1 rounded-[8px] text-[11px] font-semibold border border-slate-200/90 bg-white hover:border-[#071a3a] hover:bg-[#071a3a] text-[#071a3a] hover:text-white shadow-sm transition cursor-pointer">
+                                            <i data-lucide="user-plus" class="w-3.5 h-3.5 text-[#F57C00]"></i>
+                                            <span>Acesso RH</span>
                                         </button>
-                                        <button type="button" data-action="sa-edit-company" data-comp-id="${escapeHtml(comp.id)}" title="Editar empresa" class="icon-action-btn text-slate-600 hover:text-[#071a3a] hover:bg-slate-100 cursor-pointer">
-                                            <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
-                                        </button>
-                                        <button type="button" data-action="sa-delete-company" data-comp-id="${escapeHtml(comp.id)}" title="Excluir empresa" class="icon-action-btn text-slate-500 hover:text-rose-600 hover:bg-rose-50 hover:border-rose-200 cursor-pointer">
-                                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                                        </button>
+                                        <div class="inline-flex items-center rounded-[8px] border border-slate-200/90 bg-white divide-x divide-slate-200/80 overflow-hidden shadow-sm">
+                                            ${comp.status === 'Ativa' ? `
+                                                <button type="button" data-action="sa-suspend-company" data-comp-id="${escapeHtml(comp.id)}" title="Suspender assinatura" class="h-8 px-2 inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 hover:bg-amber-50 hover:text-[#9a3d00] transition cursor-pointer">
+                                                    <i data-lucide="pause-circle" class="w-3.5 h-3.5"></i>
+                                                    <span>Suspender</span>
+                                                </button>
+                                            ` : ''}
+                                            <button type="button" data-action="sa-edit-company" data-comp-id="${escapeHtml(comp.id)}" title="Editar empresa e vencimento" aria-label="Editar ${escapeHtml(comp.companyName)}" class="w-8 h-8 inline-flex items-center justify-center text-slate-600 hover:text-[#071a3a] hover:bg-slate-100 transition cursor-pointer">
+                                                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                                            </button>
+                                            <button type="button" data-action="sa-delete-company" data-comp-id="${escapeHtml(comp.id)}" title="Excluir empresa" aria-label="Excluir ${escapeHtml(comp.companyName)}" class="w-8 h-8 inline-flex items-center justify-center text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer">
+                                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                            </button>
+                                        </div>
                                     </div>
                                 ` : '<span class="text-[11px] text-slate-500">Requer Super Admin</span>'}
                             </td>
