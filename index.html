@@ -2134,27 +2134,27 @@
                             <h4 class="eyebrow-v3 text-[#9a3d00]"><span class="syn">[ 01 ]</span> Dados Básicos &amp; Contato</h4>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                                 <div>
-                                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nome Completo *</label>
+                                    <label for="app-name" class="block text-xs font-semibold text-slate-700 mb-1.5">Nome Completo *</label>
                                     <input type="text" id="app-name" required placeholder="Ex: Mariana Costa" class="brand-input w-full h-10 px-3.5 text-sm">
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">E-mail Profissional *</label>
+                                    <label for="app-email" class="block text-xs font-semibold text-slate-700 mb-1.5">E-mail Profissional *</label>
                                     <input type="email" id="app-email" required placeholder="mariana.costa@email.com" class="brand-input w-full h-10 px-3.5 text-sm">
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Telefone / WhatsApp *</label>
+                                    <label for="app-phone" class="block text-xs font-semibold text-slate-700 mb-1.5">Telefone / WhatsApp *</label>
                                     <input type="tel" id="app-phone" required placeholder="(77) 99876-5432" class="brand-input w-full h-10 px-3.5 text-sm">
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Cidade / Estado *</label>
+                                    <label for="app-city" class="block text-xs font-semibold text-slate-700 mb-1.5">Cidade / Estado *</label>
                                     <input type="text" id="app-city" required placeholder="Ex: Vitória da Conquista, BA" class="brand-input w-full h-10 px-3.5 text-sm">
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Pretensão Salarial</label>
+                                    <label for="app-salary-exp" class="block text-xs font-semibold text-slate-700 mb-1.5">Pretensão Salarial</label>
                                     <input type="text" id="app-salary-exp" placeholder="Ex: R$ 2.800" class="brand-input w-full h-10 px-3.5 text-sm">
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Como conheceu a vaga?</label>
+                                    <label for="app-source" class="block text-xs font-semibold text-slate-700 mb-1.5">Como conheceu a vaga?</label>
                                     <select id="app-source" class="brand-input w-full h-10 px-3.5 text-sm">
                                         <option value="Vagas VDC">Vagas VDC</option>
                                         <option value="Indicação">Indicação Interna</option>
@@ -2168,7 +2168,7 @@
                         <!-- Bloco 2: Resumo Profissional -->
                         <div class="bg-white p-4 sm:p-5 rounded-[12px] border border-slate-200/80 space-y-2.5">
                             <h4 class="eyebrow-v3 text-[#9a3d00]"><span class="syn">[ 02 ]</span> Resumo Profissional / Objetivo *</h4>
-                            <textarea id="app-summary" rows="2" required placeholder="Apresente brevemente sua trajetória, especialidades e o que busca na próxima oportunidade..." class="brand-input w-full px-3.5 py-2.5 text-sm"></textarea>
+                            <textarea id="app-summary" aria-label="Resumo Profissional / Objetivo" rows="2" required placeholder="Apresente brevemente sua trajetória, especialidades e o que busca na próxima oportunidade..." class="brand-input w-full px-3.5 py-2.5 text-sm"></textarea>
                         </div>
 
                         <!-- Bloco 3: Experiência Profissional -->
@@ -2198,7 +2198,7 @@
                         <!-- Bloco 5: Habilidades -->
                         <div class="bg-white p-4 sm:p-5 rounded-[12px] border border-slate-200/80 space-y-2">
                             <h4 class="eyebrow-v3 text-[#9a3d00]"><span class="syn">[ 05 ]</span> Principais Habilidades e Ferramentas *</h4>
-                            <input type="text" id="app-skills" required placeholder="Separe por vírgula. Ex: Contas a Pagar, Excel, Organização, Atendimento" class="brand-input w-full h-10 px-3.5 text-sm">
+                            <input type="text" id="app-skills" aria-label="Principais Habilidades e Ferramentas" required placeholder="Separe por vírgula. Ex: Contas a Pagar, Excel, Organização, Atendimento" class="brand-input w-full h-10 px-3.5 text-sm">
                             <p class="text-[11px] text-slate-500">Essas competências alimentam o cálculo automático de compatibilidade (Match %) para os recrutadores.</p>
                         </div>
 
@@ -2257,41 +2257,23 @@
                     <p class="form-section-title"><span class="syn">[</span> Identificação da vaga <span class="syn">]</span></p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Título do Cargo *</label>
+                            <label for="new-job-title" class="block text-xs font-semibold text-slate-700 mb-1.5">Título do Cargo *</label>
                             <input type="text" id="new-job-title" required placeholder="Ex: Analista Financeiro Pleno" class="brand-input w-full h-10 px-3.5 text-sm">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Empresa Contratante *</label>
+                            <label for="new-job-company" class="block text-xs font-semibold text-slate-700 mb-1.5">Empresa Contratante *</label>
                             <select id="new-job-company" required class="brand-input w-full h-10 px-3.5 text-sm"></select>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Área / Departamento *</label>
-                            <div class="flex items-center gap-1.5">
-                                <select id="new-job-dept" required class="brand-input flex-1 min-w-0 h-10 px-3.5 text-sm"></select>
-                                <button type="button" onclick="toggleNewDeptForm()" title="Criar nova área" class="w-10 h-10 inline-flex items-center justify-center rounded-[8px] bg-orange-50 hover:bg-orange-100 text-[#9a3d00] border border-orange-200 transition shrink-0 cursor-pointer">
-                                    <i data-lucide="plus" class="w-4 h-4"></i>
-                                </button>
-                                <button type="button" onclick="confirmRemoveSelectedJobDept()" title="Remover área selecionada" class="w-10 h-10 inline-flex items-center justify-center rounded-[8px] bg-slate-50 hover:bg-rose-50 text-slate-600 hover:text-rose-600 border border-slate-200 hover:border-rose-200 transition shrink-0 cursor-pointer">
-                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
-                                </button>
-                            </div>
-                            <div id="new-dept-inline-box" class="hidden mt-2 p-3 rounded-[10px] bg-orange-50/70 border border-orange-200/80 space-y-2">
-                                <label for="custom-dept-input" class="block text-[11px] font-bold uppercase tracking-wider text-[#9a3d00]">Nova Área / Departamento</label>
-                                <div class="flex items-center gap-1.5">
-                                    <input type="text" id="custom-dept-input" onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomJobDept();}" placeholder="Ex: Engenharia, Comercial..." class="brand-input flex-1 min-w-0 min-h-[36px] h-[36px] px-2.5 text-xs">
-                                    <button type="button" onclick="addCustomJobDept()" class="btn-brand-primary h-9 px-3 text-xs shrink-0 cursor-pointer">Adicionar</button>
-                                    <button type="button" onclick="toggleNewDeptForm(false)" title="Cancelar" class="btn-brand-secondary w-9 h-9 p-0 text-xs shrink-0 cursor-pointer">
-                                        <i data-lucide="x" class="w-3.5 h-3.5"></i>
-                                    </button>
-                                </div>
-                            </div>
+                            <label for="new-job-dept" class="block text-xs font-semibold text-slate-700 mb-1.5">Área / Departamento *</label>
+                            <input type="text" id="new-job-dept" maxlength="60" required autocomplete="off" placeholder="Ex: Financeiro, Logística, Comercial" class="brand-input w-full h-10 px-3.5 text-sm">
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Gestor(a) Requisitante *</label>
+                            <label for="new-job-manager" class="block text-xs font-semibold text-slate-700 mb-1.5">Gestor(a) Requisitante *</label>
                             <input type="text" id="new-job-manager" required placeholder="Ex: Camila Andrade" class="brand-input w-full h-10 px-3.5 text-sm">
                         </div>
                     </div>
@@ -2299,7 +2281,7 @@
                     <p class="form-section-title"><span class="syn">[</span> Condições da contratação <span class="syn">]</span></p>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Modelo de Trabalho *</label>
+                            <label for="new-job-model" class="block text-xs font-semibold text-slate-700 mb-1.5">Modelo de Trabalho *</label>
                             <select id="new-job-model" required class="brand-input w-full h-10 px-3.5 text-sm">
                                 <option value="Presencial">Presencial</option>
                                 <option value="Híbrido">Híbrido</option>
@@ -2307,7 +2289,7 @@
                             </select>
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Tipo de Contrato *</label>
+                            <label for="new-job-contract" class="block text-xs font-semibold text-slate-700 mb-1.5">Tipo de Contrato *</label>
                             <select id="new-job-contract" required class="brand-input w-full h-10 px-3.5 text-sm">
                                 <option value="CLT">CLT</option>
                                 <option value="PJ">PJ</option>
@@ -2315,7 +2297,7 @@
                             </select>
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">SLA Alvo (dias) *</label>
+                            <label for="new-job-sla" class="block text-xs font-semibold text-slate-700 mb-1.5">SLA Alvo (dias) *</label>
                             <input type="number" id="new-job-sla" min="5" max="120" value="25" required class="brand-input w-full h-10 px-3.5 text-sm">
                         </div>
                     </div>
@@ -2323,28 +2305,28 @@
                     <p class="form-section-title"><span class="syn">[</span> Local e remuneração <span class="syn">]</span></p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Cidade / Localização *</label>
+                            <label for="new-job-location" class="block text-xs font-semibold text-slate-700 mb-1.5">Cidade / Localização *</label>
                             <input type="text" id="new-job-location" required placeholder="Ex: Vitória da Conquista, BA" class="brand-input w-full h-10 px-3.5 text-sm">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Faixa Salarial *</label>
+                            <label for="new-job-salary" class="block text-xs font-semibold text-slate-700 mb-1.5">Faixa Salarial *</label>
                             <input type="text" id="new-job-salary" required placeholder="Ex: R$ 2.500 - R$ 3.200" class="brand-input w-full h-10 px-3.5 text-sm">
                         </div>
                     </div>
 
                     <p class="form-section-title"><span class="syn">[</span> Descrição e requisitos <span class="syn">]</span></p>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Competências / Tags (separadas por vírgula) *</label>
+                        <label for="new-job-tags" class="block text-xs font-semibold text-slate-700 mb-1.5">Competências / Tags (separadas por vírgula) *</label>
                         <input type="text" id="new-job-tags" required placeholder="Ex: Gestão de Estoque, Excel, Atendimento B2B" class="brand-input w-full h-10 px-3.5 text-sm">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Descrição da Vaga *</label>
+                        <label for="new-job-desc" class="block text-xs font-semibold text-slate-700 mb-1.5">Descrição da Vaga *</label>
                         <textarea id="new-job-desc" rows="3" required placeholder="Descreva as responsabilidades e rotina do cargo..." class="brand-input w-full px-3.5 py-2.5 text-sm"></textarea>
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Requisitos (um por linha) *</label>
+                        <label for="new-job-reqs" class="block text-xs font-semibold text-slate-700 mb-1.5">Requisitos (um por linha) *</label>
                         <textarea id="new-job-reqs" rows="3" required placeholder="Experiência comprovada na área&#10;Domínio de ferramentas administrativas&#10;Disponibilidade para início imediato" class="brand-input w-full px-3.5 py-2.5 text-sm"></textarea>
                     </div>
 
@@ -2518,15 +2500,15 @@
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                                 <div>
-                                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Data</label>
+                                    <label for="cand-int-date" class="block text-xs font-semibold text-slate-600 mb-1.5">Data</label>
                                     <input type="date" id="cand-int-date" class="brand-input w-full h-10 px-3 text-xs">
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Horário</label>
+                                    <label for="cand-int-time" class="block text-xs font-semibold text-slate-600 mb-1.5">Horário</label>
                                     <input type="time" id="cand-int-time" class="brand-input w-full h-10 px-3 text-xs">
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Formato</label>
+                                    <label for="cand-int-type" class="block text-xs font-semibold text-slate-600 mb-1.5">Formato</label>
                                     <select id="cand-int-type" class="brand-input w-full h-10 px-3 text-xs">
                                         <option value="Online (Google Meet)">Online (Google Meet)</option>
                                         <option value="Presencial">Presencial</option>
@@ -2534,11 +2516,11 @@
                                     </select>
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Entrevistador(a)</label>
+                                    <label for="cand-int-interviewer" class="block text-xs font-semibold text-slate-600 mb-1.5">Entrevistador(a)</label>
                                     <select id="cand-int-interviewer" class="brand-input w-full h-10 px-3 text-xs"></select>
                                 </div>
                                 <div class="sm:col-span-2">
-                                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Link da Sala ou Endereço Presencial</label>
+                                    <label for="cand-int-location" class="block text-xs font-semibold text-slate-600 mb-1.5">Link da Sala ou Endereço Presencial</label>
                                     <input type="text" id="cand-int-location" placeholder="Ex: meet.google.com/abc-rh-01 ou Sede Centro - Sala 02" class="brand-input w-full h-10 px-3 text-xs">
                                 </div>
                             </div>
@@ -2556,13 +2538,13 @@
                         <div class="bg-[#F8FAFC] p-4 sm:p-5 rounded-[12px] border border-slate-200/80 space-y-3.5">
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                                 <h4 class="eyebrow-v3 text-[#9a3d00]"><span class="syn">[ MENSAGEM ]</span> Comunicação Humanizada (1 Clique)</h4>
-                                <select id="comm-template-select" onchange="applyCommunicationTemplate()" class="brand-input h-9 px-3 text-xs font-semibold cursor-pointer">
+                                <select id="comm-template-select" aria-label="Modelo de mensagem" onchange="applyCommunicationTemplate()" class="brand-input h-9 px-3 text-xs font-semibold cursor-pointer">
                                     <option value="interview_invite">Convite para Entrevista</option>
                                     <option value="positive_feedback">Feedback Positivo (Avanço)</option>
                                     <option value="talent_pool_feedback">Retorno Humanizado / Banco de Talentos</option>
                                 </select>
                             </div>
-                            <textarea id="comm-message-preview" rows="6" class="brand-input w-full px-3.5 py-2.5 text-xs leading-relaxed"></textarea>
+                            <textarea id="comm-message-preview" aria-label="Texto da mensagem para o candidato" rows="6" class="brand-input w-full px-3.5 py-2.5 text-xs leading-relaxed"></textarea>
                             <div class="flex flex-wrap items-center justify-end gap-2">
                                 <button type="button" onclick="copyCommMessage()" class="btn-brand-secondary h-9 px-3.5 text-xs cursor-pointer">
                                     <i data-lucide="copy" class="w-3.5 h-3.5 text-[#F57C00]"></i>
@@ -2646,17 +2628,17 @@
 
                 <form id="form-new-user" onsubmit="createStaffUser(event)" class="p-6 space-y-4">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nome Completo do Funcionário *</label>
+                        <label for="new-user-name" class="block text-xs font-semibold text-slate-700 mb-1.5">Nome Completo do Funcionário *</label>
                         <input type="text" id="new-user-name" required oninput="updateNewUserUsername()" placeholder="Ex: Fernanda Gusmão" class="brand-input w-full h-10 px-3.5 text-sm">
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Usuário (gerado automaticamente)</label>
+                            <label for="new-user-username" class="block text-xs font-semibold text-slate-700 mb-1.5">Usuário (gerado automaticamente)</label>
                             <input type="text" id="new-user-username" readonly tabindex="-1" placeholder="fernanda.gusmao" class="brand-input w-full h-10 px-3.5 text-sm font-mono bg-slate-50 text-slate-600">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Empresa Vinculada *</label>
+                            <label for="new-user-company" class="block text-xs font-semibold text-slate-700 mb-1.5">Empresa Vinculada *</label>
                             <select id="new-user-company" required class="brand-input w-full h-10 px-3.5 text-sm"></select>
                         </div>
                     </div>
@@ -2664,27 +2646,20 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label for="new-user-dept" class="block text-xs font-semibold text-slate-700 mb-1.5">Departamento / Área *</label>
-                            <input type="text" id="new-user-dept" list="new-user-dept-options" maxlength="60" required autocomplete="off" placeholder="Ex: Financeiro, Logística" class="brand-input w-full h-10 px-3.5 text-sm">
-                            <datalist id="new-user-dept-options"></datalist>
+                            <input type="text" id="new-user-dept" maxlength="60" required autocomplete="off" placeholder="Ex: Financeiro, Logística" class="brand-input w-full h-10 px-3.5 text-sm">
                         </div>
                         <div>
                             <label for="new-user-role" class="block text-xs font-semibold text-slate-700 mb-1.5">Função do Colaborador *</label>
-                            <input type="text" id="new-user-role" list="new-user-role-options" maxlength="60" required autocomplete="off" placeholder="Ex: Recrutadora" class="brand-input w-full h-10 px-3.5 text-sm">
-                            <datalist id="new-user-role-options">
-                                <option value="Recrutador(a)"></option>
-                                <option value="Analista de RH"></option>
-                                <option value="Gestor(a) de Área"></option>
-                                <option value="Assistente Administrativo(a)"></option>
-                            </datalist>
+                            <input type="text" id="new-user-role" maxlength="60" required autocomplete="off" placeholder="Ex: Recrutadora" class="brand-input w-full h-10 px-3.5 text-sm">
                         </div>
                     </div>
 
                     <div id="new-user-role-desc" class="p-3.5 rounded-[10px] bg-orange-50/80 border border-orange-200/80 text-xs text-slate-700 leading-relaxed"></div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Senha Temporária *</label>
+                        <label for="new-user-password" class="block text-xs font-semibold text-slate-700 mb-1.5">Senha Temporária (mín. 8 caracteres) *</label>
                         <div class="flex items-center gap-2">
-                            <input type="text" id="new-user-password" required class="brand-input flex-1 min-w-0 h-10 px-3.5 text-sm font-mono">
+                            <input type="text" id="new-user-password" minlength="8" required class="brand-input flex-1 min-w-0 h-10 px-3.5 text-sm font-mono">
                             <button type="button" onclick="generateTempPassword()" title="Gerar senha segura" class="btn-brand-secondary h-10 px-3 text-xs shrink-0 cursor-pointer">
                                 <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-[#F57C00]"></i>
                                 <span>Gerar</span>
@@ -2736,11 +2711,11 @@
                 <div class="p-6 space-y-5">
                     <form onsubmit="handleEmployeeLogin(event)" class="space-y-4">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Usuário ou E-mail Corporativo</label>
+                            <label for="login-staff-email" class="block text-xs font-semibold text-slate-700 mb-1.5">Usuário ou E-mail Corporativo</label>
                             <input type="text" id="login-staff-email" required autocomplete="username" autocapitalize="none" placeholder="seu.usuario" class="brand-input w-full h-11 px-3.5 text-sm">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Senha</label>
+                            <label for="login-staff-password" class="block text-xs font-semibold text-slate-700 mb-1.5">Senha</label>
                             <input type="password" id="login-staff-password" required placeholder="••••••••" class="brand-input w-full h-11 px-3.5 text-sm">
                         </div>
                         <button type="submit" class="btn-brand-primary w-full h-11 text-sm cursor-pointer">
@@ -2776,14 +2751,17 @@
                     </div>
                     <form onsubmit="submitForcedPasswordChange(event)" class="space-y-3.5">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nova Senha Pessoal (mín. 6 caracteres) *</label>
-                            <input type="password" id="force-pw-new" minlength="6" required class="brand-input w-full h-10 px-3.5 text-sm">
+                            <label for="force-pw-new" class="block text-xs font-semibold text-slate-700 mb-1.5">Nova Senha Pessoal (mín. 8 caracteres) *</label>
+                            <input type="password" id="force-pw-new" minlength="8" required class="brand-input w-full h-10 px-3.5 text-sm">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Confirmar Nova Senha *</label>
-                            <input type="password" id="force-pw-confirm" minlength="6" required class="brand-input w-full h-10 px-3.5 text-sm">
+                            <label for="force-pw-confirm" class="block text-xs font-semibold text-slate-700 mb-1.5">Confirmar Nova Senha *</label>
+                            <input type="password" id="force-pw-confirm" minlength="8" required class="brand-input w-full h-10 px-3.5 text-sm">
                         </div>
-                        <button type="submit" class="btn-brand-primary w-full h-11 text-sm cursor-pointer">Salvar e Continuar</button>
+                        <div class="pt-1 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2.5">
+                            <button type="button" onclick="cancelForcedPasswordChange()" class="btn-brand-secondary h-11 px-4 text-xs cursor-pointer">Cancelar e Sair</button>
+                            <button type="submit" class="btn-brand-primary flex-1 h-11 text-sm cursor-pointer">Salvar e Continuar</button>
+                        </div>
                     </form>
                 </div>
             </div>
@@ -2813,13 +2791,13 @@
 
                 <form id="form-new-stage" onsubmit="createKanbanStage(event)" class="p-6 space-y-4">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nome da Etapa *</label>
+                        <label for="new-stage-name" class="block text-xs font-semibold text-slate-700 mb-1.5">Nome da Etapa *</label>
                         <input type="text" id="new-stage-name" required maxlength="28" placeholder="Ex: Entrevista Gestor, Case Prático..." class="brand-input w-full h-10 px-3.5 text-sm">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-2">Cor do Indicador</label>
-                        <div id="stage-color-options" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                        <p class="block text-xs font-semibold text-slate-700 mb-2">Cor do Indicador</p>
+                        <div id="stage-color-options" role="radiogroup" aria-label="Cor do Indicador" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
                             <label class="cursor-pointer">
                                 <input type="radio" name="stage-color" value="orange" checked class="sr-only peer">
                                 <div class="flex items-center gap-2 px-3 py-2 rounded-[8px] bg-slate-50 border border-slate-200 hover:border-slate-300 peer-checked:border-[#F57C00] peer-checked:bg-orange-50 transition-all text-xs font-semibold text-slate-700">
@@ -2953,7 +2931,7 @@
                     <p class="form-section-title"><span class="syn">[</span> Plano e ciclo <span class="syn">]</span></p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Plano de Assinatura *</label>
+                            <label for="comp-sub-plan" class="block text-xs font-semibold text-slate-700 mb-1.5">Plano de Assinatura *</label>
                             <select id="comp-sub-plan" onchange="syncCompanySubscriptionModalPreview()" required class="brand-input w-full h-10 px-3.5 text-sm font-semibold">
                                 <option value="basico">Plano Básico (1 vaga ativa)</option>
                                 <option value="essencial">Plano Essencial (Até 5 vagas)</option>
@@ -2961,7 +2939,7 @@
                             </select>
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Ciclo de Cobrança *</label>
+                            <label for="comp-sub-cycle" class="block text-xs font-semibold text-slate-700 mb-1.5">Ciclo de Cobrança *</label>
                             <select id="comp-sub-cycle" onchange="syncCompanySubscriptionModalPreview()" required class="brand-input w-full h-10 px-3.5 text-sm font-semibold">
                                 <option value="monthly">Mensal</option>
                                 <option value="annual">Anual (20% de desconto)</option>
@@ -2972,11 +2950,11 @@
                     <p class="form-section-title"><span class="syn">[</span> Dados corporativos <span class="syn">]</span></p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Razão Social / Nome Fantasia *</label>
+                            <label for="comp-sub-name" class="block text-xs font-semibold text-slate-700 mb-1.5">Razão Social / Nome Fantasia *</label>
                             <input type="text" id="comp-sub-name" required placeholder="Ex: Construtora Sudoeste Ltda" class="brand-input w-full h-10 px-3.5 text-sm">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">CNPJ *</label>
+                            <label for="comp-sub-cnpj" class="block text-xs font-semibold text-slate-700 mb-1.5">CNPJ *</label>
                             <input type="text" id="comp-sub-cnpj" required placeholder="00.000.000/0001-00" class="brand-input w-full h-10 px-3.5 text-sm">
                         </div>
                     </div>
@@ -2984,26 +2962,26 @@
                     <p class="form-section-title"><span class="syn">[</span> Responsável e pagamento <span class="syn">]</span></p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Responsável pela Contratação *</label>
+                            <label for="comp-sub-contact" class="block text-xs font-semibold text-slate-700 mb-1.5">Responsável pela Contratação *</label>
                             <input type="text" id="comp-sub-contact" required placeholder="Ex: Marcos Vinícius (Diretor)" class="brand-input w-full h-10 px-3.5 text-sm">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">E-mail Corporativo *</label>
+                            <label for="comp-sub-email" class="block text-xs font-semibold text-slate-700 mb-1.5">E-mail Corporativo *</label>
                             <input type="email" id="comp-sub-email" required placeholder="rh@suaempresa.com.br" class="brand-input w-full h-10 px-3.5 text-sm">
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">WhatsApp Comercial *</label>
+                            <label for="comp-sub-phone" class="block text-xs font-semibold text-slate-700 mb-1.5">WhatsApp Comercial *</label>
                             <input type="tel" id="comp-sub-phone" required placeholder="(77) 99911-2233" class="brand-input w-full h-10 px-3.5 text-sm">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Cidade / Estado *</label>
+                            <label for="comp-sub-city" class="block text-xs font-semibold text-slate-700 mb-1.5">Cidade / Estado *</label>
                             <input type="text" id="comp-sub-city" required placeholder="Vitória da Conquista, BA" class="brand-input w-full h-10 px-3.5 text-sm">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Pagamento *</label>
+                            <label for="comp-sub-payment" class="block text-xs font-semibold text-slate-700 mb-1.5">Pagamento *</label>
                             <select id="comp-sub-payment" required class="brand-input w-full h-10 px-3.5 text-sm">
                                 <option value="PIX" selected>PIX Corporativo</option>
                             </select>
@@ -3058,22 +3036,22 @@
                     <p class="form-section-title"><span class="syn">[</span> Dados da empresa <span class="syn">]</span></p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nome da Empresa / Razão Social *</label>
+                            <label for="sa-comp-name" class="block text-xs font-semibold text-slate-700 mb-1.5">Nome da Empresa / Razão Social *</label>
                             <input type="text" id="sa-comp-name" required placeholder="Ex: Fazenda Boa Vista Agro Ltda" class="brand-input w-full h-10 px-3.5 text-sm">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">CNPJ *</label>
+                            <label for="sa-comp-cnpj" class="block text-xs font-semibold text-slate-700 mb-1.5">CNPJ *</label>
                             <input type="text" id="sa-comp-cnpj" required placeholder="00.000.000/0001-00" class="brand-input w-full h-10 px-3.5 text-sm">
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Segmento de Atuação *</label>
+                            <label for="sa-comp-segment" class="block text-xs font-semibold text-slate-700 mb-1.5">Segmento de Atuação *</label>
                             <input type="text" id="sa-comp-segment" required placeholder="Ex: Agronegócio, Saúde, Varejo, Construção..." class="brand-input w-full h-10 px-3.5 text-sm">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Cidade / Estado *</label>
+                            <label for="sa-comp-city" class="block text-xs font-semibold text-slate-700 mb-1.5">Cidade / Estado *</label>
                             <input type="text" id="sa-comp-city" required placeholder="Vitória da Conquista, BA" class="brand-input w-full h-10 px-3.5 text-sm">
                         </div>
                     </div>
@@ -3081,15 +3059,15 @@
                     <p class="form-section-title"><span class="syn">[</span> Contato <span class="syn">]</span></p>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Responsável Principal *</label>
+                            <label for="sa-comp-contact" class="block text-xs font-semibold text-slate-700 mb-1.5">Responsável Principal *</label>
                             <input type="text" id="sa-comp-contact" required placeholder="Ex: João Paulo Ribeiro" class="brand-input w-full h-10 px-3.5 text-sm">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">E-mail Corporativo *</label>
+                            <label for="sa-comp-email" class="block text-xs font-semibold text-slate-700 mb-1.5">E-mail Corporativo *</label>
                             <input type="email" id="sa-comp-email" required placeholder="rh@novaempresa.com.br" class="brand-input w-full h-10 px-3.5 text-sm">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">WhatsApp Comercial *</label>
+                            <label for="sa-comp-phone" class="block text-xs font-semibold text-slate-700 mb-1.5">WhatsApp Comercial *</label>
                             <input type="tel" id="sa-comp-phone" required placeholder="(77) 99988-7766" class="brand-input w-full h-10 px-3.5 text-sm">
                         </div>
                     </div>
@@ -3097,7 +3075,7 @@
                     <p class="form-section-title"><span class="syn">[</span> Assinatura <span class="syn">]</span></p>
                     <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Plano *</label>
+                            <label for="sa-comp-plan" class="block text-xs font-semibold text-slate-700 mb-1.5">Plano *</label>
                             <select id="sa-comp-plan" required class="brand-input w-full h-10 px-3 text-sm font-semibold">
                                 <option value="basico">Básico</option>
                                 <option value="essencial">Essencial</option>
@@ -3105,20 +3083,20 @@
                             </select>
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Ciclo *</label>
+                            <label for="sa-comp-cycle" class="block text-xs font-semibold text-slate-700 mb-1.5">Ciclo *</label>
                             <select id="sa-comp-cycle" required class="brand-input w-full h-10 px-3 text-sm font-semibold">
                                 <option value="monthly">Mensal</option>
                                 <option value="annual">Anual (20% OFF)</option>
                             </select>
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Pagamento *</label>
+                            <label for="sa-comp-payment" class="block text-xs font-semibold text-slate-700 mb-1.5">Pagamento *</label>
                             <select id="sa-comp-payment" required class="brand-input w-full h-10 px-3 text-sm">
                                 <option value="PIX" selected>PIX</option>
                             </select>
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Status *</label>
+                            <label for="sa-comp-status" class="block text-xs font-semibold text-slate-700 mb-1.5">Status *</label>
                             <select id="sa-comp-status" required class="brand-input w-full h-10 px-3 text-sm font-semibold">
                                 <option value="Ativa">Ativa</option>
                                 <option value="Pendente">Pendente</option>
@@ -4005,7 +3983,11 @@
             refreshIcons(modal);
         }
 
-        function closeModal(modalId) {
+        function closeModal(modalId, options = {}) {
+            if (modalId === 'modal-force-password' && pendingForcePasswordUserId && !options.force) {
+                showToast('Troca de Senha Obrigatória', 'Defina sua nova senha pessoal para continuar ou clique em "Cancelar e Sair".', 'warning');
+                return;
+            }
             const modal = document.getElementById(modalId);
             if (!modal) return;
             modal.classList.add('hidden');
@@ -4699,23 +4681,23 @@
                     </button>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div>
-                        <label class="block text-[11px] font-semibold text-slate-600 mb-1.5">Cargo *</label>
+                    <label class="block">
+                        <span class="block text-[11px] font-semibold text-slate-600 mb-1.5">Cargo *</span>
                         <input type="text" required value="${escapeHtml(prefill.role || '')}" placeholder="Ex: Assistente Financeiro" class="exp-role brand-input w-full h-9 px-3 text-xs">
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-semibold text-slate-600 mb-1.5">Empresa *</label>
+                    </label>
+                    <label class="block">
+                        <span class="block text-[11px] font-semibold text-slate-600 mb-1.5">Empresa *</span>
                         <input type="text" required value="${escapeHtml(prefill.company || '')}" placeholder="Ex: Comercial Sudoeste" class="exp-company brand-input w-full h-9 px-3 text-xs">
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-semibold text-slate-600 mb-1.5">Período *</label>
+                    </label>
+                    <label class="block">
+                        <span class="block text-[11px] font-semibold text-slate-600 mb-1.5">Período *</span>
                         <input type="text" required value="${escapeHtml(prefill.period || '')}" placeholder="Ex: Jan/2023 - Atual" class="exp-period brand-input w-full h-9 px-3 text-xs">
-                    </div>
+                    </label>
                 </div>
-                <div>
-                    <label class="block text-[11px] font-semibold text-slate-600 mb-1.5">Principais atividades e resultados *</label>
+                <label class="block">
+                    <span class="block text-[11px] font-semibold text-slate-600 mb-1.5">Principais atividades e resultados *</span>
                     <textarea rows="2" required placeholder="Descreva suas entregas, rotinas e ferramentas utilizadas..." class="exp-desc brand-input w-full px-3 py-2 text-xs">${escapeHtml(prefill.description || '')}</textarea>
-                </div>
+                </label>
             `;
             wrapper.querySelector('.btn-remove-entry')?.addEventListener('click', () => {
                 wrapper.remove();
@@ -4741,18 +4723,18 @@
                     </button>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div>
-                        <label class="block text-[11px] font-semibold text-slate-600 mb-1.5">Curso / Formação *</label>
+                    <label class="block">
+                        <span class="block text-[11px] font-semibold text-slate-600 mb-1.5">Curso / Formação *</span>
                         <input type="text" required value="${escapeHtml(prefill.course || '')}" placeholder="Ex: Administração / Técnico" class="edu-course brand-input w-full h-9 px-3 text-xs">
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-semibold text-slate-600 mb-1.5">Instituição *</label>
+                    </label>
+                    <label class="block">
+                        <span class="block text-[11px] font-semibold text-slate-600 mb-1.5">Instituição *</span>
                         <input type="text" required value="${escapeHtml(prefill.institution || '')}" placeholder="Ex: UESB / SENAC" class="edu-institution brand-input w-full h-9 px-3 text-xs">
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-semibold text-slate-600 mb-1.5">Conclusão / Status *</label>
+                    </label>
+                    <label class="block">
+                        <span class="block text-[11px] font-semibold text-slate-600 mb-1.5">Conclusão / Status *</span>
                         <input type="text" required value="${escapeHtml(prefill.year || '')}" placeholder="Ex: Concluído em 2024" class="edu-year brand-input w-full h-9 px-3 text-xs">
-                    </div>
+                    </label>
                 </div>
             `;
             wrapper.querySelector('.btn-remove-entry')?.addEventListener('click', () => {
@@ -4858,65 +4840,6 @@
         }
 
         // ==================== GESTÃO DE ÁREAS E VAGAS (ATS) ====================
-        function renderJobDepartmentOptions(selectedDept = '') {
-            const jobDeptSelect = document.getElementById('new-job-dept');
-            const optionsHtml = appState.jobDepartments.map(dept =>
-                `<option value="${escapeHtml(dept)}" ${dept === selectedDept ? 'selected' : ''}>${escapeHtml(dept)}</option>`
-            ).join('');
-            if (jobDeptSelect) jobDeptSelect.innerHTML = optionsHtml;
-            const userDeptList = document.getElementById('new-user-dept-options');
-            if (userDeptList) userDeptList.innerHTML = appState.jobDepartments.map(dept => `<option value="${escapeHtml(dept)}"></option>`).join('');
-        }
-
-        function toggleNewDeptForm(forceState) {
-            const box = document.getElementById('new-dept-inline-box');
-            const input = document.getElementById('custom-dept-input');
-            if (!box) return;
-            const shouldShow = typeof forceState === 'boolean' ? forceState : box.classList.contains('hidden');
-            box.classList.toggle('hidden', !shouldShow);
-            if (shouldShow && input) { input.value = ''; input.focus(); }
-        }
-
-        function addCustomJobDept() {
-            const input = document.getElementById('custom-dept-input');
-            const newDept = input?.value.trim();
-            if (!newDept) {
-                showToast('Informe o nome da área', 'Digite o nome do departamento antes de adicionar.', 'warning');
-                return;
-            }
-            if (!appState.jobDepartments.some(d => d.toLowerCase() === newDept.toLowerCase())) {
-                appState.jobDepartments.push(newDept);
-            }
-            const exactName = appState.jobDepartments.find(d => d.toLowerCase() === newDept.toLowerCase()) || newDept;
-            saveState();
-            renderJobDepartmentOptions(exactName);
-            renderCandidateFilters();
-            toggleNewDeptForm(false);
-            showToast('Área Adicionada', `O departamento "${exactName}" foi adicionado.`, 'success');
-        }
-
-        function confirmRemoveSelectedJobDept() {
-            const select = document.getElementById('new-job-dept');
-            if (!select) return;
-            if (appState.jobDepartments.length <= 1) {
-                showToast('Ação não permitida', 'É necessário manter pelo menos uma área cadastrada.', 'warning');
-                return;
-            }
-            const currentVal = select.value;
-            openConfirmModal({
-                title: `Remover Área "${currentVal}"?`,
-                description: 'A área será removida da lista de novas vagas. Vagas existentes manterão o registro.',
-                confirmLabel: 'Remover Área',
-                onConfirm: () => {
-                    appState.jobDepartments = appState.jobDepartments.filter(d => d !== currentVal);
-                    saveState();
-                    renderJobDepartmentOptions(appState.jobDepartments[0]);
-                    renderCandidateFilters();
-                    showToast('Área Removida', `A área "${currentVal}" foi removida.`, 'info');
-                }
-            });
-        }
-
         function checkActiveJobLimitForCompany(companyId) {
             const limits = getCompanyPlanLimits(companyId);
             const activeCount = appState.jobs.filter(j => (j.companyId || 'comp-fran') === companyId && j.status !== 'Pausada').length;
@@ -4953,8 +4876,6 @@
             const companySelect = document.getElementById('new-job-company');
             populateCompanySelect('new-job-company', user.companyId || 'comp-fran', { activeOnly: true });
             if (companySelect) companySelect.disabled = !isSuperAdminUser(user) && !!user.companyId;
-            renderJobDepartmentOptions(appState.jobDepartments[0]);
-            toggleNewDeptForm(false);
             openModal('modal-new-job');
         }
 
@@ -4964,22 +4885,17 @@
             if (!job) return;
             editingJobId = job.id;
 
-            if (!appState.jobDepartments.includes(job.department)) {
-                appState.jobDepartments.push(job.department);
-            }
-            renderJobDepartmentOptions(job.department);
             const user = getCurrentStaffUser();
             const companySelect = document.getElementById('new-job-company');
             populateCompanySelect('new-job-company', job.companyId || 'comp-fran');
             if (companySelect) companySelect.disabled = !isSuperAdminUser(user) && !!user.companyId;
-            toggleNewDeptForm(false);
 
             document.getElementById('modal-job-form-heading').innerHTML = 'Editar <span class="text-[#F57C00]">Vaga</span>';
             document.getElementById('modal-job-form-sub').textContent = 'Atualize os dados sem perder os candidatos já inscritos.';
             document.getElementById('btn-save-job-submit').innerHTML = '<i data-lucide="save" class="w-4 h-4"></i><span>Salvar Alterações</span>';
 
             document.getElementById('new-job-title').value = job.title;
-            document.getElementById('new-job-dept').value = job.department;
+            document.getElementById('new-job-dept').value = job.department || '';
             document.getElementById('new-job-manager').value = job.hiringManager || '';
             document.getElementById('new-job-model').value = job.model;
             document.getElementById('new-job-contract').value = job.contractType || 'CLT';
@@ -5000,10 +4916,22 @@
             const user = getCurrentStaffUser();
             const selectedCompanyId = document.getElementById('new-job-company')?.value || user?.companyId || 'comp-fran';
 
+            let department = document.getElementById('new-job-dept').value.trim().slice(0, 60);
+            if (!department) {
+                showToast('Área obrigatória', 'Informe a área ou departamento da vaga.', 'warning');
+                return;
+            }
+            const existingDept = appState.jobDepartments.find(d => d.toLowerCase() === department.toLowerCase());
+            if (existingDept) {
+                department = existingDept;
+            } else {
+                appState.jobDepartments.push(department);
+            }
+
             const payload = {
                 companyId: isSuperAdminUser(user) ? selectedCompanyId : (user?.companyId || selectedCompanyId),
                 title: document.getElementById('new-job-title').value.trim(),
-                department: document.getElementById('new-job-dept').value,
+                department,
                 hiringManager: document.getElementById('new-job-manager').value.trim(),
                 model: document.getElementById('new-job-model').value,
                 contractType: document.getElementById('new-job-contract').value,
@@ -6668,7 +6596,6 @@ ${canDeleteJobs ? `
                 }
             }
             document.getElementById('form-new-user')?.reset();
-            renderJobDepartmentOptions(appState.jobDepartments[0]);
             const compSelect = document.getElementById('new-user-company');
             populateCompanySelect('new-user-company', targetCompanyId);
             if (compSelect) compSelect.disabled = !isSuperAdminUser(currentUser) && !!currentUser?.companyId;
@@ -6745,6 +6672,10 @@ ${canDeleteJobs ? `
             }
             if (!jobTitle) {
                 showToast('Função obrigatória', 'Informe a função do colaborador (ex: Recrutadora).', 'warning');
+                return;
+            }
+            if (password.length < 8) {
+                showToast('Senha Temporária Curta', 'A senha temporária deve ter no mínimo 8 caracteres.', 'warning');
                 return;
             }
 
@@ -6852,6 +6783,10 @@ ${canDeleteJobs ? `
             event.preventDefault();
             const pw1 = document.getElementById('force-pw-new').value;
             const pw2 = document.getElementById('force-pw-confirm').value;
+            if (pw1.length < 8) {
+                showToast('Senha Curta', 'A nova senha pessoal deve ter no mínimo 8 caracteres.', 'warning');
+                return;
+            }
             if (pw1 !== pw2) {
                 showToast('Senhas Diferentes', 'A confirmação precisa ser idêntica à nova senha.', 'warning');
                 return;
@@ -6861,9 +6796,17 @@ ${canDeleteJobs ? `
                 user.password = pw1;
                 user.mustChangePassword = false;
                 pendingForcePasswordUserId = null;
-                closeModal('modal-force-password');
+                closeModal('modal-force-password', { force: true });
                 quickLoginAs(user.id, true);
             }
+        }
+
+        function cancelForcedPasswordChange() {
+            pendingForcePasswordUserId = null;
+            document.getElementById('force-pw-new').value = '';
+            document.getElementById('force-pw-confirm').value = '';
+            closeModal('modal-force-password', { force: true });
+            showToast('Acesso Cancelado', 'A troca obrigatória de senha foi cancelada e nenhuma sessão foi iniciada.', 'info');
         }
 
         function quickLoginAs(userId, verified = false) {
@@ -7816,7 +7759,6 @@ ${canDeleteJobs ? `
             loadState();
             restoreSessionFromTab();
             setupDelegatedEventListeners();
-            renderJobDepartmentOptions(appState.jobDepartments[0]);
             refreshAllViews();
         });
     </script>
