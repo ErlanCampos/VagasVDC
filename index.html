@@ -1238,7 +1238,7 @@
                             <div class="flex items-center gap-2 min-w-0">
                                 <span id="header-user-avatar" class="w-6 h-6 rounded-md bg-gradient-to-br from-[#F57C00] to-[#ffab40] text-[#071a3a] font-black text-[10px] flex items-center justify-center shrink-0">FG</span>
                                 <div class="text-left leading-none space-y-0.5 min-w-0">
-                                    <span id="header-user-name" class="block font-bold text-[#071a3a] truncate max-w-[135px]">Franciane Gusmão</span>
+                                    <span id="header-user-name" class="block font-bold text-[#071a3a] truncate max-w-[135px]">Helena Duarte</span>
                                     <span id="header-user-role" class="block text-[10px] font-semibold uppercase tracking-wider text-[#9a3d00] truncate">Admin RH</span>
                                 </div>
                             </div>
@@ -1328,7 +1328,7 @@
                             Oportunidades em <span class="text-[#F57C00]">aberto</span>
                         </h2>
                         <p class="text-sm sm:text-base text-slate-600 mt-2 max-w-[60ch] leading-relaxed">
-                            Confira os requisitos detalhados, faixa salarial transparente e envie seu perfil diretamente para os recrutadores responsáveis.
+                            Confira os requisitos detalhados, faixa salarial transparente e envie seu perfil diretamente para a equipe de RH responsável.
                         </p>
                     </div>
 
@@ -1528,7 +1528,7 @@
                                     <td class="py-4 pl-4 pr-5 text-center text-[#15803d] font-bold bg-orange-50/35">✓ Topo da Vitrine</td>
                                 </tr>
                                 <tr>
-                                    <td class="py-4 pl-5 pr-4 font-semibold text-[#071a3a]">Acessos simultâneos (RH e Gestores de Área)</td>
+                                    <td class="py-4 pl-5 pr-4 font-semibold text-[#071a3a]">Acessos simultâneos (RH e colaboradores)</td>
                                     <td class="py-4 px-4 text-center">1 acesso</td>
                                     <td class="py-4 px-4 text-center">1 acesso</td>
                                     <td class="py-4 pl-4 pr-5 text-center font-bold text-[#071a3a] bg-orange-50/35">Até 3 acessos</td>
@@ -1556,7 +1556,7 @@
                             Painel de Recrutamento <span class="text-[#F57C00]">&amp; Seleção</span>
                         </h1>
                         <div class="flex flex-wrap items-center gap-2 mt-2.5">
-                            <span id="ats-company-scope-pill" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white border border-slate-200 text-[#0d2d5e] shadow-sm">Fran Consultoria &amp; RH</span>
+                            <span id="ats-company-scope-pill" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white border border-slate-200 text-[#0d2d5e] shadow-sm">Exemplo Consultoria &amp; RH</span>
                             <span id="ats-plan-usage-pill" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-orange-50 border border-orange-200 text-[#9a3d00]">Plano Profissional</span>
                             <span id="ats-subscription-validity-pill" class="hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tabular-nums"></span>
                         </div>
@@ -1985,7 +1985,7 @@
                         <div>
                             <p class="font-bold">Permissão Exclusiva do Super Admin</p>
                             <p class="text-amber-800 mt-0.5">
-                                Conectado como <strong id="superadmin-current-actor">Franciane Gusmão (Admin RH)</strong>. Apenas o perfil Master pode aprovar ou editar assinaturas multiempresa.
+                                Conectado como <strong id="superadmin-current-actor">Helena Duarte (Admin RH)</strong>. Apenas o perfil Master pode aprovar ou editar assinaturas multiempresa.
                             </p>
                         </div>
                     </div>
@@ -2247,7 +2247,7 @@
                         <div class="bg-white p-4 sm:p-5 rounded-[12px] border border-slate-200/80 space-y-2">
                             <h4 class="eyebrow-v3 text-[#9a3d00]"><span class="syn">[ 05 ]</span> Principais Habilidades e Ferramentas *</h4>
                             <input type="text" id="app-skills" aria-label="Principais Habilidades e Ferramentas" required placeholder="Separe por vírgula. Ex: Contas a Pagar, Excel, Organização, Atendimento" class="brand-input w-full h-10 px-3.5 text-sm">
-                            <p class="text-[11px] text-slate-500">Essas competências alimentam o cálculo automático de compatibilidade (Match %) para os recrutadores.</p>
+                            <p class="text-[11px] text-slate-500">Essas competências alimentam o cálculo automático de compatibilidade (Match %) para a equipe de RH.</p>
                         </div>
 
                         <!-- Bloco 6: Privacidade & LGPD -->
@@ -2281,7 +2281,7 @@
     </div>
 
     <!-- =========================================================================
-         MODAL 2: CADASTRAR OU EDITAR VAGA (VISÃO RECRUTADOR / ADMIN)
+         MODAL 2: CADASTRAR OU EDITAR VAGA (VISÃO EQUIPE RH / ADMIN)
          ========================================================================= -->
     <div id="modal-new-job" role="dialog" aria-modal="true" aria-labelledby="modal-job-form-heading" class="app-modal fixed inset-0 z-50 hidden overflow-y-auto p-2.5 sm:p-4 sm:py-8">
         <div class="min-h-full flex items-center justify-center">
@@ -2677,13 +2677,13 @@
                 <form id="form-new-user" onsubmit="createStaffUser(event)" class="p-4 sm:p-6 space-y-4">
                     <div>
                         <label for="new-user-name" class="block text-xs font-semibold text-slate-700 mb-1.5">Nome Completo do Funcionário *</label>
-                        <input type="text" id="new-user-name" required oninput="updateNewUserUsername()" placeholder="Ex: Fernanda Gusmão" class="brand-input w-full h-10 px-3.5 text-sm">
+                        <input type="text" id="new-user-name" required oninput="updateNewUserUsername()" placeholder="Ex: Fernanda Lima" class="brand-input w-full h-10 px-3.5 text-sm">
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label for="new-user-username" class="block text-xs font-semibold text-slate-700 mb-1.5">Usuário (gerado automaticamente)</label>
-                            <input type="text" id="new-user-username" readonly tabindex="-1" placeholder="fernanda.gusmao" class="brand-input w-full h-10 px-3.5 text-sm font-mono bg-slate-50 text-slate-600">
+                            <input type="text" id="new-user-username" readonly tabindex="-1" placeholder="fernanda.lima" class="brand-input w-full h-10 px-3.5 text-sm font-mono bg-slate-50 text-slate-600">
                         </div>
                         <div>
                             <label for="new-user-company" class="block text-xs font-semibold text-slate-700 mb-1.5">Empresa Vinculada *</label>
@@ -3217,7 +3217,7 @@
          ========================================================================= -->
     <script>
         const STORAGE_KEY = 'ec_ats_portal_state';
-        const SCHEMA_VERSION = 6;
+        const SCHEMA_VERSION = 7;
         // Controle de acesso: false exige login e senha reais (sem painel de acesso rápido).
         const DEMO_ACESSO_RAPIDO = false;
         const SESSION_KEY = 'ec_vagas_vdc_sessao';
@@ -3286,7 +3286,7 @@
                     'Acesso completo ao Banco de Talentos regional (LGPD)',
                     'Ranqueamento automático de aderência (Match %)',
                     'Scorecard estruturado (1 a 5) + People Analytics',
-                    'Até 3 acessos simultâneos (RH e Gestores de Área)'
+                    'Até 3 acessos simultâneos (RH e colaboradores)'
                 ]
             }
         };
@@ -3401,7 +3401,7 @@
             interview_invite: {
                 label: 'Convite para Entrevista',
                 subject: 'Convite para Entrevista — Vaga {{vaga}}',
-                body: `Olá, {{primeiro_nome}}! Tudo bem?\n\nAqui é {{recrutador}}, do time de Gente & Gestão. Ficamos muito felizes com o seu interesse na oportunidade de *{{vaga}}*!\n\nAnalisamos o seu currículo digital e gostaríamos de te convidar para uma conversa ({{tipo_entrevista}}) no dia *{{data_entrevista}}*, às *{{hora_entrevista}}*.\n\nLink/Local: {{local_entrevista}}\n\nEsse horário funciona para você? Qualquer dúvida, fico à disposição por aqui!`
+                body: `Olá, {{primeiro_nome}}! Tudo bem?\n\nAqui é {{recrutador}}, da nossa equipe de recrutamento. Ficamos muito felizes com o seu interesse na oportunidade de *{{vaga}}*!\n\nAnalisamos o seu currículo digital e gostaríamos de te convidar para uma conversa ({{tipo_entrevista}}) no dia *{{data_entrevista}}*, às *{{hora_entrevista}}*.\n\nLink/Local: {{local_entrevista}}\n\nEsse horário funciona para você? Qualquer dúvida, fico à disposição por aqui!`
             },
             positive_feedback: {
                 label: 'Feedback Positivo (Avanço)',
@@ -3499,7 +3499,7 @@
                         slaDays: 20,
                         daysOpen: 6,
                         status: 'Aberta',
-                        hiringManager: 'Franciane Gusmão',
+                        hiringManager: 'Helena Duarte',
                         tags: ['Contas a Pagar', 'Conciliação Bancária', 'Excel', 'Notas Fiscais'],
                         description: 'Atuar nas rotinas diárias do setor financeiro, realizando lançamentos de contas a pagar e receber, conferência de notas fiscais, conciliação bancária e apoio direto no fechamento gerencial mensal.',
                         requirements: [
@@ -3522,7 +3522,7 @@
                         slaDays: 22,
                         daysOpen: 4,
                         status: 'Aberta',
-                        hiringManager: 'Franciane Gusmão',
+                        hiringManager: 'Helena Duarte',
                         tags: ['Vendas Consultivas', 'CRM', 'Negociação B2B', 'Relacionamento'],
                         description: 'Conduzir prospecção consultiva e expansão de carteira corporativa em Vitória da Conquista e cidades polo da região, gerenciando propostas em CRM com metas claras de crescimento.',
                         requirements: [
@@ -3636,15 +3636,15 @@
                             { course: 'Graduando em Ciências Contábeis', institution: 'FAINOR', year: 'Cursando 6º semestre' }
                         ],
                         skills: ['Contas a Pagar', 'Conciliação Bancária', 'Excel', 'ERP Financeiro'],
-                        scorecard: { technical: 4, cultural: 5, communication: 5, experience: 4, evaluatedBy: 'Franciane Gusmão', updatedAt: '27/11/2026' },
-                        interview: { date: '2026-12-08', time: '14:30', type: 'Presencial', interviewer: 'Franciane Gusmão', linkOrLocation: 'Escritório Centro - Sala RH' },
+                        scorecard: { technical: 4, cultural: 5, communication: 5, experience: 4, evaluatedBy: 'Helena Duarte', updatedAt: '27/11/2026' },
+                        interview: { date: '2026-12-08', time: '14:30', type: 'Presencial', interviewer: 'Helena Duarte', linkOrLocation: 'Escritório Centro - Sala RH' },
                         lgpdConsent: { accepted: true, talentPoolOptIn: true, consentDate: '23/11/2026' },
                         declineReason: null,
                         recruiterNotes: 'Ótima comunicação e boa experiência prática com fluxo de caixa.',
                         timeline: [
                             { date: '23/11/2026 11:10', action: 'Candidatura recebida', author: 'Indicação', detail: 'Indicação interna.' },
-                            { date: '26/11/2026 15:00', action: 'Movido para Entrevista RH', author: 'Franciane Gusmão', detail: 'Triagem aprovada com match de 91%.' },
-                            { date: '27/11/2026 15:20', action: 'Entrevista agendada', author: 'Franciane Gusmão', detail: '08/12 às 14:30 (Presencial).' }
+                            { date: '26/11/2026 15:00', action: 'Movido para Entrevista RH', author: 'Helena Duarte', detail: 'Triagem aprovada com match de 91%.' },
+                            { date: '27/11/2026 15:20', action: 'Entrevista agendada', author: 'Helena Duarte', detail: '08/12 às 14:30 (Presencial).' }
                         ]
                     },
                     {
@@ -3677,7 +3677,7 @@
                         recruiterNotes: 'CNH D regularizada e curso NR-31 atualizado. Agendado teste prático em campo.',
                         timeline: [
                             { date: '21/11/2026 09:00', action: 'Candidatura recebida', author: 'WhatsApp / Redes Sociais', detail: 'Inscrição realizada via link do portal.' },
-                            { date: '24/11/2026 14:30', action: 'Entrevista RH concluída', author: 'Franciane Gusmão', detail: 'Perfil aprovado para teste prático.' },
+                            { date: '24/11/2026 14:30', action: 'Entrevista RH concluída', author: 'Helena Duarte', detail: 'Perfil aprovado para teste prático.' },
                             { date: '27/11/2026 11:00', action: 'Movido para Teste Prático', author: 'Camila Andrade', detail: 'Avaliação prática marcada.' }
                         ]
                     },
@@ -3704,14 +3704,14 @@
                             { course: 'Administração de Empresas', institution: 'UESB', year: 'Concluído em 2021' }
                         ],
                         skills: ['Vendas Consultivas', 'CRM', 'Negociação B2B', 'Relacionamento'],
-                        scorecard: { technical: 5, cultural: 5, communication: 5, experience: 4, evaluatedBy: 'Franciane Gusmão', updatedAt: '03/12/2026' },
-                        interview: { date: '2026-12-03', time: '10:00', type: 'Online (Google Meet)', interviewer: 'Franciane Gusmão', linkOrLocation: 'meet.google.com/vdc-comercial' },
+                        scorecard: { technical: 5, cultural: 5, communication: 5, experience: 4, evaluatedBy: 'Helena Duarte', updatedAt: '03/12/2026' },
+                        interview: { date: '2026-12-03', time: '10:00', type: 'Online (Google Meet)', interviewer: 'Helena Duarte', linkOrLocation: 'meet.google.com/vdc-comercial' },
                         lgpdConsent: { accepted: true, talentPoolOptIn: true, consentDate: '02/12/2026' },
                         declineReason: null,
                         recruiterNotes: 'Excelente desenvoltura comercial e carteira ativa na região. Carta-proposta enviada.',
                         timeline: [
                             { date: '02/12/2026 09:40', action: 'Candidatura recebida', author: 'Vagas VDC', detail: 'Match inicial de 95%.' },
-                            { date: '03/12/2026 11:15', action: 'Avançou para Proposta', author: 'Franciane Gusmão', detail: 'Aprovada na entrevista com média 4.8.' }
+                            { date: '03/12/2026 11:15', action: 'Avançou para Proposta', author: 'Helena Duarte', detail: 'Aprovada na entrevista com média 4.8.' }
                         ]
                     }
                 ],
@@ -3744,12 +3744,12 @@
                 companySubscriptions: [
                     {
                         id: 'comp-fran',
-                        companyName: 'Fran Consultoria & RH',
+                        companyName: 'Exemplo Consultoria & RH',
                         cnpj: '12.345.678/0001-90',
                         segment: 'Consultoria de RH & Recrutamento',
-                        contactName: 'Franciane Gusmão',
-                        email: 'franciane@empresa.com.br',
-                        phone: '(77) 99900-1010',
+                        contactName: 'Helena Duarte',
+                        email: 'contato@exemploconsultoria.com.br',
+                        phone: '(77) 90000-0000',
                         city: 'Vitória da Conquista, BA',
                         planId: 'profissional',
                         cycle: 'annual',
@@ -4169,7 +4169,7 @@
 
         function getCompanyName(companyId) {
             if (!companyId) return 'Plataforma Global';
-            return getCompanyById(companyId)?.companyName || 'Fran Consultoria & RH';
+            return getCompanyById(companyId)?.companyName || 'Exemplo Consultoria & RH';
         }
 
         function getCompanyPlanLimits(companyId) {
@@ -7665,7 +7665,7 @@ ${canDeleteJobs ? `
                     subCls: expiringSoonCount > 0 ? 'text-[#9a3d00] font-semibold' : 'text-slate-600' }),
                 kpiCardHtml({ label: 'Empresas Cadastradas', icon: 'building-2', tone: 'navy',
                     valueHtml: `${list.length}`,
-                    subHtml: hasFranB2B ? 'Fran + empresas parceiras' : 'Empresas parceiras', subCls: 'text-slate-600' }),
+                    subHtml: hasFranB2B ? 'Empresa principal + empresas parceiras' : 'Empresas parceiras', subCls: 'text-slate-600' }),
                 kpiCardHtml({ label: 'Aguardando Ativação', icon: 'clock', tone: 'amber',
                     valueHtml: `${pendingList.length}`, valueCls: 'text-[#F57C00]',
                     subHtml: 'Solicitações da aba Para Empresas', subCls: 'text-slate-600' })
@@ -7847,7 +7847,7 @@ ${canDeleteJobs ? `
         }
 
         function openSuperAdminCompanyModal() {
-            if (!hasPermission(['Super Admin'], 'adicionar outras empresas além da Fran')) return;
+            if (!hasPermission(['Super Admin'], 'adicionar outras empresas além da empresa principal')) return;
             editingCompanyId = null;
             document.getElementById('form-superadmin-company')?.reset();
             document.getElementById('modal-sa-comp-title').innerHTML = 'Adicionar <span class="text-[#F57C00]">Nova Empresa</span>';
@@ -7935,7 +7935,7 @@ ${canDeleteJobs ? `
 
         function saveSuperAdminCompany(event) {
             event.preventDefault();
-            if (!hasPermission(['Super Admin'], 'adicionar ou editar outras empresas além da Fran')) return;
+            if (!hasPermission(['Super Admin'], 'adicionar ou editar outras empresas além da empresa principal')) return;
 
             const planId = document.getElementById('sa-comp-plan').value;
             const cycle = document.getElementById('sa-comp-cycle').value;
@@ -8063,7 +8063,7 @@ ${canDeleteJobs ? `
                     valueHtml: `${activeCompanies.length}`,
                     subHtml: expiringSoonCount > 0
                         ? `${expiringSoonCount} assinatura(s) vence(m) em ≤ 7 dias`
-                        : (hasFran ? `Fran + ${partnerCount} empresa(s) parceira(s)` : `${partnerCount} empresa(s) cadastrada(s)`),
+                        : (hasFran ? `Empresa principal + ${partnerCount} empresa(s) parceira(s)` : `${partnerCount} empresa(s) cadastrada(s)`),
                     subCls: expiringSoonCount > 0 ? 'text-[#9a3d00] font-semibold' : 'text-slate-600' }),
                 kpiCardHtml({ label: 'Aguardando Aprovação', icon: 'clock', tone: 'amber',
                     valueHtml: `${pendingCompanies.length}`, valueCls: 'text-[#F57C00]',
