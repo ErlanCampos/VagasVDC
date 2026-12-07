@@ -1638,43 +1638,52 @@
                 </div>
 
                 <!-- Barra de Abas do ATS + Seletores de Escopo -->
-                <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3 pt-1">
-                    <div class="bg-[#F1F5F9] p-1 rounded-[10px] border border-[rgba(7,26,58,0.08)] flex flex-wrap items-center gap-1 w-full xl:w-auto">
-                        <button id="tab-ats-kanban" type="button" onclick="switchAtsTab('kanban')" class="flex-1 sm:flex-initial justify-center h-9 px-3 sm:px-4 rounded-[7px] text-xs font-bold bg-[#F57C00] text-[#071a3a] shadow-sm flex items-center gap-1.5 sm:gap-2 whitespace-nowrap transition cursor-pointer">
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                    <div class="bg-[#F1F5F9] p-1 rounded-[10px] border border-[rgba(7,26,58,0.08)] flex flex-nowrap items-center gap-1 max-w-full overflow-x-auto shrink-0">
+                        <button id="tab-ats-kanban" type="button" onclick="switchAtsTab('kanban')" class="shrink-0 justify-center h-9 px-3 rounded-[7px] text-xs font-bold bg-[#F57C00] text-[#071a3a] shadow-sm flex items-center gap-1.5 whitespace-nowrap transition cursor-pointer">
                             <i data-lucide="kanban" class="w-3.5 h-3.5"></i>
                             <span>Funil de Candidatos</span>
                         </button>
-                        <button id="tab-ats-jobs" type="button" onclick="switchAtsTab('jobs')" class="flex-1 sm:flex-initial justify-center h-9 px-3 sm:px-4 rounded-[7px] text-xs font-semibold text-slate-600 hover:text-[#071a3a] flex items-center gap-1.5 sm:gap-2 whitespace-nowrap transition cursor-pointer">
+                        <button id="tab-ats-jobs" type="button" onclick="switchAtsTab('jobs')" class="shrink-0 justify-center h-9 px-3 rounded-[7px] text-xs font-semibold text-slate-600 hover:text-[#071a3a] flex items-center gap-1.5 whitespace-nowrap transition cursor-pointer">
                             <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
                             <span>Vagas Ativas</span>
                             <span id="ats-jobs-tab-count" class="tabular-nums inline-flex items-center justify-center min-w-[20px] h-[18px] px-1.5 rounded-full text-[10px] leading-none bg-white text-[#071a3a] border border-slate-200 font-bold">0</span>
                         </button>
-                        <button id="tab-ats-analytics" type="button" onclick="switchAtsTab('analytics')" class="flex-1 sm:flex-initial justify-center h-9 px-3 sm:px-4 rounded-[7px] text-xs font-semibold text-slate-600 hover:text-[#071a3a] flex items-center gap-1.5 sm:gap-2 whitespace-nowrap transition cursor-pointer">
+                        <button id="tab-ats-analytics" type="button" onclick="switchAtsTab('analytics')" class="shrink-0 justify-center h-9 px-3 rounded-[7px] text-xs font-semibold text-slate-600 hover:text-[#071a3a] flex items-center gap-1.5 whitespace-nowrap transition cursor-pointer">
                             <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i>
                             <span>People Analytics</span>
                         </button>
-                        <button id="tab-ats-companies" type="button" style="display:none" onclick="switchAtsTab('companies')" class="flex-1 sm:flex-initial justify-center h-9 px-3 sm:px-4 rounded-[7px] text-xs font-semibold text-slate-600 hover:text-[#071a3a] flex items-center gap-1.5 sm:gap-2 whitespace-nowrap transition cursor-pointer">
+                        <button id="tab-ats-schedule" type="button" style="display:none" onclick="switchAtsTab('schedule')" class="shrink-0 justify-center h-9 px-3 rounded-[7px] text-xs font-semibold text-slate-600 hover:text-[#071a3a] flex items-center gap-1.5 whitespace-nowrap transition cursor-pointer">
+                            <i data-lucide="calendar-days" class="w-3.5 h-3.5"></i>
+                            <span>Agenda</span>
+                            <span id="ats-schedule-tab-count" class="tabular-nums inline-flex items-center justify-center min-w-[20px] h-[18px] px-1.5 rounded-full text-[10px] leading-none bg-white text-[#071a3a] border border-slate-200 font-bold">0</span>
+                        </button>
+                        <button id="tab-ats-finance" type="button" style="display:none" onclick="switchAtsTab('finance')" class="shrink-0 justify-center h-9 px-3 rounded-[7px] text-xs font-semibold text-slate-600 hover:text-[#071a3a] flex items-center gap-1.5 whitespace-nowrap transition cursor-pointer">
+                            <i data-lucide="wallet" class="w-3.5 h-3.5"></i>
+                            <span>Gestão Financeira</span>
+                        </button>
+                        <button id="tab-ats-companies" type="button" style="display:none" onclick="switchAtsTab('companies')" class="shrink-0 justify-center h-9 px-3 rounded-[7px] text-xs font-semibold text-slate-600 hover:text-[#071a3a] flex items-center gap-1.5 whitespace-nowrap transition cursor-pointer">
                             <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
                             <span>Empresas B2B</span>
                             <span id="ats-companies-tab-count" class="tabular-nums inline-flex items-center justify-center min-w-[20px] h-[18px] px-1.5 rounded-full text-[10px] leading-none bg-white text-[#071a3a] border border-slate-200 font-bold">0</span>
                         </button>
-                        <button id="tab-ats-users" type="button" onclick="switchAtsTab('users')" class="flex-1 sm:flex-initial justify-center h-9 px-3 sm:px-4 rounded-[7px] text-xs font-semibold text-slate-600 hover:text-[#071a3a] flex items-center gap-1.5 sm:gap-2 whitespace-nowrap transition cursor-pointer">
+                        <button id="tab-ats-users" type="button" onclick="switchAtsTab('users')" class="shrink-0 justify-center h-9 px-3 rounded-[7px] text-xs font-semibold text-slate-600 hover:text-[#071a3a] flex items-center gap-1.5 whitespace-nowrap transition cursor-pointer">
                             <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
                             <span>Equipe &amp; Acessos</span>
                             <span id="ats-users-tab-count" class="tabular-nums inline-flex items-center justify-center min-w-[20px] h-[18px] px-1.5 rounded-full text-[10px] leading-none bg-white text-[#071a3a] border border-slate-200 font-bold">0</span>
                         </button>
                     </div>
 
-                    <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 w-full xl:w-auto min-w-0">
+                    <div class="flex flex-col sm:flex-row sm:flex-nowrap items-stretch sm:items-center gap-2.5 w-full sm:w-auto min-w-0">
                         <div id="ats-company-filter-wrapper" class="hidden flex items-center gap-2 w-full sm:w-auto min-w-0">
                             <label for="ats-company-selector" class="text-xs font-semibold text-slate-500 shrink-0">Empresa:</label>
-                            <select id="ats-company-selector" onchange="handleAtsCompanyFilterChange()" class="brand-input flex-1 min-w-0 h-10 px-3 text-xs font-semibold w-full sm:w-auto sm:min-w-[200px] sm:max-w-[280px] truncate cursor-pointer">
+                            <select id="ats-company-selector" onchange="handleAtsCompanyFilterChange()" class="brand-input flex-1 min-w-0 h-10 px-3 text-xs font-semibold w-full sm:w-auto sm:min-w-[195px] sm:max-w-[250px] truncate cursor-pointer">
                                 <option value="all">Todas as Empresas</option>
                             </select>
                         </div>
                         <div id="kanban-job-filter-wrapper" class="flex items-center gap-2 w-full sm:w-auto min-w-0">
                             <label for="ats-job-selector" class="text-xs font-semibold text-slate-500 shrink-0">Vaga:</label>
-                            <select id="ats-job-selector" onchange="renderKanban()" class="brand-input flex-1 min-w-0 h-10 px-3 text-xs font-semibold w-full sm:w-auto sm:min-w-[220px] sm:max-w-[320px] truncate cursor-pointer">
+                            <select id="ats-job-selector" onchange="renderKanban()" class="brand-input flex-1 min-w-0 h-10 px-3 text-xs font-semibold w-full sm:w-auto sm:min-w-[210px] sm:max-w-[290px] truncate cursor-pointer">
                                 <option value="all">Todas as Vagas (Visão Geral)</option>
                             </select>
                         </div>
@@ -1857,6 +1866,192 @@
                                 </div>
                             </div>
                             <div id="analytics-quality-wrap" class="space-y-4"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== ABA 3A: AGENDA DE ENTREVISTAS (CONSULTORIA DE RH) ==================== -->
+                <div id="ats-content-schedule" class="hidden space-y-5">
+                    <div class="brand-card p-4 sm:p-6 space-y-4">
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                            <div class="min-w-0">
+                                <div class="flex flex-wrap items-center gap-2 mb-1">
+                                    <span class="eyebrow-v3 text-slate-500"><span class="syn">[</span> Agenda ATS <span class="syn">]</span></span>
+                                    <span id="schedule-scope-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-orange-50 text-[#9a3d00] border border-orange-200">Minha Empresa</span>
+                                </div>
+                                <h2 class="font-display-brand text-2xl sm:text-3xl font-bold text-[#071a3a]">Agenda de <span class="text-[#F57C00]">Entrevistas</span></h2>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Visualize os candidatos agendados por dia, horários, formatos, entrevistadores e envie lembretes pelo WhatsApp em 1 clique.</p>
+                            </div>
+                            <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 w-full lg:w-auto shrink-0">
+                                <select id="schedule-interviewer-filter" onchange="renderSchedulePanel()" aria-label="Filtrar por entrevistador" class="brand-input w-full sm:w-auto sm:min-w-[175px] h-10 px-3 text-xs font-semibold cursor-pointer">
+                                    <option value="all">Todos os Entrevistadores</option>
+                                </select>
+                                <select id="schedule-type-filter" onchange="renderSchedulePanel()" aria-label="Filtrar por formato de entrevista" class="brand-input w-full sm:w-auto sm:min-w-[165px] h-10 px-3 text-xs font-semibold cursor-pointer">
+                                    <option value="all">Todos os Formatos</option>
+                                    <option value="Presencial">Presencial</option>
+                                    <option value="Online (Google Meet)">Online (Google Meet)</option>
+                                    <option value="Telefone / Triagem Rápida">Telefone / Triagem</option>
+                                </select>
+                                <button type="button" onclick="openQuickScheduleModal()" class="btn-brand-primary w-full sm:w-auto h-10 px-4 text-xs cursor-pointer">
+                                    <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+                                    <span>Agendar Entrevista</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="schedule-summary-cards" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+
+                    <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+                        <!-- Calendário Mensal Interativo -->
+                        <div class="xl:col-span-7 brand-card p-4 sm:p-6 space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-slate-200/80">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <span class="chart-icon"><i data-lucide="calendar-days" class="w-4 h-4"></i></span>
+                                    <div>
+                                        <h3 id="schedule-calendar-title" class="font-display-brand text-xl sm:text-2xl font-bold text-[#071a3a] leading-tight">Mês Atual</h3>
+                                        <p class="text-[11px] text-slate-500">Clique em qualquer dia para filtrar os compromissos da data.</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <button type="button" onclick="navigateScheduleMonth(-1)" aria-label="Mês anterior" title="Mês anterior" class="icon-action-btn bg-white border border-slate-200 text-slate-600 hover:text-[#071a3a] hover:bg-slate-50 cursor-pointer">
+                                        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                                    </button>
+                                    <button type="button" onclick="jumpScheduleToToday()" class="btn-brand-secondary h-[34px] px-3 text-xs cursor-pointer">Hoje</button>
+                                    <button type="button" onclick="navigateScheduleMonth(1)" aria-label="Próximo mês" title="Próximo mês" class="icon-action-btn bg-white border border-slate-200 text-slate-600 hover:text-[#071a3a] hover:bg-slate-50 cursor-pointer">
+                                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-7 gap-1 sm:gap-1.5 text-center text-[10.5px] font-bold uppercase tracking-wider text-slate-500 pb-1">
+                                <span>Dom</span>
+                                <span>Seg</span>
+                                <span>Ter</span>
+                                <span>Qua</span>
+                                <span>Qui</span>
+                                <span>Sex</span>
+                                <span>Sáb</span>
+                            </div>
+
+                            <div id="schedule-calendar-grid" class="grid grid-cols-7 gap-1 sm:gap-1.5"></div>
+
+                            <div class="pt-3 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+                                <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#071a3a]"></span>Hoje</span>
+                                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#F57C00]"></span>Agendada (futura)</span>
+                                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#27AE60]"></span>Realizada / Passada</span>
+                                </div>
+                                <button id="btn-schedule-clear-day" type="button" onclick="clearScheduleSelectedDay()" class="hidden text-[11px] font-bold text-[#9a3d00] hover:underline cursor-pointer">Limpar seleção do dia</button>
+                            </div>
+                        </div>
+
+                        <!-- Lista Cronológica de Entrevistas -->
+                        <div class="xl:col-span-5 brand-card p-4 sm:p-6 space-y-4">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3.5 border-b border-slate-200/80">
+                                <div class="min-w-0">
+                                    <h3 id="schedule-list-heading" class="font-display-brand text-xl sm:text-2xl font-bold text-[#071a3a] leading-tight">Próximas <span class="text-[#F57C00]">Entrevistas</span></h3>
+                                    <p id="schedule-list-subtitle" class="text-[11px] text-slate-500 mt-0.5">Compromissos confirmados com candidatos ativos.</p>
+                                </div>
+                                <div class="bg-[#F1F5F9] p-1 rounded-[9px] border border-[rgba(7,26,58,0.08)] inline-flex items-center gap-0.5 self-start sm:self-auto shrink-0">
+                                    <button id="btn-schedule-scope-upcoming" type="button" onclick="setScheduleListMode('upcoming')" class="h-7 px-2.5 rounded-[6px] text-[11px] font-bold bg-white text-[#071a3a] shadow-sm transition cursor-pointer">Próximas</button>
+                                    <button id="btn-schedule-scope-month" type="button" onclick="setScheduleListMode('month')" class="h-7 px-2.5 rounded-[6px] text-[11px] font-semibold text-slate-600 hover:text-[#071a3a] transition cursor-pointer">Mês</button>
+                                    <button id="btn-schedule-scope-past" type="button" onclick="setScheduleListMode('past')" class="h-7 px-2.5 rounded-[6px] text-[11px] font-semibold text-slate-600 hover:text-[#071a3a] transition cursor-pointer">Passadas</button>
+                                </div>
+                            </div>
+
+                            <div class="relative">
+                                <i data-lucide="search" class="w-4 h-4 text-[#F57C00] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                <input type="text" id="schedule-search-input" oninput="renderSchedulePanel()" placeholder="Buscar candidato, vaga, cliente ou local..." class="brand-input w-full h-9 pl-10 pr-3.5 text-xs">
+                            </div>
+
+                            <div id="schedule-list-container" class="space-y-4 max-h-[600px] overflow-y-auto pr-1"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== ABA 3B: GESTÃO FINANCEIRA (CONSULTORIA DE RH) ==================== -->
+                <div id="ats-content-finance" class="hidden space-y-5">
+                    <div class="brand-card p-4 sm:p-6 space-y-4">
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                            <div class="min-w-0">
+                                <div class="flex flex-wrap items-center gap-2 mb-1">
+                                    <span class="eyebrow-v3 text-slate-500"><span class="syn">[</span> Módulo Consultoria RH <span class="syn">]</span></span>
+                                    <span id="finance-scope-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-orange-50 text-[#9a3d00] border border-orange-200">Consultoria RH</span>
+                                </div>
+                                <h2 class="font-display-brand text-2xl sm:text-3xl font-bold text-[#071a3a]">Gestão <span class="text-[#F57C00]">Financeira</span> por Vaga</h2>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Controle o faturamento mensal da consultoria, acompanhe honorários por vaga e marque recebimentos em 1 clique.</p>
+                            </div>
+                            <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 w-full lg:w-auto shrink-0">
+                                <select id="finance-month-filter" onchange="handleFinanceFilterChange()" aria-label="Filtrar por mês de competência" class="brand-input w-full sm:w-auto sm:min-w-[180px] h-10 px-3 text-xs font-semibold cursor-pointer"></select>
+                                <select id="finance-status-filter" onchange="handleFinanceFilterChange()" aria-label="Filtrar por status financeiro" class="brand-input w-full sm:w-auto sm:min-w-[155px] h-10 px-3 text-xs font-semibold cursor-pointer">
+                                    <option value="all">Todos os Status</option>
+                                    <option value="Pago">Pago (Recebido)</option>
+                                    <option value="Faturado">Faturado (A receber)</option>
+                                    <option value="Previsto">Previsto (Em seleção)</option>
+                                    <option value="Sem valor">Sem honorário</option>
+                                </select>
+                                <button type="button" onclick="openNewFinanceEntryModal()" class="btn-brand-primary w-full sm:w-auto h-10 px-4 text-xs cursor-pointer">
+                                    <i data-lucide="plus" class="w-4 h-4"></i>
+                                    <span>Lançar Honorário</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="finance-summary-cards" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                        <div class="lg:col-span-7 brand-card chart-card">
+                            <div class="chart-head">
+                                <span class="chart-icon"><i data-lucide="bar-chart-2" class="w-4 h-4"></i></span>
+                                <div class="min-w-0 flex-1">
+                                    <h3 class="font-display-brand text-xl sm:text-2xl font-bold text-[#071a3a] leading-tight">Faturamento <span class="text-[#F57C00]">Mensal</span> (6 Meses)</h3>
+                                    <p class="text-xs text-slate-500 mt-0.5">Evolução de honorários recebidos, faturados e previstos. Clique em um mês para filtrar.</p>
+                                </div>
+                                <span class="live-pill"><span class="live-dot animate-brand-pulse"></span>Por Mês</span>
+                            </div>
+                            <div id="finance-monthly-svg-wrap" class="w-full overflow-x-auto"></div>
+                        </div>
+
+                        <div class="lg:col-span-5 brand-card chart-card">
+                            <div class="chart-head">
+                                <span class="chart-icon"><i data-lucide="pie-chart" class="w-4 h-4"></i></span>
+                                <div class="min-w-0 flex-1">
+                                    <h3 class="font-display-brand text-xl sm:text-2xl font-bold text-[#071a3a] leading-tight">Composição &amp; <span class="text-[#F57C00]">Clientes</span></h3>
+                                    <p class="text-xs text-slate-500 mt-0.5">Distribuição por status e clientes com maior faturamento no período.</p>
+                                </div>
+                            </div>
+                            <div id="finance-breakdown-wrap" class="space-y-4"></div>
+                        </div>
+                    </div>
+
+                    <div class="brand-card p-4 sm:p-6 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 border-b border-slate-200/80">
+                            <div class="min-w-0">
+                                <h3 class="font-display-brand text-xl sm:text-2xl font-bold text-[#071a3a]">Honorários por <span class="text-[#F57C00]">Vaga &amp; Lançamentos</span></h3>
+                                <p id="finance-table-subtitle" class="text-xs text-slate-500 mt-0.5">Vagas da consultoria sincronizadas automaticamente com o funil + lançamentos avulsos.</p>
+                            </div>
+                            <div class="relative w-full sm:w-72">
+                                <i data-lucide="search" class="w-4 h-4 text-[#F57C00] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                <input type="text" id="finance-search-input" oninput="renderFinancePanel()" placeholder="Buscar vaga, cliente ou obs..." class="brand-input w-full h-9 pl-10 pr-3.5 text-xs">
+                            </div>
+                        </div>
+
+                        <div class="table-shell">
+                            <table class="w-full text-left border-collapse text-sm">
+                                <thead>
+                                    <tr class="border-b border-slate-200 text-[11px] uppercase tracking-wider">
+                                        <th class="py-3.5 pl-4 pr-3">Vaga / Serviço &amp; Cliente</th>
+                                        <th class="py-3.5 px-3">Competência</th>
+                                        <th class="py-3.5 px-3 text-right">Honorário</th>
+                                        <th class="py-3.5 px-3 text-center">Status</th>
+                                        <th class="py-3.5 pl-3 pr-4 text-right">Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="finance-entries-table-body" class="divide-y divide-slate-100"></tbody>
+                                <tfoot id="finance-entries-table-foot" class="bg-[#F8FAFC] border-t border-slate-200"></tfoot>
+                            </table>
                         </div>
                     </div>
                 </div>
@@ -2310,7 +2505,7 @@
                         </div>
                         <div>
                             <label for="new-job-company" class="block text-xs font-semibold text-slate-700 mb-1.5">Empresa Contratante *</label>
-                            <select id="new-job-company" required class="brand-input w-full h-10 px-3.5 text-sm"></select>
+                            <select id="new-job-company" onchange="syncNewJobConsultancyFields()" required class="brand-input w-full h-10 px-3.5 text-sm"></select>
                         </div>
                     </div>
 
@@ -2359,6 +2554,35 @@
                         <div>
                             <label for="new-job-salary" class="block text-xs font-semibold text-slate-700 mb-1.5">Faixa Salarial *</label>
                             <input type="text" id="new-job-salary" required placeholder="Ex: R$ 2.500 - R$ 3.200" class="brand-input w-full h-10 px-3.5 text-sm">
+                        </div>
+                    </div>
+
+                    <div id="new-job-consultancy-finance-section" class="hidden p-4 rounded-[12px] bg-orange-50/60 border border-orange-200/80 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <p class="form-section-title !mb-0"><span class="syn">[</span> Honorários da Consultoria RH <span class="syn">]</span></p>
+                            <span class="text-[10.5px] font-semibold text-[#9a3d00] bg-white px-2 py-0.5 rounded-full border border-orange-200">Uso interno · oculto para candidatos</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div>
+                                <label for="new-job-client-company" class="block text-xs font-semibold text-slate-700 mb-1.5">Cliente Atendido (Empresa Solicitante)</label>
+                                <input type="text" id="new-job-client-company" placeholder="Ex: Atacadão Regional, Cliente Confidencial" class="brand-input w-full h-10 px-3.5 text-sm bg-white">
+                            </div>
+                            <div>
+                                <label for="new-job-fee-value" class="block text-xs font-semibold text-slate-700 mb-1.5">Valor do Honorário pela Vaga (R$)</label>
+                                <input type="number" id="new-job-fee-value" min="0" step="0.01" placeholder="Ex: 2500.00" class="brand-input w-full h-10 px-3.5 text-sm tabular-nums bg-white">
+                            </div>
+                            <div>
+                                <label for="new-job-fee-status" class="block text-xs font-semibold text-slate-700 mb-1.5">Status Financeiro</label>
+                                <select id="new-job-fee-status" class="brand-input w-full h-10 px-3.5 text-sm font-semibold bg-white">
+                                    <option value="Previsto">Previsto (Em seleção)</option>
+                                    <option value="Faturado">Faturado (A receber)</option>
+                                    <option value="Pago">Pago (Recebido)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="new-job-fee-month" class="block text-xs font-semibold text-slate-700 mb-1.5">Mês de Competência</label>
+                                <input type="month" id="new-job-fee-month" class="brand-input w-full h-10 px-3.5 text-sm tabular-nums bg-white">
+                            </div>
                         </div>
                     </div>
 
@@ -3036,6 +3260,16 @@
                         </div>
                     </div>
 
+                    <div class="p-3.5 rounded-[12px] bg-orange-50/70 border border-orange-200/80">
+                        <label class="flex items-start gap-2.5 cursor-pointer select-none">
+                            <input type="checkbox" id="comp-sub-hr-consultancy" class="mt-0.5 w-4 h-4 rounded accent-[#F57C00] shrink-0">
+                            <span class="text-xs text-slate-700 leading-relaxed">
+                                <strong class="text-[#071a3a]">Somos uma Consultoria de RH / Recrutamento</strong>
+                                <span class="block text-[11px] text-slate-600 mt-0.5">Habilita o módulo de <strong>Gestão Financeira</strong> por vaga para acompanhar honorários e faturamento mensal.</span>
+                            </span>
+                        </label>
+                    </div>
+
                     <div class="pt-4 border-t border-slate-200/80 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-3">
                         <button type="button" onclick="closeModal('modal-company-subscription')" class="btn-brand-secondary h-11 px-5 text-xs cursor-pointer">Cancelar</button>
                         <button type="submit" class="btn-brand-primary h-11 px-6 text-sm cursor-pointer">
@@ -3096,12 +3330,22 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label for="sa-comp-segment" class="block text-xs font-semibold text-slate-700 mb-1.5">Segmento de Atuação *</label>
-                            <input type="text" id="sa-comp-segment" required placeholder="Ex: Agronegócio, Saúde, Varejo, Construção..." class="brand-input w-full h-10 px-3.5 text-sm">
+                            <input type="text" id="sa-comp-segment" required placeholder="Ex: Agronegócio, Saúde, Consultoria de RH..." class="brand-input w-full h-10 px-3.5 text-sm">
                         </div>
                         <div>
                             <label for="sa-comp-city" class="block text-xs font-semibold text-slate-700 mb-1.5">Cidade / Estado *</label>
                             <input type="text" id="sa-comp-city" required placeholder="Vitória da Conquista, BA" class="brand-input w-full h-10 px-3.5 text-sm">
                         </div>
+                    </div>
+
+                    <div class="p-3.5 rounded-[12px] bg-orange-50/70 border border-orange-200/80">
+                        <label class="flex items-start gap-2.5 cursor-pointer select-none">
+                            <input type="checkbox" id="sa-comp-hr-consultancy" onchange="handleSuperAdminConsultancyToggle(this.checked)" class="mt-0.5 w-4 h-4 rounded accent-[#F57C00] shrink-0">
+                            <span class="text-xs text-slate-700 leading-relaxed">
+                                <strong class="text-[#071a3a]">Esta empresa é uma Consultoria de RH / Recrutamento</strong>
+                                <span class="block text-[11px] text-slate-600 mt-0.5">Libera a aba <strong>Gestão Financeira</strong> no painel ATS para controlar honorários por vaga e faturamento mensal.</span>
+                            </span>
+                        </label>
                     </div>
 
                     <p class="form-section-title"><span class="syn">[</span> Contato <span class="syn">]</span></p>
@@ -3177,6 +3421,171 @@
                         <button id="btn-sa-comp-submit" type="submit" class="btn-brand-primary h-10 px-6 text-xs cursor-pointer">
                             <i data-lucide="check-circle-2" class="w-4 h-4"></i>
                             <span>Cadastrar Empresa</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         MODAL 7D: LANÇAMENTO / EDIÇÃO FINANCEIRA (CONSULTORIA DE RH)
+         ========================================================================= -->
+    <div id="modal-finance-entry" role="dialog" aria-modal="true" aria-labelledby="modal-fin-title" class="app-modal fixed inset-0 z-50 hidden overflow-y-auto p-2.5 sm:p-4 sm:py-8">
+        <div class="min-h-full flex items-center justify-center">
+            <div class="modal-dialog-card modal-panel-enter bg-white max-w-xl w-full max-h-[92vh] sm:max-h-[90vh] overflow-y-auto">
+                <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-md px-4 sm:px-6 py-4 border-b border-slate-200/80 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="icon-box-v3">
+                            <i data-lucide="wallet" class="w-5 h-5"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <h2 id="modal-fin-title" class="font-display-brand text-2xl font-bold text-[#071a3a]">Lançar <span class="text-[#F57C00]">Honorário</span></h2>
+                            <p id="modal-fin-sub" class="text-xs text-slate-500">Registre ou atualize o valor faturado por vaga ou serviço de RH.</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="closeModal('modal-finance-entry')" aria-label="Fechar janela" class="w-9 h-9 rounded-[8px] text-slate-500 hover:text-[#071a3a] hover:bg-slate-100 inline-flex items-center justify-center transition cursor-pointer">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <form id="form-finance-entry" onsubmit="saveFinanceEntry(event)" class="p-4 sm:p-6 space-y-4">
+                    <div id="fin-entry-job-banner" class="hidden p-3.5 rounded-[12px] bg-[#F8FAFC] border border-slate-200/90 text-xs text-slate-700 flex items-center gap-2.5">
+                        <i data-lucide="briefcase" class="w-4 h-4 text-[#F57C00] shrink-0"></i>
+                        <span>Editando honorário vinculado à vaga <strong id="fin-entry-job-banner-title" class="text-[#071a3a]">—</strong>.</span>
+                    </div>
+
+                    <div id="fin-entry-company-wrap" class="hidden">
+                        <label for="fin-entry-company" class="block text-xs font-semibold text-slate-700 mb-1.5">Consultoria de RH *</label>
+                        <select id="fin-entry-company" class="brand-input w-full h-10 px-3.5 text-sm font-semibold"></select>
+                    </div>
+
+                    <div id="fin-entry-standalone-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="fin-entry-title" class="block text-xs font-semibold text-slate-700 mb-1.5">Vaga / Descrição do Serviço *</label>
+                            <input type="text" id="fin-entry-title" placeholder="Ex: Gerente Comercial (Vaga Fechada)" class="brand-input w-full h-10 px-3.5 text-sm">
+                        </div>
+                        <div>
+                            <label for="fin-entry-category" class="block text-xs font-semibold text-slate-700 mb-1.5">Tipo de Receita *</label>
+                            <select id="fin-entry-category" class="brand-input w-full h-10 px-3.5 text-sm font-semibold">
+                                <option value="Honorário por Vaga">Honorário por Vaga</option>
+                                <option value="Taxa de Abertura">Taxa de Abertura</option>
+                                <option value="Avaliação / Recrutamento">Avaliação / Recrutamento</option>
+                                <option value="Outro Serviço RH">Outro Serviço RH</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="fin-entry-client" class="block text-xs font-semibold text-slate-700 mb-1.5">Cliente Atendido *</label>
+                            <input type="text" id="fin-entry-client" required placeholder="Ex: Atacadão Regional" class="brand-input w-full h-10 px-3.5 text-sm">
+                        </div>
+                        <div>
+                            <label for="fin-entry-amount" class="block text-xs font-semibold text-slate-700 mb-1.5">Valor do Honorário (R$) *</label>
+                            <input type="number" id="fin-entry-amount" min="0" step="0.01" required placeholder="Ex: 2500.00" class="brand-input w-full h-10 px-3.5 text-sm tabular-nums">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label for="fin-entry-month" class="block text-xs font-semibold text-slate-700 mb-1.5">Competência (Mês) *</label>
+                            <input type="month" id="fin-entry-month" required class="brand-input w-full h-10 px-3.5 text-sm tabular-nums">
+                        </div>
+                        <div>
+                            <label for="fin-entry-status" class="block text-xs font-semibold text-slate-700 mb-1.5">Status *</label>
+                            <select id="fin-entry-status" onchange="syncFinanceEntryPaidDate()" required class="brand-input w-full h-10 px-3.5 text-sm font-semibold">
+                                <option value="Previsto">Previsto (Em seleção)</option>
+                                <option value="Faturado">Faturado (A receber)</option>
+                                <option value="Pago">Pago (Recebido)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="fin-entry-paid-at" class="block text-xs font-semibold text-slate-700 mb-1.5">Data do Recebimento</label>
+                            <input type="date" id="fin-entry-paid-at" class="brand-input w-full h-10 px-3.5 text-sm tabular-nums">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="fin-entry-notes" class="block text-xs font-semibold text-slate-700 mb-1.5">Observações / NF / Comprovante</label>
+                        <textarea id="fin-entry-notes" rows="2" placeholder="Ex: Honorário de 100% do 1º salário, PIX confirmado..." class="brand-input w-full px-3.5 py-2.5 text-sm"></textarea>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-200/80 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-3">
+                        <button type="button" onclick="closeModal('modal-finance-entry')" class="btn-brand-secondary h-10 px-4 text-xs cursor-pointer">Cancelar</button>
+                        <button id="btn-fin-entry-submit" type="submit" class="btn-brand-primary h-10 px-6 text-xs cursor-pointer">
+                            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                            <span>Salvar Lançamento</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         MODAL 7E: AGENDAR / REAGENDAR ENTREVISTA (AGENDA CONSULTORIA DE RH)
+         ========================================================================= -->
+    <div id="modal-quick-schedule" role="dialog" aria-modal="true" aria-labelledby="modal-qs-title" class="app-modal fixed inset-0 z-50 hidden overflow-y-auto p-2.5 sm:p-4 sm:py-8">
+        <div class="min-h-full flex items-center justify-center">
+            <div class="modal-dialog-card modal-panel-enter bg-white max-w-lg w-full max-h-[92vh] sm:max-h-[90vh] overflow-y-auto">
+                <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-md px-4 sm:px-6 py-4 border-b border-slate-200/80 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="icon-box-v3">
+                            <i data-lucide="calendar-plus" class="w-5 h-5"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <h2 id="modal-qs-title" class="font-display-brand text-2xl font-bold text-[#071a3a]">Agendar <span class="text-[#F57C00]">Entrevista</span></h2>
+                            <p id="modal-qs-sub" class="text-xs text-slate-500">Selecione o candidato, dia, horário e responsável pela entrevista.</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="closeModal('modal-quick-schedule')" aria-label="Fechar janela" class="w-9 h-9 rounded-[8px] text-slate-500 hover:text-[#071a3a] hover:bg-slate-100 inline-flex items-center justify-center transition cursor-pointer">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <form id="form-quick-schedule" onsubmit="saveQuickSchedule(event)" class="p-4 sm:p-6 space-y-4">
+                    <div>
+                        <label for="qs-candidate" class="block text-xs font-semibold text-slate-700 mb-1.5">Candidato(a) *</label>
+                        <select id="qs-candidate" required class="brand-input w-full h-10 px-3.5 text-sm font-semibold"></select>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="qs-date" class="block text-xs font-semibold text-slate-700 mb-1.5">Data *</label>
+                            <input type="date" id="qs-date" required class="brand-input w-full h-10 px-3.5 text-sm tabular-nums">
+                        </div>
+                        <div>
+                            <label for="qs-time" class="block text-xs font-semibold text-slate-700 mb-1.5">Horário *</label>
+                            <input type="time" id="qs-time" required class="brand-input w-full h-10 px-3.5 text-sm tabular-nums">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="qs-type" class="block text-xs font-semibold text-slate-700 mb-1.5">Formato *</label>
+                            <select id="qs-type" required class="brand-input w-full h-10 px-3.5 text-sm font-semibold">
+                                <option value="Online (Google Meet)">Online (Google Meet)</option>
+                                <option value="Presencial">Presencial</option>
+                                <option value="Telefone / Triagem Rápida">Telefone / Triagem Rápida</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="qs-interviewer" class="block text-xs font-semibold text-slate-700 mb-1.5">Entrevistador(a) *</label>
+                            <select id="qs-interviewer" required class="brand-input w-full h-10 px-3.5 text-sm font-semibold"></select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="qs-location" class="block text-xs font-semibold text-slate-700 mb-1.5">Link da Sala ou Endereço Presencial</label>
+                        <input type="text" id="qs-location" placeholder="Ex: meet.google.com/vdc-rh ou Escritório Centro - Sala 01" class="brand-input w-full h-10 px-3.5 text-sm">
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-200/80 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-3">
+                        <button type="button" onclick="closeModal('modal-quick-schedule')" class="btn-brand-secondary h-10 px-4 text-xs cursor-pointer">Cancelar</button>
+                        <button id="btn-qs-submit" type="submit" class="btn-brand-primary h-10 px-6 text-xs cursor-pointer">
+                            <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                            <span>Confirmar Agendamento</span>
                         </button>
                     </div>
                 </form>
@@ -3508,7 +3917,13 @@
                             'Domínio intermediário de Excel e emissão de boletos e NF-e',
                             'Organização, atenção aos prazos e comunicação clara em equipe'
                         ],
-                        postedAt: 'Há 6 dias'
+                        postedAt: 'Há 6 dias',
+                        clientCompany: 'Comercial Planalto',
+                        feeAmount: 1850,
+                        feeStatus: 'Faturado',
+                        feeMonth: getYearMonthOffset(0),
+                        feePaidAt: null,
+                        feeNotes: 'Cobrança emitida após apresentação da shortlist.'
                     },
                     {
                         id: 'job-com-1',
@@ -3531,7 +3946,13 @@
                             'CNH categoria B ativa para visitas pontuais a clientes na região',
                             'Perfil orientado a metas, escuta ativa e negociação estruturada'
                         ],
-                        postedAt: 'Há 4 dias'
+                        postedAt: 'Há 4 dias',
+                        clientCompany: 'Sudoeste Soluções B2B',
+                        feeAmount: 2600,
+                        feeStatus: 'Pago',
+                        feeMonth: getYearMonthOffset(0),
+                        feePaidAt: toLocalIsoDate(new Date()),
+                        feeNotes: 'Honorário integral recebido via PIX.'
                     },
                     {
                         id: 'job-ope-1',
@@ -3554,7 +3975,13 @@
                             'Conhecimento em checklist diário, lubrificação e manutenção preventiva',
                             'Compromisso rigoroso com normas de segurança operacional (NR-31)'
                         ],
-                        postedAt: 'Há 11 dias'
+                        postedAt: 'Há 11 dias',
+                        clientCompany: 'Agropecuária Rio Pardo',
+                        feeAmount: 2200,
+                        feeStatus: 'Previsto',
+                        feeMonth: getYearMonthOffset(0),
+                        feePaidAt: null,
+                        feeNotes: 'Faturamento previsto após aprovação no teste prático.'
                     },
                     {
                         id: 'job-eng-1',
@@ -3637,7 +4064,7 @@
                         ],
                         skills: ['Contas a Pagar', 'Conciliação Bancária', 'Excel', 'ERP Financeiro'],
                         scorecard: { technical: 4, cultural: 5, communication: 5, experience: 4, evaluatedBy: 'Helena Duarte', updatedAt: '27/11/2026' },
-                        interview: { date: '2026-12-08', time: '14:30', type: 'Presencial', interviewer: 'Helena Duarte', linkOrLocation: 'Escritório Centro - Sala RH' },
+                        interview: { date: addDaysToIsoDate(new Date(), 1), time: '14:30', type: 'Presencial', interviewer: 'Admin RH', linkOrLocation: 'Escritório Centro - Sala RH' },
                         lgpdConsent: { accepted: true, talentPoolOptIn: true, consentDate: '23/11/2026' },
                         declineReason: null,
                         recruiterNotes: 'Ótima comunicação e boa experiência prática com fluxo de caixa.',
@@ -3671,7 +4098,7 @@
                         ],
                         skills: ['Trator Agrícola', 'Colheitadeira', 'CNH D', 'Manutenção Preventiva', 'NR-31'],
                         scorecard: { technical: 5, cultural: 5, communication: 4, experience: 5, evaluatedBy: 'Camila Andrade', updatedAt: '27/11/2026' },
-                        interview: { date: '2026-12-09', time: '09:00', type: 'Presencial', interviewer: 'Camila Andrade', linkOrLocation: 'Pátio Operacional - Teste Prático' },
+                        interview: { date: addDaysToIsoDate(new Date(), 2), time: '09:00', type: 'Presencial', interviewer: 'Admin RH', linkOrLocation: 'Pátio Operacional - Teste Prático' },
                         lgpdConsent: { accepted: true, talentPoolOptIn: true, consentDate: '21/11/2026' },
                         declineReason: null,
                         recruiterNotes: 'CNH D regularizada e curso NR-31 atualizado. Agendado teste prático em campo.',
@@ -3705,7 +4132,7 @@
                         ],
                         skills: ['Vendas Consultivas', 'CRM', 'Negociação B2B', 'Relacionamento'],
                         scorecard: { technical: 5, cultural: 5, communication: 5, experience: 4, evaluatedBy: 'Helena Duarte', updatedAt: '03/12/2026' },
-                        interview: { date: '2026-12-03', time: '10:00', type: 'Online (Google Meet)', interviewer: 'Helena Duarte', linkOrLocation: 'meet.google.com/vdc-comercial' },
+                        interview: { date: addDaysToIsoDate(new Date(), -2), time: '10:00', type: 'Online (Google Meet)', interviewer: 'Admin RH', linkOrLocation: 'meet.google.com/vdc-comercial' },
                         lgpdConsent: { accepted: true, talentPoolOptIn: true, consentDate: '02/12/2026' },
                         declineReason: null,
                         recruiterNotes: 'Excelente desenvoltura comercial e carteira ativa na região. Carta-proposta enviada.',
@@ -3757,6 +4184,7 @@
                         paymentMethod: 'PIX',
                         status: 'Ativa',
                         isPrimary: true,
+                        isHrConsultancy: true,
                         origin: 'Cadastro Super Admin',
                         createdAt: '01/01/2026',
                         subscriptionEndsAt: addDaysToIsoDate(new Date(), 285)
@@ -3776,6 +4204,7 @@
                         paymentMethod: 'PIX',
                         status: 'Ativa',
                         isPrimary: false,
+                        isHrConsultancy: false,
                         origin: 'Aquisição Portal',
                         createdAt: '25/11/2026',
                         subscriptionEndsAt: addDaysToIsoDate(new Date(), 19)
@@ -3795,9 +4224,60 @@
                         paymentMethod: 'PIX',
                         status: 'Ativa',
                         isPrimary: false,
+                        isHrConsultancy: false,
                         origin: 'Aquisição Portal',
                         createdAt: '29/11/2026',
                         subscriptionEndsAt: addDaysToIsoDate(new Date(), 5)
+                    }
+                ],
+                financeEntries: [
+                    {
+                        id: 'fin-seed-1',
+                        companyId: 'comp-fran',
+                        title: 'Gerente de Loja Varejo (Vaga Fechada)',
+                        category: 'Honorário por Vaga',
+                        clientCompany: 'Atacadão Regional',
+                        amount: 3200,
+                        month: getYearMonthOffset(-1),
+                        status: 'Pago',
+                        paidAt: addDaysToIsoDate(new Date(), -18),
+                        notes: 'Contratação concluída em 14 dias · PIX confirmado.'
+                    },
+                    {
+                        id: 'fin-seed-2',
+                        companyId: 'comp-fran',
+                        title: 'Analista Fiscal Pleno (Vaga Fechada)',
+                        category: 'Honorário por Vaga',
+                        clientCompany: 'Comercial Planalto',
+                        amount: 2450,
+                        month: getYearMonthOffset(-1),
+                        status: 'Pago',
+                        paidAt: addDaysToIsoDate(new Date(), -24),
+                        notes: 'Honorário de 100% do 1º salário.'
+                    },
+                    {
+                        id: 'fin-seed-3',
+                        companyId: 'comp-fran',
+                        title: 'Supervisor de Logística (Vaga Fechada)',
+                        category: 'Honorário por Vaga',
+                        clientCompany: 'Agropecuária Rio Pardo',
+                        amount: 2900,
+                        month: getYearMonthOffset(-2),
+                        status: 'Pago',
+                        paidAt: addDaysToIsoDate(new Date(), -49),
+                        notes: 'NF-e emitida e quitada.'
+                    },
+                    {
+                        id: 'fin-seed-4',
+                        companyId: 'comp-fran',
+                        title: 'Pacote 2 Vagas Operacionais',
+                        category: 'Honorário por Vaga',
+                        clientCompany: 'Atacadão Regional',
+                        amount: 2800,
+                        month: getYearMonthOffset(-3),
+                        status: 'Pago',
+                        paidAt: addDaysToIsoDate(new Date(), -78),
+                        notes: 'Fechamento em lote com desconto comercial.'
                     }
                 ]
             };
@@ -3808,6 +4288,7 @@
         let activeJobModalId = null;
         let editingJobId = null;
         let editingCompanyId = null;
+        let editingFinanceTarget = null;
         let activeCandidateModalId = null;
         let activeCandidateSubTab = 'cv';
         let pendingScorecardDraft = null;
@@ -3879,7 +4360,16 @@
                             c.subscriptionEndsAt = addDaysToIsoDate(new Date(), seedDays);
                             backfilledExpiry = true;
                         }
+                        if (typeof c.isHrConsultancy !== 'boolean') {
+                            c.isHrConsultancy = c.id === 'comp-fran' || /consultoria.*rh|recrutamento|headhunt/i.test(c.segment || '');
+                            backfilledExpiry = true;
+                        }
                     });
+                    if (!Array.isArray(parsed.financeEntries)) {
+                        parsed.financeEntries = defaults.financeEntries;
+                        backfilledExpiry = true;
+                    }
+                    const defaultJobMap = new Map(defaults.jobs.map(dj => [dj.id, dj]));
                     parsed.staffUsers.forEach(u => {
                         if (u.role === 'Recrutador(a)' || u.role === 'Gestor(a) de Área') {
                             u.jobTitle = u.jobTitle || u.role;
@@ -3889,6 +4379,31 @@
                     });
                     parsed.jobs.forEach(j => {
                         if (!j.companyId) j.companyId = 'comp-fran';
+                        if (j.feeAmount === undefined) {
+                            const defJob = defaultJobMap.get(j.id);
+                            if (defJob && defJob.feeAmount !== undefined) {
+                                j.clientCompany = defJob.clientCompany || '';
+                                j.feeAmount = defJob.feeAmount;
+                                j.feeStatus = defJob.feeStatus || 'Previsto';
+                                j.feeMonth = defJob.feeMonth || getYearMonthOffset(0);
+                                j.feePaidAt = defJob.feePaidAt || null;
+                                j.feeNotes = defJob.feeNotes || '';
+                                backfilledExpiry = true;
+                            }
+                        }
+                    });
+                    const jobCompanyMap = new Map(parsed.jobs.map(j => [j.id, j.companyId || 'comp-fran']));
+                    parsed.candidates.forEach(c => {
+                        if (c.interview && c.interview.interviewer) {
+                            const compId = jobCompanyMap.get(c.jobId) || 'comp-fran';
+                            const compStaff = parsed.staffUsers.filter(u => u.active && u.companyId === compId);
+                            const validNames = new Set(compStaff.map(u => u.name));
+                            if (compStaff.length > 0 && !validNames.has(c.interview.interviewer)) {
+                                const fallbackUser = compStaff.find(u => u.role === 'Admin RH') || compStaff[0];
+                                c.interview.interviewer = fallbackUser.name;
+                                backfilledExpiry = true;
+                            }
+                        }
                     });
                     parsed.schemaVersion = SCHEMA_VERSION;
                     appState = parsed;
@@ -3924,6 +4439,23 @@
                     listStageFilter = 'all';
                     listCurrentPage = 1;
                     funnelPoolMode = 'active';
+                    editingFinanceTarget = null;
+                    financeSelectedMonth = getYearMonthOffset(0);
+                    const finSearch = document.getElementById('finance-search-input');
+                    const finStatus = document.getElementById('finance-status-filter');
+                    if (finSearch) finSearch.value = '';
+                    if (finStatus) finStatus.value = 'all';
+                    const nowReset = new Date();
+                    scheduleViewYear = nowReset.getFullYear();
+                    scheduleViewMonth = nowReset.getMonth();
+                    scheduleSelectedDate = null;
+                    scheduleListMode = 'upcoming';
+                    const schSearch = document.getElementById('schedule-search-input');
+                    const schType = document.getElementById('schedule-type-filter');
+                    const schInt = document.getElementById('schedule-interviewer-filter');
+                    if (schSearch) schSearch.value = '';
+                    if (schType) schType.value = 'all';
+                    if (schInt) schInt.value = 'all';
                     try { sessionStorage.removeItem(SESSION_KEY); } catch (_) {}
                     try { localStorage.removeItem(B2B_SUB_FLOOD_KEY); } catch (_) {}
                     saveState();
@@ -4142,6 +4674,10 @@
             setShown('btn-view-recruiter', !!user);
             setShown('btn-view-superadmin', superAdmin);
             setShown('tab-ats-companies', superAdmin);
+            const showSchedule = canAccessScheduleTab(user);
+            setShown('tab-ats-schedule', showSchedule);
+            const showFinance = canAccessFinanceTab(user);
+            setShown('tab-ats-finance', showFinance);
             setShown('btn-header-login', !user);
             setShown('btn-header-staff-session', !!user);
             setShown('btn-header-logout', !!user);
@@ -4152,6 +4688,10 @@
             if (visible && !canAccessView(visible, user)) switchView('candidate');
             const compTabOpen = !document.getElementById('ats-content-companies')?.classList.contains('hidden');
             if (!superAdmin && compTabOpen) switchAtsTab('kanban');
+            const scheduleTabOpen = !document.getElementById('ats-content-schedule')?.classList.contains('hidden');
+            if (!showSchedule && scheduleTabOpen) switchAtsTab('kanban');
+            const financeTabOpen = !document.getElementById('ats-content-finance')?.classList.contains('hidden');
+            if (!showFinance && financeTabOpen) switchAtsTab('kanban');
         }
 
         function getRoleLabel(user) {
@@ -4401,6 +4941,16 @@
                 if (superAdmin) populateAtsCompanyFilter();
             }
 
+            const showScheduleTab = canAccessScheduleTab(user);
+            setShown('tab-ats-schedule', showScheduleTab);
+            const scheduleOpenNow = !document.getElementById('ats-content-schedule')?.classList.contains('hidden');
+            if (!showScheduleTab && scheduleOpenNow) switchAtsTab('kanban');
+
+            const showFinanceTab = canAccessFinanceTab(user);
+            setShown('tab-ats-finance', showFinanceTab);
+            const financeOpenNow = !document.getElementById('ats-content-finance')?.classList.contains('hidden');
+            if (!showFinanceTab && financeOpenNow) switchAtsTab('kanban');
+
             const scopePill = document.getElementById('ats-company-scope-pill');
             if (scopePill) {
                 const saFilter = getSuperAdminCompanyFilter();
@@ -4571,17 +5121,19 @@
 
         function switchAtsTab(tab) {
             if (tab === 'companies' && !isSuperAdminUser()) tab = 'kanban';
-            const tabs = ['kanban', 'jobs', 'analytics', 'companies', 'users'];
+            if (tab === 'schedule' && !canAccessScheduleTab()) tab = 'kanban';
+            if (tab === 'finance' && !canAccessFinanceTab()) tab = 'kanban';
+            const tabs = ['kanban', 'jobs', 'analytics', 'schedule', 'finance', 'companies', 'users'];
             tabs.forEach(t => {
                 const btn = document.getElementById(`tab-ats-${t}`);
                 const content = document.getElementById(`ats-content-${t}`);
                 if (!btn || !content) return;
 
                 if (t === tab) {
-                    btn.className = 'flex-1 sm:flex-initial justify-center h-9 px-3 sm:px-4 rounded-[7px] text-xs font-bold bg-[#F57C00] text-[#071a3a] shadow-sm flex items-center gap-1.5 sm:gap-2 whitespace-nowrap transition cursor-pointer';
+                    btn.className = 'shrink-0 justify-center h-9 px-3 rounded-[7px] text-xs font-bold bg-[#F57C00] text-[#071a3a] shadow-sm flex items-center gap-1.5 whitespace-nowrap transition cursor-pointer';
                     content.classList.remove('hidden');
                 } else {
-                    btn.className = 'flex-1 sm:flex-initial justify-center h-9 px-3 sm:px-4 rounded-[7px] text-xs font-semibold text-slate-600 hover:text-[#071a3a] flex items-center gap-1.5 sm:gap-2 whitespace-nowrap transition cursor-pointer';
+                    btn.className = 'shrink-0 justify-center h-9 px-3 rounded-[7px] text-xs font-semibold text-slate-600 hover:text-[#071a3a] flex items-center gap-1.5 whitespace-nowrap transition cursor-pointer';
                     content.classList.add('hidden');
                 }
             });
@@ -4591,6 +5143,8 @@
             if (tab === 'kanban') renderKanban();
             if (tab === 'jobs') renderAtsJobsTable();
             if (tab === 'analytics') renderPeopleAnalytics();
+            if (tab === 'schedule') renderSchedulePanel();
+            if (tab === 'finance') renderFinancePanel();
             if (tab === 'companies') renderAtsCompaniesTable();
             if (tab === 'users') renderAtsUsersTable();
             refreshIcons();
@@ -4604,6 +5158,8 @@
             renderKanban();
             renderAtsJobsTable();
             renderPeopleAnalytics();
+            renderSchedulePanel();
+            renderFinancePanel();
             renderAtsCompaniesTable();
             renderAtsUsersTable();
             renderSuperAdminPanel();
@@ -4629,7 +5185,7 @@
             const allOpenPortalJobs = appState.jobs.filter(j => {
                 if (j.status === 'Pausada') return false;
                 const comp = getCompanyById(j.companyId || 'comp-fran');
-                return comp && comp.status !== 'Suspensa';
+                return comp && comp.status === 'Ativa';
             });
 
             const searchTerm = (document.getElementById('filter-search')?.value || '').trim().toLowerCase();
@@ -5034,6 +5590,20 @@
             };
         }
 
+        function syncNewJobConsultancyFields() {
+            const section = document.getElementById('new-job-consultancy-finance-section');
+            if (!section) return;
+            const user = getCurrentStaffUser();
+            const canSeeFinance = user && (isSuperAdminUser(user) || user.role === 'Admin RH');
+            const companyId = document.getElementById('new-job-company')?.value || user?.companyId || 'comp-fran';
+            const show = Boolean(canSeeFinance && isCompanyHrConsultancy(companyId));
+            section.classList.toggle('hidden', !show);
+            const monthEl = document.getElementById('new-job-fee-month');
+            if (show && monthEl && !monthEl.value) {
+                monthEl.value = getYearMonthOffset(0);
+            }
+        }
+
         function openNewJobModal() {
             if (!hasPermission(['Admin RH', 'Colaborador'], 'publicar novas vagas')) return;
             const currentUser = getCurrentStaffUser();
@@ -5057,8 +5627,16 @@
             const user = getCurrentStaffUser();
             document.getElementById('new-job-manager').value = user.name;
             const companySelect = document.getElementById('new-job-company');
-            populateCompanySelect('new-job-company', user.companyId || 'comp-fran', { activeOnly: true });
+            const defaultCompId = isSuperAdminUser(user)
+                ? (getSuperAdminCompanyFilter() !== 'all' ? getSuperAdminCompanyFilter() : 'comp-fran')
+                : (user.companyId || 'comp-fran');
+            populateCompanySelect('new-job-company', defaultCompId, { activeOnly: true });
             if (companySelect) companySelect.disabled = !isSuperAdminUser(user) && !!user.companyId;
+            const feeMonthEl = document.getElementById('new-job-fee-month');
+            if (feeMonthEl) feeMonthEl.value = getYearMonthOffset(0);
+            const feeStatusEl = document.getElementById('new-job-fee-status');
+            if (feeStatusEl) feeStatusEl.value = 'Previsto';
+            syncNewJobConsultancyFields();
             openModal('modal-new-job');
         }
 
@@ -5089,6 +5667,16 @@
             document.getElementById('new-job-desc').value = job.description;
             document.getElementById('new-job-reqs').value = (job.requirements || []).join('\n');
 
+            const clientEl = document.getElementById('new-job-client-company');
+            const feeValEl = document.getElementById('new-job-fee-value');
+            const feeStatusEl = document.getElementById('new-job-fee-status');
+            const feeMonthEl = document.getElementById('new-job-fee-month');
+            if (clientEl) clientEl.value = job.clientCompany || '';
+            if (feeValEl) feeValEl.value = (job.feeAmount !== undefined && job.feeAmount !== null && job.feeAmount !== '') ? job.feeAmount : '';
+            if (feeStatusEl) feeStatusEl.value = job.feeStatus || 'Previsto';
+            if (feeMonthEl) feeMonthEl.value = job.feeMonth || getYearMonthOffset(0);
+            syncNewJobConsultancyFields();
+
             openModal('modal-new-job');
         }
 
@@ -5111,8 +5699,9 @@
                 appState.jobDepartments.push(department);
             }
 
+            const targetCompanyId = isSuperAdminUser(user) ? selectedCompanyId : (user?.companyId || selectedCompanyId);
             const payload = {
-                companyId: isSuperAdminUser(user) ? selectedCompanyId : (user?.companyId || selectedCompanyId),
+                companyId: targetCompanyId,
                 title: document.getElementById('new-job-title').value.trim(),
                 department,
                 hiringManager: document.getElementById('new-job-manager').value.trim(),
@@ -5125,6 +5714,20 @@
                 description: document.getElementById('new-job-desc').value.trim(),
                 requirements: document.getElementById('new-job-reqs').value.trim().split('\n').map(r => r.trim()).filter(Boolean)
             };
+
+            const canEditFinance = user && (isSuperAdminUser(user) || user.role === 'Admin RH');
+            if (canEditFinance && isCompanyHrConsultancy(targetCompanyId)) {
+                const rawFee = document.getElementById('new-job-fee-value')?.value;
+                const parsedFee = rawFee !== '' && rawFee !== null && rawFee !== undefined ? Math.max(0, Number(rawFee) || 0) : 0;
+                const feeStatus = document.getElementById('new-job-fee-status')?.value || 'Previsto';
+                const feeMonth = document.getElementById('new-job-fee-month')?.value || getYearMonthOffset(0);
+                const existingJob = editingJobId ? appState.jobs.find(j => j.id === editingJobId) : null;
+                payload.clientCompany = (document.getElementById('new-job-client-company')?.value || '').trim();
+                payload.feeAmount = parsedFee;
+                payload.feeStatus = feeStatus;
+                payload.feeMonth = feeMonth;
+                payload.feePaidAt = feeStatus === 'Pago' ? (existingJob?.feePaidAt || toLocalIsoDate(new Date())) : null;
+            }
 
             if (editingJobId) {
                 const job = appState.jobs.find(j => j.id === editingJobId);
@@ -5142,13 +5745,17 @@
                     );
                     return;
                 }
-                appState.jobs.unshift({
+                const newJobRecord = {
                     id: 'job-' + Date.now(),
                     ...payload,
                     daysOpen: 1,
                     status: 'Aberta',
                     postedAt: 'Publicada agora'
-                });
+                };
+                if (isCompanyHrConsultancy(payload.companyId) && !newJobRecord.feeMonth) {
+                    newJobRecord.feeMonth = getYearMonthOffset(0);
+                }
+                appState.jobs.unshift(newJobRecord);
                 showToast('Vaga Publicada!', `"${payload.title}" já está visível no Vagas VDC.`, 'success');
             }
 
@@ -5240,6 +5847,11 @@
                 const barColor = isOverdue ? 'bg-rose-500' : isWarning ? 'bg-amber-500' : 'bg-[#27AE60]';
                 const slaTextCls = isOverdue ? 'text-rose-600 font-bold' : isWarning ? 'text-amber-700 font-bold' : 'text-[#15803d] font-semibold';
                 const isPaused = job.status === 'Pausada';
+                const showJobFee = canAccessFinanceTab(user) && isCompanyHrConsultancy(job.companyId || 'comp-fran');
+                const feeVal = Math.max(0, Number(job.feeAmount) || 0);
+                const feeBadgeHtml = showJobFee && (job.clientCompany || feeVal > 0)
+                    ? `<p class="text-[10.5px] text-[#15803d] font-semibold mt-0.5 tabular-nums">${job.clientCompany ? `Cliente: ${escapeHtml(job.clientCompany)}` : 'Consultoria RH'}${feeVal > 0 ? ` · ${formatCurrencyBrl(feeVal, { decimals: 0 })} (${escapeHtml(job.feeStatus || 'Previsto')})` : ''}</p>`
+                    : '';
 
                 return `
                     <tr class="hover:bg-slate-50/80 transition">
@@ -5249,6 +5861,7 @@
                                 <span class="font-semibold text-[#0d2d5e]">${escapeHtml(getCompanyName(job.companyId || 'comp-fran'))}</span> ·
                                 <span class="font-semibold text-[#9a3d00]">${escapeHtml(job.department)}</span> · Gestor: ${escapeHtml(job.hiringManager || 'RH')}
                             </p>
+                            ${feeBadgeHtml}
                         </td>
                         <td class="py-3.5 px-4 text-xs text-slate-600">
                             <span class="block font-medium text-[#071a3a]">${escapeHtml(job.location)}</span>
@@ -5891,7 +6504,9 @@ ${canDeleteJobs ? `
 
             const interviewerSel = document.getElementById('cand-int-interviewer');
             if (interviewerSel) {
-                interviewerSel.innerHTML = appState.staffUsers.filter(u => u.active).map(u =>
+                const scopedActiveStaff = getScopedStaffUsers().filter(u => u.active);
+                const listForSelect = scopedActiveStaff.length > 0 ? scopedActiveStaff : appState.staffUsers.filter(u => u.active);
+                interviewerSel.innerHTML = listForSelect.map(u =>
                     `<option value="${escapeHtml(u.name)}">${escapeHtml(u.name)} (${escapeHtml(getRoleLabel(u))})</option>`
                 ).join('');
             }
@@ -6515,38 +7130,47 @@ ${canDeleteJobs ? `
 
             // 3. SLA por Vaga SVG
             const jobsList = scopedJobs;
-            const maxSlaScale = Math.max(30, ...jobsList.map(j => Math.max(j.daysOpen || 1, j.slaDays || 25)));
-            const slaHeight = Math.max(160, jobsList.length * 44 + 28);
-            const slaBars = jobsList.map((job, i) => {
-                const y = 14 + i * 42;
-                const days = Number(job.daysOpen) || 1;
-                const sla = Number(job.slaDays) || 25;
-                const barW = Math.max(10, Math.round((days / maxSlaScale) * 280));
-                const markerX = 195 + Math.round((sla / maxSlaScale) * 280);
-                const color = days > sla ? '#e11d48' : days / sla > 0.75 ? '#F57C00' : '#27AE60';
-                const shortTitle = job.title.length > 26 ? job.title.slice(0, 24) + '…' : job.title;
-                return `
-                    <g>
-                        <text x="4" y="${y + 16}" fill="#071a3a" font-size="11.5" font-weight="600" font-family="Barlow, sans-serif">${escapeHtml(shortTitle)}</text>
-                        <rect x="195" y="${y + 4}" width="280" height="16" rx="5" fill="#F1F5F9" />
-                        <rect x="195" y="${y + 4}" width="${barW}" height="16" rx="5" fill="${color}" />
-                        <line x1="${markerX}" y1="${y}" x2="${markerX}" y2="${y + 24}" stroke="#071a3a" stroke-width="1.5" stroke-dasharray="3 2" />
-                        <text x="485" y="${y + 16}" fill="${color}" font-size="11" font-weight="700" font-family="Barlow, sans-serif" style="font-variant-numeric: tabular-nums">${days}d / ${sla}d</text>
-                    </g>
+            if (jobsList.length === 0) {
+                slaWrap.innerHTML = `
+                    <div class="py-10 px-4 text-center rounded-[12px] bg-[#F8FAFC] border border-dashed border-slate-200">
+                        <p class="text-xs font-semibold text-[#071a3a]">Nenhuma vaga cadastrada neste escopo</p>
+                        <p class="text-[11px] text-slate-500 mt-1">Publique uma vaga para acompanhar os dias em aberto em relação à meta de SLA.</p>
+                    </div>
                 `;
-            }).join('');
+            } else {
+                const maxSlaScale = Math.max(30, ...jobsList.map(j => Math.max(j.daysOpen || 1, j.slaDays || 25)));
+                const slaHeight = Math.max(160, jobsList.length * 44 + 28);
+                const slaBars = jobsList.map((job, i) => {
+                    const y = 14 + i * 42;
+                    const days = Number(job.daysOpen) || 1;
+                    const sla = Number(job.slaDays) || 25;
+                    const barW = Math.max(10, Math.round((days / maxSlaScale) * 280));
+                    const markerX = 195 + Math.round((sla / maxSlaScale) * 280);
+                    const color = days > sla ? '#e11d48' : days / sla > 0.75 ? '#F57C00' : '#27AE60';
+                    const shortTitle = job.title.length > 26 ? job.title.slice(0, 24) + '…' : job.title;
+                    return `
+                        <g>
+                            <text x="4" y="${y + 16}" fill="#071a3a" font-size="11.5" font-weight="600" font-family="Barlow, sans-serif">${escapeHtml(shortTitle)}</text>
+                            <rect x="195" y="${y + 4}" width="280" height="16" rx="5" fill="#F1F5F9" />
+                            <rect x="195" y="${y + 4}" width="${barW}" height="16" rx="5" fill="${color}" />
+                            <line x1="${markerX}" y1="${y}" x2="${markerX}" y2="${y + 24}" stroke="#071a3a" stroke-width="1.5" stroke-dasharray="3 2" />
+                            <text x="485" y="${y + 16}" fill="${color}" font-size="11" font-weight="700" font-family="Barlow, sans-serif" style="font-variant-numeric: tabular-nums">${days}d / ${sla}d</text>
+                        </g>
+                    `;
+                }).join('');
 
-            slaWrap.innerHTML = `
-                <svg viewBox="0 0 580 ${slaHeight}" class="w-full h-auto block" role="img" aria-label="SLA por vaga">
-                    ${slaBars}
-                </svg>
-                <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-slate-500">
-                    <span class="inline-flex items-center gap-1.5"><span class="w-3.5 border-t-[1.5px] border-dashed border-[#071a3a]"></span>Meta SLA</span>
-                    <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#27AE60]"></span>No prazo</span>
-                    <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#F57C00]"></span>Atenção</span>
-                    <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-600"></span>Estourado</span>
-                </div>
-            `;
+                slaWrap.innerHTML = `
+                    <svg viewBox="0 0 580 ${slaHeight}" class="w-full h-auto block" role="img" aria-label="SLA por vaga">
+                        ${slaBars}
+                    </svg>
+                    <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-slate-500">
+                        <span class="inline-flex items-center gap-1.5"><span class="w-3.5 border-t-[1.5px] border-dashed border-[#071a3a]"></span>Meta SLA</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#27AE60]"></span>No prazo</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#F57C00]"></span>Atenção</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-600"></span>Estourado</span>
+                    </div>
+                `;
+            }
 
             // 4. Qualidade por Área & Declínios
             const deptScores = {};
@@ -6558,20 +7182,23 @@ ${canDeleteJobs ? `
                 deptScores[dept].count++;
             });
 
-            const deptRows = Object.entries(deptScores).map(([dept, data]) => {
-                const avg = Math.round(data.sum / data.count);
-                return `
-                    <div>
-                        <div class="flex justify-between text-xs mb-1">
-                            <span class="font-semibold text-[#071a3a]">${escapeHtml(dept)}</span>
-                            <span class="tabular-nums font-bold text-[#15803d]">${avg}% (${data.count})</span>
+            const deptEntries = Object.entries(deptScores);
+            const deptRows = deptEntries.length > 0
+                ? deptEntries.map(([dept, data]) => {
+                    const avg = Math.round(data.sum / data.count);
+                    return `
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="font-semibold text-[#071a3a]">${escapeHtml(dept)}</span>
+                                <span class="tabular-nums font-bold text-[#15803d]">${avg}% (${data.count})</span>
+                            </div>
+                            <div class="w-full h-2 rounded-full bg-[#F1F5F9] overflow-hidden">
+                                <div class="h-full rounded-full bg-gradient-to-r from-[#071a3a] to-[#0f3570]" style="width:${avg}%"></div>
+                            </div>
                         </div>
-                        <div class="w-full h-2 rounded-full bg-[#F1F5F9] overflow-hidden">
-                            <div class="h-full rounded-full bg-gradient-to-r from-[#071a3a] to-[#0f3570]" style="width:${avg}%"></div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
+                    `;
+                }).join('')
+                : '<p class="text-xs text-slate-500">Sem candidaturas registradas por área ainda.</p>';
 
             const declineRows = archivedCands.length > 0
                 ? archivedCands.map(c => `<li class="text-xs text-slate-600">• <strong>${escapeHtml(c.name)}</strong>: ${escapeHtml(c.declineReason?.label || 'Banco de Talentos')}</li>`).join('')
@@ -6584,6 +7211,1324 @@ ${canDeleteJobs ? `
                     <ul class="space-y-1">${declineRows}</ul>
                 </div>
             `;
+        }
+
+        // ==================== AGENDA DE ENTREVISTAS (ISOLADA POR EMPRESA · GLOBAL SUPER ADMIN) ====================
+        let scheduleViewYear = new Date().getFullYear();
+        let scheduleViewMonth = new Date().getMonth(); // 0-11
+        let scheduleSelectedDate = null;
+        let scheduleListMode = 'upcoming';
+
+        function getConsultancyScopedCompanyIds(user = getCurrentStaffUser()) {
+            if (!user) return [];
+            const companies = appState.companySubscriptions || [];
+            if (isSuperAdminUser(user) || !user.companyId) {
+                const filter = getSuperAdminCompanyFilter();
+                if (filter && filter !== 'all') {
+                    return isCompanyHrConsultancy(filter) ? [filter] : [];
+                }
+                return companies.filter(c => c.isHrConsultancy).map(c => c.id);
+            }
+            return isCompanyHrConsultancy(user.companyId) ? [user.companyId] : [];
+        }
+
+        function canAccessScheduleTab(user = getCurrentStaffUser()) {
+            return Boolean(user);
+        }
+
+        function getScopedScheduleCandidates() {
+            return getScopedCandidates().filter(c => !c.archived);
+        }
+
+        function getScopedScheduledInterviews() {
+            const activeCands = getScopedScheduleCandidates();
+            return activeCands
+                .filter(c => c.interview && c.interview.date)
+                .map(c => {
+                    const job = (appState.jobs || []).find(j => j.id === c.jobId);
+                    const stageObj = (appState.pipelineStages || []).find(s => s.id === c.stage);
+                    const companyId = job?.companyId || 'comp-fran';
+                    return {
+                        cand: c,
+                        candId: c.id,
+                        name: c.name,
+                        phone: c.phone || '',
+                        email: c.email || '',
+                        jobTitle: job?.title || 'Vaga',
+                        clientCompany: isCompanyHrConsultancy(companyId) ? (job?.clientCompany || '').trim() : '',
+                        companyId,
+                        companyName: getCompanyName(companyId),
+                        stageLabel: stageObj?.label || c.stage || 'Triagem',
+                        stageBadge: stageObj?.badge || 'bg-slate-100 text-slate-700 border-slate-200',
+                        date: c.interview.date,
+                        time: c.interview.time || '09:00',
+                        type: c.interview.type || 'Online (Google Meet)',
+                        interviewer: c.interview.interviewer || 'RH',
+                        linkOrLocation: c.interview.linkOrLocation || ''
+                    };
+                })
+                .sort((a, b) => {
+                    if (a.date !== b.date) return a.date.localeCompare(b.date);
+                    return a.time.localeCompare(b.time);
+                });
+        }
+
+        function formatScheduleDateHeading(isoDate) {
+            const dt = parseLocalIsoDate(isoDate);
+            if (!dt) return isoDate;
+            const todayIso = toLocalIsoDate(new Date());
+            const tomorrowIso = addDaysToIsoDate(new Date(), 1);
+            const yesterdayIso = addDaysToIsoDate(new Date(), -1);
+            const weekdays = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
+            const dayName = weekdays[dt.getDay()];
+            const dStr = `${String(dt.getDate()).padStart(2, '0')}/${String(dt.getMonth() + 1).padStart(2, '0')}`;
+            if (isoDate === todayIso) return `Hoje · ${dayName}, ${dStr}`;
+            if (isoDate === tomorrowIso) return `Amanhã · ${dayName}, ${dStr}`;
+            if (isoDate === yesterdayIso) return `Ontem · ${dayName}, ${dStr}`;
+            return `${dayName}, ${dStr}/${dt.getFullYear()}`;
+        }
+
+        function navigateScheduleMonth(delta) {
+            const dt = new Date(scheduleViewYear, scheduleViewMonth + Number(delta || 0), 1, 12, 0, 0, 0);
+            scheduleViewYear = dt.getFullYear();
+            scheduleViewMonth = dt.getMonth();
+            scheduleSelectedDate = null;
+            renderSchedulePanel();
+        }
+
+        function jumpScheduleToToday() {
+            const now = new Date();
+            scheduleViewYear = now.getFullYear();
+            scheduleViewMonth = now.getMonth();
+            scheduleSelectedDate = null;
+            scheduleListMode = 'upcoming';
+            renderSchedulePanel();
+        }
+
+        function selectScheduleDay(isoDate) {
+            if (!isoDate) return;
+            scheduleSelectedDate = scheduleSelectedDate === isoDate ? null : isoDate;
+            renderSchedulePanel();
+        }
+
+        function clearScheduleSelectedDay() {
+            scheduleSelectedDate = null;
+            renderSchedulePanel();
+        }
+
+        function setScheduleListMode(mode) {
+            scheduleListMode = mode;
+            scheduleSelectedDate = null;
+            renderSchedulePanel();
+        }
+
+        function updateScheduleListModeButtons() {
+            const map = {
+                upcoming: document.getElementById('btn-schedule-scope-upcoming'),
+                month: document.getElementById('btn-schedule-scope-month'),
+                past: document.getElementById('btn-schedule-scope-past')
+            };
+            Object.entries(map).forEach(([key, btn]) => {
+                if (!btn) return;
+                const active = !scheduleSelectedDate && scheduleListMode === key;
+                btn.className = active
+                    ? 'h-7 px-2.5 rounded-[6px] text-[11px] font-bold bg-white text-[#071a3a] shadow-sm transition cursor-pointer'
+                    : 'h-7 px-2.5 rounded-[6px] text-[11px] font-semibold text-slate-600 hover:text-[#071a3a] transition cursor-pointer';
+            });
+        }
+
+        function renderSchedulePanel() {
+            const summaryEl = document.getElementById('schedule-summary-cards');
+            const calGrid = document.getElementById('schedule-calendar-grid');
+            const listContainer = document.getElementById('schedule-list-container');
+            if (!summaryEl || !calGrid || !listContainer) return;
+
+            const todayIso = toLocalIsoDate(new Date());
+            const allScheduled = getScopedScheduledInterviews();
+            const upcomingBadgeCount = allScheduled.filter(it => it.date >= todayIso).length;
+            const tabCountEl = document.getElementById('ats-schedule-tab-count');
+            if (tabCountEl) tabCountEl.textContent = upcomingBadgeCount;
+
+            if (!canAccessScheduleTab()) return;
+
+            const currentUser = getCurrentStaffUser();
+            const isSA = isSuperAdminUser(currentUser);
+            const saFilter = isSA ? getSuperAdminCompanyFilter() : 'all';
+            const showMultiCompanyTag = isSA && saFilter === 'all';
+            const scopeBadge = document.getElementById('schedule-scope-badge');
+            if (scopeBadge) {
+                scopeBadge.textContent = isSA
+                    ? (saFilter !== 'all' ? getCompanyName(saFilter) : 'Visão Global · Todas as Empresas')
+                    : getCompanyName(currentUser.companyId || 'comp-fran');
+            }
+
+            // Popular filtro de entrevistadores apenas com membros reais da equipe no escopo
+            const intSel = document.getElementById('schedule-interviewer-filter');
+            if (intSel) {
+                const prevInt = intSel.value || 'all';
+                const namesSet = new Set();
+                getScopedStaffUsers().filter(u => u.active).forEach(u => namesSet.add(u.name));
+                const sortedNames = Array.from(namesSet).sort((a, b) => a.localeCompare(b));
+                intSel.innerHTML = `<option value="all">Todos os Entrevistadores</option>` +
+                    sortedNames.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+                intSel.value = (prevInt === 'all' || sortedNames.includes(prevInt)) ? prevInt : 'all';
+            }
+
+            const interviewerFilter = document.getElementById('schedule-interviewer-filter')?.value || 'all';
+            const typeFilter = document.getElementById('schedule-type-filter')?.value || 'all';
+            const searchTerm = (document.getElementById('schedule-search-input')?.value || '').trim().toLowerCase();
+
+            const filteredScheduled = allScheduled.filter(it => {
+                if (interviewerFilter !== 'all' && it.interviewer !== interviewerFilter) return false;
+                if (typeFilter !== 'all' && it.type !== typeFilter) return false;
+                if (!searchTerm) return true;
+                const hay = [it.name, it.jobTitle, it.clientCompany, it.companyName, it.interviewer, it.linkOrLocation, it.type, it.stageLabel].join(' ').toLowerCase();
+                return hay.includes(searchTerm);
+            });
+
+            const currentYm = `${scheduleViewYear}-${String(scheduleViewMonth + 1).padStart(2, '0')}`;
+            const next7Iso = addDaysToIsoDate(new Date(), 7);
+            const todayCount = filteredScheduled.filter(it => it.date === todayIso).length;
+            const next7Count = filteredScheduled.filter(it => it.date >= todayIso && it.date <= next7Iso).length;
+            const monthCount = filteredScheduled.filter(it => it.date.startsWith(currentYm)).length;
+            const activeCands = getScopedScheduleCandidates();
+            const unscheduledCount = activeCands.filter(c => !(c.interview && c.interview.date) && c.stage !== 'Contratado').length;
+
+            summaryEl.innerHTML = [
+                kpiCardHtml({
+                    label: 'Entrevistas Hoje',
+                    icon: 'calendar-clock',
+                    tone: 'orange',
+                    valueHtml: `${todayCount}`,
+                    valueCls: todayCount > 0 ? 'text-[#F57C00]' : 'text-[#071a3a]',
+                    subHtml: todayCount > 0 ? `Agendadas para ${formatIsoDateBr(todayIso)}` : 'Nenhum compromisso hoje',
+                    subCls: todayCount > 0 ? 'text-[#9a3d00] font-semibold' : 'text-slate-500'
+                }),
+                kpiCardHtml({
+                    label: 'Próximos 7 Dias',
+                    icon: 'calendar-check',
+                    tone: 'emerald',
+                    valueHtml: `${next7Count}`,
+                    valueCls: 'text-[#27AE60]',
+                    subHtml: 'Entrevistas na semana',
+                    subCls: 'text-[#15803d] font-semibold'
+                }),
+                kpiCardHtml({
+                    label: 'No Mês Exibido',
+                    icon: 'calendar-days',
+                    tone: 'navy',
+                    valueHtml: `${monthCount}`,
+                    subHtml: formatYearMonthLabel(currentYm),
+                    subCls: 'text-slate-600'
+                }),
+                kpiCardHtml({
+                    label: 'Sem Agendamento',
+                    icon: 'users',
+                    tone: 'sky',
+                    valueHtml: `${unscheduledCount}`,
+                    subHtml: 'Candidatos ativos aguardando',
+                    subCls: 'text-slate-600'
+                })
+            ].join('');
+            refreshIcons(summaryEl);
+
+            // 1. Calendário Mensal
+            const calTitle = document.getElementById('schedule-calendar-title');
+            if (calTitle) calTitle.textContent = formatYearMonthLabel(currentYm);
+            document.getElementById('btn-schedule-clear-day')?.classList.toggle('hidden', !scheduleSelectedDate);
+
+            const byDate = {};
+            filteredScheduled.forEach(it => {
+                if (!byDate[it.date]) byDate[it.date] = [];
+                byDate[it.date].push(it);
+            });
+
+            const firstOfMonth = new Date(scheduleViewYear, scheduleViewMonth, 1, 12, 0, 0, 0);
+            const startDow = firstOfMonth.getDay();
+            const daysInMonth = new Date(scheduleViewYear, scheduleViewMonth + 1, 0, 12, 0, 0, 0).getDate();
+            const totalCells = Math.ceil((startDow + daysInMonth) / 7) * 7;
+
+            let cellsHtml = '';
+            for (let cellIdx = 0; cellIdx < totalCells; cellIdx++) {
+                const dayNum = cellIdx - startDow + 1;
+                if (dayNum < 1 || dayNum > daysInMonth) {
+                    cellsHtml += `<div class="min-h-[64px] sm:min-h-[88px] rounded-[10px] bg-slate-50/60 border border-slate-100/80"></div>`;
+                    continue;
+                }
+                const iso = `${scheduleViewYear}-${String(scheduleViewMonth + 1).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
+                const dayEvents = byDate[iso] || [];
+                const isToday = iso === todayIso;
+                const isSelected = iso === scheduleSelectedDate;
+                const isPast = iso < todayIso;
+
+                const cellCls = isSelected
+                    ? 'bg-orange-50/90 border-[#F57C00] ring-2 ring-[#F57C00]/20'
+                    : isToday
+                        ? 'bg-[#071a3a]/[0.03] border-[#071a3a]/35 hover:border-[#F57C00]'
+                        : dayEvents.length > 0
+                            ? 'bg-white border-slate-200 hover:border-[#F57C00]/60 shadow-[0_1px_2px_rgba(7,26,58,0.03)]'
+                            : 'bg-white/75 border-slate-200/70 hover:border-slate-300';
+
+                const dayBadgeCls = isToday
+                    ? 'w-6 h-6 rounded-full bg-[#071a3a] text-white font-extrabold'
+                    : isSelected
+                        ? 'w-6 h-6 rounded-full bg-[#F57C00] text-[#071a3a] font-extrabold'
+                        : 'text-slate-700 font-bold';
+
+                const pillsDesktop = dayEvents.slice(0, 2).map(ev => {
+                    const firstName = ev.name.split(' ')[0];
+                    const pillCls = isPast
+                        ? 'bg-emerald-50 text-[#15803d] border-emerald-200/80'
+                        : 'bg-orange-50 text-[#9a3d00] border-orange-200/80';
+                    return `<span class="hidden sm:block w-full truncate text-left px-1.5 py-0.5 rounded-[5px] border text-[10px] font-semibold leading-tight tabular-nums ${pillCls}" title="${escapeHtml(ev.time)} · ${escapeHtml(ev.name)} (${escapeHtml(ev.jobTitle)})">${escapeHtml(ev.time)} ${escapeHtml(firstName)}</span>`;
+                }).join('');
+
+                const moreDesktop = dayEvents.length > 2
+                    ? `<span class="hidden sm:block text-[9.5px] font-bold text-[#9a3d00] pl-1">+${dayEvents.length - 2} mais</span>`
+                    : '';
+
+                const dotsMobile = dayEvents.length > 0
+                    ? `<div class="sm:hidden flex items-center justify-center gap-0.5 mt-1">${dayEvents.slice(0, 3).map(() => `<span class="w-1.5 h-1.5 rounded-full ${isPast ? 'bg-[#27AE60]' : 'bg-[#F57C00]'}"></span>`).join('')}</div>`
+                    : '';
+
+                cellsHtml += `
+                    <button type="button" data-action="select-schedule-day" data-date="${iso}" aria-label="${dayNum} de ${escapeHtml(formatYearMonthLabel(currentYm))}${dayEvents.length > 0 ? ` — ${dayEvents.length} entrevista(s)` : ''}"
+                        class="min-h-[64px] sm:min-h-[88px] p-1.5 rounded-[10px] border flex flex-col items-stretch justify-start gap-1 text-left transition cursor-pointer ${cellCls}">
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="inline-flex items-center justify-center text-[11px] tabular-nums ${dayBadgeCls}">${dayNum}</span>
+                            ${dayEvents.length > 0 ? `<span class="tabular-nums text-[9.5px] font-extrabold px-1.5 py-0.5 rounded-full ${isPast ? 'bg-emerald-100/80 text-[#15803d]' : 'bg-orange-100/90 text-[#9a3d00]'}">${dayEvents.length}</span>` : ''}
+                        </div>
+                        <div class="space-y-0.5 min-w-0">
+                            ${pillsDesktop}
+                            ${moreDesktop}
+                            ${dotsMobile}
+                        </div>
+                    </button>
+                `;
+            }
+            calGrid.innerHTML = cellsHtml;
+
+            // 2. Lista Cronológica de Entrevistas
+            updateScheduleListModeButtons();
+            let listItems = [];
+            const headingEl = document.getElementById('schedule-list-heading');
+            const subEl = document.getElementById('schedule-list-subtitle');
+
+            if (scheduleSelectedDate) {
+                listItems = filteredScheduled.filter(it => it.date === scheduleSelectedDate);
+                if (headingEl) headingEl.innerHTML = `Dia <span class="text-[#F57C00]">${escapeHtml(formatIsoDateBr(scheduleSelectedDate))}</span>`;
+                if (subEl) subEl.textContent = `${listItems.length} entrevista(s) agendada(s) nesta data.`;
+            } else if (scheduleListMode === 'upcoming') {
+                listItems = filteredScheduled.filter(it => it.date >= todayIso);
+                if (headingEl) headingEl.innerHTML = `Próximas <span class="text-[#F57C00]">Entrevistas</span>`;
+                if (subEl) subEl.textContent = `${listItems.length} entrevista(s) de hoje em diante.`;
+            } else if (scheduleListMode === 'month') {
+                listItems = filteredScheduled.filter(it => it.date.startsWith(currentYm));
+                if (headingEl) headingEl.innerHTML = `Agenda de <span class="text-[#F57C00]">${escapeHtml(formatYearMonthLabel(currentYm, true))}</span>`;
+                if (subEl) subEl.textContent = `${listItems.length} entrevista(s) em ${formatYearMonthLabel(currentYm)}.`;
+            } else {
+                listItems = filteredScheduled.filter(it => it.date < todayIso).reverse();
+                if (headingEl) headingEl.innerHTML = `Entrevistas <span class="text-[#F57C00]">Realizadas</span>`;
+                if (subEl) subEl.textContent = `${listItems.length} entrevista(s) com data anterior a hoje.`;
+            }
+
+            if (listItems.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="py-10 px-4 text-center rounded-[12px] bg-[#F8FAFC] border border-dashed border-slate-200 space-y-2.5">
+                        <div class="empty-state-box !w-11 !h-11">
+                            <i data-lucide="calendar-days" class="w-5 h-5"></i>
+                        </div>
+                        <p class="text-xs font-bold text-[#071a3a]">Nenhuma entrevista encontrada neste período</p>
+                        <p class="text-[11px] text-slate-500 max-w-xs mx-auto">Clique em "Agendar Entrevista" para marcar um horário com qualquer candidato ativo.</p>
+                        <button type="button" onclick="openQuickScheduleModal(null, ${scheduleSelectedDate ? `'${scheduleSelectedDate}'` : 'null'})" class="btn-brand-secondary h-8 px-3.5 text-xs cursor-pointer">
+                            <i data-lucide="calendar-plus" class="w-3.5 h-3.5 text-[#F57C00]"></i>
+                            <span>Agendar agora</span>
+                        </button>
+                    </div>
+                `;
+            } else {
+                const grouped = [];
+                const groupMap = new Map();
+                listItems.forEach(item => {
+                    if (!groupMap.has(item.date)) {
+                        const grp = { date: item.date, items: [] };
+                        groupMap.set(item.date, grp);
+                        grouped.push(grp);
+                    }
+                    groupMap.get(item.date).items.push(item);
+                });
+
+                listContainer.innerHTML = grouped.map(grp => {
+                    const isTodayGrp = grp.date === todayIso;
+                    const isPastGrp = grp.date < todayIso;
+                    const cardsHtml = grp.items.map(ev => {
+                        const typeIcon = ev.type.includes('Online') ? 'video' : ev.type.includes('Telefone') ? 'phone' : 'map-pin';
+                        const statusPill = isTodayGrp
+                            ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-50 text-[#9a3d00] border border-orange-200">Hoje</span>'
+                            : isPastGrp
+                                ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-[#15803d] border border-emerald-200">Realizada</span>'
+                                : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-50 text-sky-700 border border-sky-200">Agendada</span>';
+
+                        return `
+                            <div class="p-3.5 rounded-[12px] bg-white border border-slate-200/90 hover:border-[#F57C00]/55 shadow-[0_1px_2px_rgba(7,26,58,0.03)] transition space-y-2.5">
+                                <div class="flex items-start justify-between gap-2.5">
+                                    <div class="flex items-start gap-2.5 min-w-0">
+                                        <div class="px-2.5 py-1.5 rounded-[9px] bg-[#071a3a] text-white text-center shrink-0 min-w-[54px]">
+                                            <span class="block font-display-brand text-lg font-extrabold leading-none tabular-nums text-[#ffab40]">${escapeHtml(ev.time)}</span>
+                                            <span class="block text-[9px] uppercase tracking-wider text-white/70 mt-0.5">Hora</span>
+                                        </div>
+                                        <div class="min-w-0">
+                                            <p class="text-[13.5px] font-bold text-[#071a3a] truncate" title="${escapeHtml(ev.name)}">${escapeHtml(ev.name)}</p>
+                                            <p class="text-[11px] font-semibold text-[#9a3d00] truncate">
+                                                ${escapeHtml(ev.jobTitle)}${ev.clientCompany ? ` · <span class="text-[#0d2d5e]">${escapeHtml(ev.clientCompany)}</span>` : ''}
+                                            </p>
+                                            ${showMultiCompanyTag ? `<p class="text-[10.5px] font-semibold text-[#0d2d5e] truncate mt-0.5"><span class="text-slate-400 font-medium">Empresa:</span> ${escapeHtml(ev.companyName)}</p>` : ''}
+                                            <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${ev.stageBadge}">${escapeHtml(ev.stageLabel)}</span>
+                                                ${statusPill}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="text-[11px] text-slate-600 bg-[#F8FAFC] rounded-[8px] px-3 py-2 border border-slate-100 space-y-1">
+                                    <p class="flex items-center gap-1.5 truncate" title="${escapeHtml(ev.type)}${ev.linkOrLocation ? ` — ${escapeHtml(ev.linkOrLocation)}` : ''}">
+                                        <i data-lucide="${typeIcon}" class="w-3.5 h-3.5 text-[#F57C00] shrink-0"></i>
+                                        <strong class="text-[#071a3a]">${escapeHtml(ev.type)}</strong>
+                                        ${ev.linkOrLocation ? `<span class="text-slate-500 truncate">· ${escapeHtml(ev.linkOrLocation)}</span>` : ''}
+                                    </p>
+                                    <p class="flex items-center gap-1.5 text-slate-500 truncate">
+                                        <i data-lucide="user-check" class="w-3.5 h-3.5 text-[#0d2d5e] shrink-0"></i>
+                                        <span>Entrevistador(a): <strong class="text-slate-700">${escapeHtml(ev.interviewer)}</strong></span>
+                                    </p>
+                                </div>
+
+                                <div class="flex flex-wrap items-center justify-between gap-1.5 pt-0.5">
+                                    <div class="flex items-center gap-1.5">
+                                        <button type="button" data-action="open-schedule-candidate" data-cand-id="${escapeHtml(ev.candId)}" class="btn-brand-secondary h-8 px-2.5 text-[11px] cursor-pointer">
+                                            <span>Abrir Ficha</span>
+                                        </button>
+                                        <button type="button" data-action="reschedule-interview" data-cand-id="${escapeHtml(ev.candId)}" class="h-8 px-2.5 inline-flex items-center gap-1 rounded-[8px] text-[11px] font-semibold bg-orange-50 hover:bg-orange-100 text-[#9a3d00] border border-orange-200 transition cursor-pointer">
+                                            <i data-lucide="calendar-clock" class="w-3.5 h-3.5 text-[#F57C00]"></i>
+                                            <span>Reagendar</span>
+                                        </button>
+                                    </div>
+                                    <div class="flex items-center gap-1">
+                                        ${ev.phone ? `
+                                            <button type="button" data-action="whatsapp-schedule-reminder" data-cand-id="${escapeHtml(ev.candId)}" title="Enviar lembrete da entrevista no WhatsApp" aria-label="Enviar lembrete no WhatsApp para ${escapeHtml(ev.name)}" class="w-8 h-8 inline-flex items-center justify-center rounded-[8px] bg-emerald-50 hover:bg-[#27AE60] text-[#15803d] hover:text-white border border-emerald-200 transition cursor-pointer">
+                                                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                                            </button>
+                                        ` : ''}
+                                        <button type="button" data-action="cancel-interview" data-cand-id="${escapeHtml(ev.candId)}" title="Cancelar agendamento" aria-label="Cancelar entrevista de ${escapeHtml(ev.name)}" class="icon-action-btn !w-8 !h-8 text-slate-400 hover:text-rose-600 hover:bg-rose-50 hover:border-rose-200 cursor-pointer">
+                                            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+
+                    return `
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between gap-2 px-1">
+                                <span class="text-[11px] font-bold uppercase tracking-wider ${isTodayGrp ? 'text-[#9a3d00]' : 'text-slate-500'}">${escapeHtml(formatScheduleDateHeading(grp.date))}</span>
+                                <span class="text-[10.5px] font-bold tabular-nums px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${grp.items.length}</span>
+                            </div>
+                            <div class="space-y-2.5">${cardsHtml}</div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            refreshIcons(calGrid);
+            refreshIcons(listContainer);
+        }
+
+        function openQuickScheduleModal(prefillCandId = null, prefillDate = null) {
+            if (!hasPermission(['Admin RH', 'Colaborador'], 'agendar entrevistas')) return;
+            const activeCands = getScopedScheduleCandidates();
+            if (activeCands.length === 0) {
+                showToast('Sem Candidatos Ativos', 'Não há candidatos ativos nas vagas desta empresa para agendar entrevista.', 'warning');
+                return;
+            }
+
+            document.getElementById('form-quick-schedule')?.reset();
+            const candSel = document.getElementById('qs-candidate');
+            const isSAAll = isSuperAdminUser() && getSuperAdminCompanyFilter() === 'all';
+            if (candSel) {
+                candSel.innerHTML = activeCands.map(c => {
+                    const job = appState.jobs.find(j => j.id === c.jobId);
+                    const compTag = isSAAll && job ? ` [${getCompanyName(job.companyId || 'comp-fran')}]` : '';
+                    const hasInt = c.interview?.date ? ` · Agendado ${formatShortDate(c.interview.date)} ${c.interview.time || ''}` : '';
+                    return `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)} — ${escapeHtml(job?.title || 'Vaga')}${escapeHtml(compTag)}${escapeHtml(hasInt)}</option>`;
+                }).join('');
+            }
+
+            const intSel = document.getElementById('qs-interviewer');
+            const currentUser = getCurrentStaffUser();
+            if (intSel) {
+                const scopedStaff = getScopedStaffUsers().filter(u => u.active);
+                const listStaff = scopedStaff.length > 0 ? scopedStaff : appState.staffUsers.filter(u => u.active);
+                intSel.innerHTML = listStaff.map(u =>
+                    `<option value="${escapeHtml(u.name)}">${escapeHtml(u.name)} (${escapeHtml(getRoleLabel(u))})</option>`
+                ).join('');
+                if (currentUser && listStaff.some(u => u.name === currentUser.name)) {
+                    intSel.value = currentUser.name;
+                }
+            }
+
+            const targetCand = prefillCandId ? activeCands.find(c => c.id === prefillCandId) : null;
+            if (targetCand) {
+                document.getElementById('modal-qs-title').innerHTML = 'Reagendar <span class="text-[#F57C00]">Entrevista</span>';
+                document.getElementById('modal-qs-sub').textContent = `Atualize o dia, horário ou local da entrevista de ${targetCand.name}.`;
+                document.getElementById('btn-qs-submit').innerHTML = '<i data-lucide="save" class="w-4 h-4"></i><span>Salvar Reagendamento</span>';
+                if (candSel) candSel.value = targetCand.id;
+                const intv = targetCand.interview || {};
+                document.getElementById('qs-date').value = intv.date || prefillDate || scheduleSelectedDate || toLocalIsoDate(new Date());
+                document.getElementById('qs-time').value = intv.time || '10:00';
+                document.getElementById('qs-type').value = intv.type || 'Online (Google Meet)';
+                if (intv.interviewer && intSel) {
+                    const hasOpt = Array.from(intSel.options || []).some(o => o.value === intv.interviewer);
+                    if (hasOpt) intSel.value = intv.interviewer;
+                }
+                document.getElementById('qs-location').value = intv.linkOrLocation || '';
+            } else {
+                document.getElementById('modal-qs-title').innerHTML = 'Agendar <span class="text-[#F57C00]">Entrevista</span>';
+                document.getElementById('modal-qs-sub').textContent = 'Selecione o candidato, dia, horário e responsável pela entrevista.';
+                document.getElementById('btn-qs-submit').innerHTML = '<i data-lucide="calendar-check" class="w-4 h-4"></i><span>Confirmar Agendamento</span>';
+                const firstUnscheduled = activeCands.find(c => !(c.interview && c.interview.date));
+                if (candSel && firstUnscheduled) candSel.value = firstUnscheduled.id;
+                document.getElementById('qs-date').value = prefillDate || scheduleSelectedDate || addDaysToIsoDate(new Date(), 1);
+                document.getElementById('qs-time').value = '10:00';
+                document.getElementById('qs-type').value = 'Online (Google Meet)';
+                document.getElementById('qs-location').value = '';
+            }
+
+            openModal('modal-quick-schedule');
+        }
+
+        function saveQuickSchedule(event) {
+            event.preventDefault();
+            if (!hasPermission(['Admin RH', 'Colaborador'], 'agendar entrevistas')) return;
+
+            const candId = document.getElementById('qs-candidate')?.value;
+            const date = document.getElementById('qs-date')?.value;
+            const time = document.getElementById('qs-time')?.value;
+            const type = document.getElementById('qs-type')?.value || 'Online (Google Meet)';
+            const interviewer = document.getElementById('qs-interviewer')?.value || getCurrentStaffUser()?.name || 'RH';
+            const linkOrLocation = (document.getElementById('qs-location')?.value || '').trim();
+
+            const cand = getScopedScheduleCandidates().find(c => c.id === candId);
+            if (!cand || !date || !time) {
+                showToast('Dados Incompletos', 'Selecione o candidato, a data e o horário da entrevista.', 'warning');
+                return;
+            }
+
+            const wasScheduled = Boolean(cand.interview?.date);
+            cand.interview = { date, time, type, interviewer, linkOrLocation };
+            cand.timeline = cand.timeline || [];
+            cand.timeline.push({
+                date: formatNowTimestamp(),
+                action: wasScheduled ? 'Entrevista reagendada' : 'Entrevista agendada',
+                author: getCurrentStaffUser().name,
+                detail: `${formatShortDate(date)} às ${time} (${type}) com ${interviewer}${linkOrLocation ? ` · ${linkOrLocation}` : ''}.`
+            });
+
+            const parsedDt = parseLocalIsoDate(date);
+            if (parsedDt) {
+                scheduleViewYear = parsedDt.getFullYear();
+                scheduleViewMonth = parsedDt.getMonth();
+            }
+            scheduleSelectedDate = date;
+
+            saveState();
+            refreshAtsViews();
+            closeModal('modal-quick-schedule');
+            showToast(
+                wasScheduled ? 'Entrevista Reagendada' : 'Entrevista Agendada!',
+                `${cand.name} marcado(a) para ${formatIsoDateBr(date)} às ${time}.`,
+                'success'
+            );
+        }
+
+        function sendScheduleWhatsAppReminder(candId) {
+            const cand = getScopedScheduleCandidates().find(c => c.id === candId);
+            if (!cand || !cand.interview?.date) return;
+            const digits = (cand.phone || '').replace(/\D/g, '');
+            if (digits.length < 10) {
+                showToast('Telefone Indisponível', 'O candidato não possui número de WhatsApp válido.', 'warning');
+                return;
+            }
+            const job = appState.jobs.find(j => j.id === cand.jobId);
+            const firstName = (cand.name || 'Candidato').split(' ')[0];
+            const phoneWa = digits.startsWith('55') ? digits : `55${digits}`;
+            const msg = `Olá, ${firstName}! Passando para lembrar da sua entrevista para a vaga de ${job?.title || 'nosso processo seletivo'}:\n\n📅 Data: ${formatIsoDateBr(cand.interview.date)}\n⏰ Horário: ${cand.interview.time || 'a confirmar'}\n📍 Formato: ${cand.interview.type || 'Entrevista'}${cand.interview.linkOrLocation ? ` — ${cand.interview.linkOrLocation}` : ''}\n👤 Entrevistador(a): ${cand.interview.interviewer || 'Equipe RH'}\n\nConfirma presença?`;
+            window.open(`https://wa.me/${phoneWa}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+        }
+
+        function confirmCancelInterview(candId) {
+            if (!hasPermission(['Admin RH', 'Colaborador'], 'cancelar agendamentos')) return;
+            const cand = getScopedScheduleCandidates().find(c => c.id === candId);
+            if (!cand || !cand.interview?.date) return;
+            openConfirmModal({
+                title: `Cancelar entrevista de ${cand.name}?`,
+                description: `O agendamento de ${formatIsoDateBr(cand.interview.date)} às ${cand.interview.time || ''} será removido da agenda (o candidato permanecerá no funil).`,
+                confirmLabel: 'Cancelar Entrevista',
+                onConfirm: () => {
+                    const prevStr = `${formatShortDate(cand.interview.date)} às ${cand.interview.time || ''}`;
+                    cand.interview = null;
+                    cand.timeline = cand.timeline || [];
+                    cand.timeline.push({
+                        date: formatNowTimestamp(),
+                        action: 'Entrevista cancelada',
+                        author: getCurrentStaffUser().name,
+                        detail: `Horário anterior (${prevStr}) removido pela Agenda.`
+                    });
+                    saveState();
+                    refreshAtsViews();
+                    showToast('Agendamento Cancelado', `Entrevista de ${cand.name} removida da agenda.`, 'info');
+                }
+            });
+        }
+
+        // ==================== GESTÃO FINANCEIRA (CONSULTORIA DE RH) ====================
+        let financeSelectedMonth = getYearMonthOffset(0);
+
+        function isCompanyHrConsultancy(companyId) {
+            if (!companyId) return false;
+            return Boolean(getCompanyById(companyId)?.isHrConsultancy);
+        }
+
+        function getFinanceScopedCompanyIds() {
+            return getConsultancyScopedCompanyIds();
+        }
+
+        function canAccessFinanceTab(user = getCurrentStaffUser()) {
+            if (!user) return false;
+            if (!isSuperAdminUser(user) && user.role !== 'Admin RH') return false;
+            return getFinanceScopedCompanyIds().length > 0;
+        }
+
+        function getAllScopedFinanceItems() {
+            const companyIds = new Set(getFinanceScopedCompanyIds());
+            if (companyIds.size === 0) return [];
+
+            const jobItems = (appState.jobs || [])
+                .filter(j => companyIds.has(j.companyId || 'comp-fran'))
+                .map(j => {
+                    const amount = Math.max(0, Number(j.feeAmount) || 0);
+                    const cands = (appState.candidates || []).filter(c => c.jobId === j.id && !c.archived);
+                    const hiredCount = cands.filter(c => c.stage === 'Contratado').length;
+                    return {
+                        kind: 'job',
+                        id: j.id,
+                        companyId: j.companyId || 'comp-fran',
+                        title: j.title,
+                        category: j.status === 'Pausada' ? 'Vaga Pausada' : 'Vaga Ativa',
+                        department: j.department || '',
+                        clientCompany: (j.clientCompany || '').trim() || 'Cliente não informado',
+                        hasExplicitClient: Boolean((j.clientCompany || '').trim()),
+                        amount,
+                        month: j.feeMonth || getYearMonthOffset(0),
+                        status: amount > 0 ? (j.feeStatus || 'Previsto') : 'Sem valor',
+                        paidAt: j.feePaidAt || null,
+                        notes: j.feeNotes || '',
+                        hiredCount,
+                        activeCandidates: cands.length
+                    };
+                });
+
+            const entryItems = (appState.financeEntries || [])
+                .filter(e => companyIds.has(e.companyId))
+                .map(e => {
+                    const amount = Math.max(0, Number(e.amount) || 0);
+                    return {
+                        kind: 'entry',
+                        id: e.id,
+                        companyId: e.companyId,
+                        title: e.title,
+                        category: e.category || 'Honorário por Vaga',
+                        department: '',
+                        clientCompany: (e.clientCompany || '').trim() || 'Cliente não informado',
+                        hasExplicitClient: Boolean((e.clientCompany || '').trim()),
+                        amount,
+                        month: e.month || getYearMonthOffset(0),
+                        status: e.status || 'Previsto',
+                        paidAt: e.paidAt || null,
+                        notes: e.notes || '',
+                        hiredCount: 0,
+                        activeCandidates: 0
+                    };
+                });
+
+            return [...jobItems, ...entryItems].sort((a, b) => {
+                if (a.month !== b.month) return b.month.localeCompare(a.month);
+                const order = { Pago: 0, Faturado: 1, Previsto: 2, 'Sem valor': 3 };
+                return (order[a.status] ?? 9) - (order[b.status] ?? 9);
+            });
+        }
+
+        function populateFinanceMonthFilter(allItems) {
+            const sel = document.getElementById('finance-month-filter');
+            if (!sel) return;
+            const currentYm = getYearMonthOffset(0);
+            const monthsSet = new Set();
+            for (let i = 0; i < 6; i++) monthsSet.add(getYearMonthOffset(-i));
+            allItems.forEach(item => {
+                if (item.month && /^\d{4}-\d{2}$/.test(item.month)) monthsSet.add(item.month);
+            });
+            const months = Array.from(monthsSet).sort((a, b) => b.localeCompare(a));
+
+            sel.innerHTML = `<option value="all">Todos os Meses (Acumulado)</option>` +
+                months.map(ym => {
+                    const tag = ym === currentYm ? ' · Mês Atual' : '';
+                    return `<option value="${escapeHtml(ym)}">${escapeHtml(formatYearMonthLabel(ym))}${tag}</option>`;
+                }).join('');
+
+            if (financeSelectedMonth !== 'all' && !months.includes(financeSelectedMonth)) {
+                financeSelectedMonth = currentYm;
+            }
+            sel.value = financeSelectedMonth;
+        }
+
+        function handleFinanceFilterChange() {
+            const sel = document.getElementById('finance-month-filter');
+            if (sel) financeSelectedMonth = sel.value || 'all';
+            renderFinancePanel();
+        }
+
+        function selectFinanceMonthFromChart(ym) {
+            if (!ym) return;
+            financeSelectedMonth = financeSelectedMonth === ym ? 'all' : ym;
+            const sel = document.getElementById('finance-month-filter');
+            if (sel) sel.value = financeSelectedMonth;
+            renderFinancePanel();
+        }
+
+        function formatCompactCurrency(val) {
+            const n = Number(val) || 0;
+            if (n >= 1000000) return `R$ ${(n / 1000000).toFixed(1).replace('.', ',')}M`;
+            if (n >= 10000) return `R$ ${(n / 1000).toFixed(1).replace('.', ',')}k`;
+            return `R$ ${Math.round(n).toLocaleString('pt-BR')}`;
+        }
+
+        function renderFinancePanel() {
+            const summaryEl = document.getElementById('finance-summary-cards');
+            const monthlyWrap = document.getElementById('finance-monthly-svg-wrap');
+            const breakdownWrap = document.getElementById('finance-breakdown-wrap');
+            const tbody = document.getElementById('finance-entries-table-body');
+            const tfoot = document.getElementById('finance-entries-table-foot');
+            if (!summaryEl || !monthlyWrap || !breakdownWrap || !tbody || !tfoot) return;
+
+            if (!canAccessFinanceTab()) return;
+
+            const scopedCompanyIds = getFinanceScopedCompanyIds();
+            const scopeBadge = document.getElementById('finance-scope-badge');
+            if (scopeBadge) {
+                scopeBadge.textContent = scopedCompanyIds.length === 1
+                    ? getCompanyName(scopedCompanyIds[0])
+                    : `${scopedCompanyIds.length} Consultorias de RH`;
+            }
+
+            const allItems = getAllScopedFinanceItems();
+            populateFinanceMonthFilter(allItems);
+
+            const selectedMonth = financeSelectedMonth || 'all';
+            const statusFilter = document.getElementById('finance-status-filter')?.value || 'all';
+            const search = (document.getElementById('finance-search-input')?.value || '').trim().toLowerCase();
+
+            const periodItems = selectedMonth === 'all'
+                ? allItems
+                : allItems.filter(it => it.month === selectedMonth);
+
+            const paidItems = periodItems.filter(it => it.status === 'Pago' && it.amount > 0);
+            const invoicedItems = periodItems.filter(it => it.status === 'Faturado' && it.amount > 0);
+            const forecastItems = periodItems.filter(it => it.status === 'Previsto' && it.amount > 0);
+            const pricedItems = periodItems.filter(it => it.amount > 0);
+
+            const paidTotal = paidItems.reduce((a, b) => a + b.amount, 0);
+            const invoicedTotal = invoicedItems.reduce((a, b) => a + b.amount, 0);
+            const forecastTotal = forecastItems.reduce((a, b) => a + b.amount, 0);
+            const grandTotal = paidTotal + invoicedTotal + forecastTotal;
+            const avgTicket = pricedItems.length > 0 ? grandTotal / pricedItems.length : 0;
+
+            const periodLabel = selectedMonth === 'all' ? 'no acumulado' : `em ${formatYearMonthLabel(selectedMonth, true)}`;
+
+            summaryEl.innerHTML = [
+                kpiCardHtml({
+                    label: 'Faturamento Recebido',
+                    icon: 'banknote',
+                    tone: 'emerald',
+                    valueHtml: formatCurrencyBrl(paidTotal, { decimals: 0 }),
+                    valueCls: 'text-[#27AE60]',
+                    subHtml: `${paidItems.length} vaga(s)/lançamento(s) pago(s) ${periodLabel}`,
+                    subCls: 'text-[#15803d] font-semibold'
+                }),
+                kpiCardHtml({
+                    label: 'A Receber (Faturado)',
+                    icon: 'receipt',
+                    tone: 'orange',
+                    valueHtml: formatCurrencyBrl(invoicedTotal, { decimals: 0 }),
+                    valueCls: 'text-[#F57C00]',
+                    subHtml: `${invoicedItems.length} cobrança(s) emitida(s)`,
+                    subCls: 'text-[#9a3d00] font-semibold'
+                }),
+                kpiCardHtml({
+                    label: 'Previsão em Seleção',
+                    icon: 'clock',
+                    tone: 'navy',
+                    valueHtml: formatCurrencyBrl(forecastTotal, { decimals: 0 }),
+                    subHtml: `${forecastItems.length} vaga(s) em andamento`,
+                    subCls: 'text-slate-600'
+                }),
+                kpiCardHtml({
+                    label: 'Projeção Total · Ticket',
+                    icon: 'trending-up',
+                    tone: 'sky',
+                    valueHtml: formatCurrencyBrl(grandTotal, { decimals: 0 }),
+                    subHtml: pricedItems.length > 0 ? `Ticket médio: ${formatCurrencyBrl(avgTicket, { decimals: 0 })}/vaga` : 'Defina valores nas vagas',
+                    subCls: 'text-slate-600 font-semibold'
+                })
+            ].join('');
+            refreshIcons(summaryEl);
+
+            // 1. Gráfico SVG — Faturamento Mensal (Últimos 6 meses)
+            const chartMonths = [];
+            for (let i = 5; i >= 0; i--) chartMonths.push(getYearMonthOffset(-i));
+            if (selectedMonth !== 'all' && !chartMonths.includes(selectedMonth)) {
+                chartMonths.shift();
+                chartMonths.push(selectedMonth);
+                chartMonths.sort((a, b) => a.localeCompare(b));
+            }
+
+            const monthlySeries = chartMonths.map(ym => {
+                const items = allItems.filter(it => it.month === ym && it.amount > 0);
+                const paid = items.filter(it => it.status === 'Pago').reduce((a, b) => a + b.amount, 0);
+                const invoiced = items.filter(it => it.status === 'Faturado').reduce((a, b) => a + b.amount, 0);
+                const forecast = items.filter(it => it.status === 'Previsto').reduce((a, b) => a + b.amount, 0);
+                return { ym, label: formatYearMonthLabel(ym, true), paid, invoiced, forecast, total: paid + invoiced + forecast, count: items.length };
+            });
+
+            const maxMonthly = Math.max(1000, ...monthlySeries.map(m => m.total));
+            const chartW = 640;
+            const chartH = 236;
+            const padTop = 30;
+            const padBottom = 42;
+            const plotH = chartH - padTop - padBottom;
+            const slotW = (chartW - 40) / monthlySeries.length;
+            const barW = Math.min(54, Math.floor(slotW * 0.56));
+
+            const gridLines = [0, 0.25, 0.5, 0.75, 1].map(frac => {
+                const y = Math.round(padTop + plotH * (1 - frac));
+                return `<line x1="16" y1="${y}" x2="${chartW - 16}" y2="${y}" stroke="${frac === 0 ? '#CBD5E1' : '#E2E8F0'}" stroke-dasharray="${frac === 0 ? '' : '3 3'}" stroke-width="1" />`;
+            }).join('');
+
+            const clipDefs = [];
+            const barsSvg = monthlySeries.map((m, idx) => {
+                const cx = Math.round(20 + idx * slotW + slotW / 2);
+                const x = Math.round(cx - barW / 2);
+                const baseY = padTop + plotH;
+                const isSelected = selectedMonth === m.ym;
+
+                const totalH = m.total > 0 ? Math.min(plotH, Math.max(6, Math.round((m.total / maxMonthly) * plotH))) : 0;
+                const paidInvH = (m.paid + m.invoiced) > 0 ? Math.min(totalH, Math.round(((m.paid + m.invoiced) / maxMonthly) * plotH)) : 0;
+                const hPaid = m.paid > 0 ? Math.min(paidInvH, Math.max(2, Math.round((m.paid / maxMonthly) * plotH))) : 0;
+                const hInv = Math.max(0, paidInvH - hPaid);
+                const hFore = Math.max(0, totalH - paidInvH);
+
+                const yPaid = baseY - hPaid;
+                const yInv = yPaid - hInv;
+                const yFore = yInv - hFore;
+                const topY = totalH > 0 ? (baseY - totalH) : (baseY - 4);
+                const clipId = `fin-bar-clip-${idx}`;
+                if (totalH > 0) {
+                    clipDefs.push(`<clipPath id="${clipId}"><rect x="${x}" y="${topY}" width="${barW}" height="${totalH}" rx="5" /></clipPath>`);
+                }
+
+                return `
+                    <g data-action="select-finance-month" data-ym="${escapeHtml(m.ym)}" style="cursor:pointer" role="button" tabindex="0">
+                        <title>${escapeHtml(formatYearMonthLabel(m.ym))}: Total ${formatCurrencyBrl(m.total)} (Recebido: ${formatCurrencyBrl(m.paid)} | Faturado: ${formatCurrencyBrl(m.invoiced)} | Previsto: ${formatCurrencyBrl(m.forecast)})</title>
+                        <rect x="${cx - slotW / 2 + 4}" y="6" width="${slotW - 8}" height="${chartH - 12}" rx="10" fill="${isSelected ? 'rgba(245,124,0,0.08)' : 'transparent'}" stroke="${isSelected ? 'rgba(245,124,0,0.45)' : 'transparent'}" stroke-width="1.2" />
+                        ${totalH > 0 ? `
+                            <g clip-path="url(#${clipId})">
+                                ${hFore > 0 ? `<rect x="${x}" y="${yFore}" width="${barW}" height="${hFore}" fill="#0d2d5e" opacity="0.28" />` : ''}
+                                ${hInv > 0 ? `<rect x="${x}" y="${yInv}" width="${barW}" height="${hInv}" fill="#F57C00" />` : ''}
+                                ${hPaid > 0 ? `<rect x="${x}" y="${yPaid}" width="${barW}" height="${hPaid}" fill="#27AE60" />` : ''}
+                            </g>
+                        ` : `<rect x="${x}" y="${baseY - 4}" width="${barW}" height="4" rx="2" fill="#E2E8F0" />`}
+                        <text x="${cx}" y="${Math.max(16, topY - 7)}" text-anchor="middle" fill="${isSelected ? '#9a3d00' : '#071a3a'}" font-size="11" font-weight="700" font-family="Barlow, sans-serif" style="font-variant-numeric: tabular-nums">${m.total > 0 ? formatCompactCurrency(m.total) : 'R$ 0'}</text>
+                        <text x="${cx}" y="${baseY + 18}" text-anchor="middle" fill="${isSelected ? '#F57C00' : '#334155'}" font-size="11.5" font-weight="${isSelected ? '800' : '600'}" font-family="Barlow, sans-serif">${escapeHtml(m.label)}</text>
+                        <text x="${cx}" y="${baseY + 32}" text-anchor="middle" fill="#64748B" font-size="9.5" font-weight="600" font-family="Barlow, sans-serif">${m.count} ${m.count === 1 ? 'vaga' : 'vagas'}</text>
+                    </g>
+                `;
+            }).join('');
+
+            monthlyWrap.innerHTML = `
+                <svg viewBox="0 0 ${chartW} ${chartH}" class="w-full h-auto block" role="img" aria-label="Faturamento mensal da consultoria nos últimos 6 meses">
+                    <defs>${clipDefs.join('')}</defs>
+                    ${gridLines}
+                    ${barsSvg}
+                </svg>
+                <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+                    <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#27AE60]"></span>Recebido (Pago)</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#F57C00]"></span>Faturado (A receber)</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#0d2d5e]/30"></span>Previsto (Em seleção)</span>
+                    </div>
+                    ${selectedMonth !== 'all' ? `<button type="button" data-action="select-finance-month" data-ym="${escapeHtml(selectedMonth)}" class="text-[11px] font-bold text-[#9a3d00] hover:underline cursor-pointer">Ver acumulado (todos os meses)</button>` : ''}
+                </div>
+            `;
+
+            // 2. Composição por Status (Donut SVG) + Top Clientes
+            const statusSlices = [
+                { label: 'Recebido (Pago)', value: paidTotal, count: paidItems.length, color: '#27AE60' },
+                { label: 'Faturado (A receber)', value: invoicedTotal, count: invoicedItems.length, color: '#F57C00' },
+                { label: 'Previsto (Em seleção)', value: forecastTotal, count: forecastItems.length, color: '#0d2d5e' }
+            ];
+            const r = 46;
+            const circ = 2 * Math.PI * r;
+            let offsetAcc = 0;
+            const donutSegs = statusSlices.map(s => {
+                const frac = grandTotal > 0 ? s.value / grandTotal : 0;
+                const dashLen = frac * circ;
+                const seg = dashLen > 0
+                    ? `<circle cx="64" cy="64" r="${r}" fill="transparent" stroke="${s.color}" stroke-width="16" stroke-dasharray="${dashLen} ${circ - dashLen}" stroke-dashoffset="${-offsetAcc}" />`
+                    : '';
+                offsetAcc += dashLen;
+                return seg;
+            }).join('');
+
+            const statusLegend = statusSlices.map(s => {
+                const pct = grandTotal > 0 ? Math.round((s.value / grandTotal) * 100) : 0;
+                return `
+                    <div class="flex items-center justify-between gap-2 text-xs py-1 border-b border-slate-100 last:border-b-0">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${s.color}"></span>
+                            <span class="font-semibold text-[#071a3a] truncate">${s.label}</span>
+                        </div>
+                        <span class="tabular-nums text-slate-600 shrink-0"><strong>${formatCurrencyBrl(s.value, { decimals: 0 })}</strong> (${pct}%)</span>
+                    </div>
+                `;
+            }).join('');
+
+            const clientMap = {};
+            pricedItems.forEach(it => {
+                const cli = it.clientCompany || 'Cliente não informado';
+                if (!clientMap[cli]) clientMap[cli] = { total: 0, paid: 0, count: 0 };
+                clientMap[cli].total += it.amount;
+                if (it.status === 'Pago') clientMap[cli].paid += it.amount;
+                clientMap[cli].count += 1;
+            });
+            const topClients = Object.entries(clientMap)
+                .sort((a, b) => b[1].total - a[1].total)
+                .slice(0, 4);
+            const maxClientVal = Math.max(1, ...topClients.map(([, d]) => d.total));
+
+            const clientRowsHtml = topClients.length > 0
+                ? topClients.map(([name, info]) => {
+                    const pctW = Math.max(8, Math.round((info.total / maxClientVal) * 100));
+                    return `
+                        <div>
+                            <div class="flex items-center justify-between gap-2 text-xs mb-1">
+                                <span class="font-semibold text-[#071a3a] truncate" title="${escapeHtml(name)}">${escapeHtml(name)}</span>
+                                <span class="tabular-nums font-bold text-[#071a3a] shrink-0">${formatCurrencyBrl(info.total, { decimals: 0 })} <span class="font-medium text-slate-400">(${info.count})</span></span>
+                            </div>
+                            <div class="w-full h-1.5 rounded-full bg-[#F1F5F9] overflow-hidden">
+                                <div class="h-full rounded-full bg-gradient-to-r from-[#071a3a] to-[#F57C00]" style="width:${pctW}%"></div>
+                            </div>
+                        </div>
+                    `;
+                }).join('')
+                : '<p class="text-xs text-slate-500">Nenhum cliente com honorário definido neste período.</p>';
+
+            const donutCenterLabel = formatCompactCurrency(grandTotal);
+            const donutCenterFontSize = donutCenterLabel.length > 8 ? 12.5 : 14;
+            breakdownWrap.innerHTML = `
+                <div class="flex flex-col sm:flex-row items-center gap-4">
+                    <svg viewBox="0 0 128 128" class="w-32 h-32 shrink-0" role="img" aria-label="Composição financeira por status">
+                        <circle cx="64" cy="64" r="${r}" fill="transparent" stroke="#F1F5F9" stroke-width="16" />
+                        <g transform="rotate(-90 64 64)">${donutSegs}</g>
+                        <text x="64" y="61" text-anchor="middle" fill="#071a3a" font-size="${donutCenterFontSize}" font-weight="800" font-family="Barlow Condensed, sans-serif">${donutCenterLabel}</text>
+                        <text x="64" y="75" text-anchor="middle" fill="#64748B" font-size="7.5" font-weight="700" letter-spacing="0.8" font-family="Barlow, sans-serif">NO PERÍODO</text>
+                    </svg>
+                    <div class="flex-1 w-full space-y-1">${statusLegend}</div>
+                </div>
+                <div class="pt-3.5 border-t border-slate-200/80 space-y-2.5">
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Top Clientes Atendidos</p>
+                    ${clientRowsHtml}
+                </div>
+            `;
+
+            // 3. Tabela Detalhada
+            const filteredTable = periodItems.filter(it => {
+                if (statusFilter !== 'all' && it.status !== statusFilter) return false;
+                if (!search) return true;
+                const hay = [it.title, it.clientCompany, it.category, it.department, it.notes, formatYearMonthLabel(it.month)].join(' ').toLowerCase();
+                return hay.includes(search);
+            });
+
+            const tableSub = document.getElementById('finance-table-subtitle');
+            if (tableSub) {
+                tableSub.textContent = selectedMonth === 'all'
+                    ? `Exibindo ${filteredTable.length} registro(s) no acumulado de todos os meses.`
+                    : `Exibindo ${filteredTable.length} registro(s) em ${formatYearMonthLabel(selectedMonth)}.`;
+            }
+
+            if (filteredTable.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="py-10 text-center text-xs text-slate-500">
+                            Nenhum honorário ou vaga encontrado para os filtros selecionados.
+                        </td>
+                    </tr>
+                `;
+                tfoot.innerHTML = '';
+            } else {
+                const statusBadgeMap = {
+                    Pago: { cls: 'bg-emerald-50 text-[#15803d] border-emerald-200', dot: 'bg-[#27AE60]' },
+                    Faturado: { cls: 'bg-orange-50 text-[#9a3d00] border-orange-200', dot: 'bg-[#F57C00]' },
+                    Previsto: { cls: 'bg-slate-100 text-[#0d2d5e] border-slate-200', dot: 'bg-[#0d2d5e]' },
+                    'Sem valor': { cls: 'bg-white text-slate-500 border-dashed border-slate-300', dot: 'bg-slate-400' }
+                };
+
+                tbody.innerHTML = filteredTable.map(it => {
+                    const badge = statusBadgeMap[it.status] || statusBadgeMap.Previsto;
+                    const kindBadge = it.kind === 'job'
+                        ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#071a3a]/5 text-[#0d2d5e] border border-[#0d2d5e]/15">${escapeHtml(it.category)}</span>`
+                        : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-[#9a3d00] border border-amber-200">${escapeHtml(it.category)}</span>`;
+
+                    const funnelHint = it.kind === 'job'
+                        ? (it.hiredCount > 0
+                            ? `<span class="inline-flex items-center gap-1 text-[10.5px] font-bold text-[#15803d]"><i data-lucide="badge-check" class="w-3 h-3"></i>${it.hiredCount} contratado(a)</span>`
+                            : `<span class="text-[10.5px] text-slate-500">${it.activeCandidates} inscrito(s) no funil</span>`)
+                        : '';
+
+                    let quickActionHtml = '';
+                    if (it.status === 'Sem valor') {
+                        quickActionHtml = `
+                            <button type="button" data-action="edit-finance-item" data-kind="${it.kind}" data-id="${escapeHtml(it.id)}" class="btn-brand-primary h-8 px-2.5 text-[11px] cursor-pointer">
+                                <i data-lucide="dollar-sign" class="w-3.5 h-3.5"></i>
+                                <span>Definir Valor</span>
+                            </button>
+                        `;
+                    } else if (it.status === 'Previsto') {
+                        quickActionHtml = `
+                            <button type="button" data-action="advance-finance-status" data-kind="${it.kind}" data-id="${escapeHtml(it.id)}" data-next="Faturado" title="Marcar cobrança como emitida / faturada" class="h-8 px-2.5 inline-flex items-center gap-1 rounded-[8px] text-[11px] font-bold bg-orange-50 hover:bg-orange-100 text-[#9a3d00] border border-orange-200 transition cursor-pointer">
+                                <i data-lucide="receipt" class="w-3.5 h-3.5 text-[#F57C00]"></i>
+                                <span>Faturar</span>
+                            </button>
+                        `;
+                    } else if (it.status === 'Faturado') {
+                        quickActionHtml = `
+                            <button type="button" data-action="advance-finance-status" data-kind="${it.kind}" data-id="${escapeHtml(it.id)}" data-next="Pago" title="Confirmar recebimento do honorário" class="h-8 px-2.5 inline-flex items-center gap-1 rounded-[8px] text-[11px] font-bold bg-[#27AE60] hover:bg-[#219653] text-white border border-[#27AE60] shadow-sm transition cursor-pointer">
+                                <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                                <span>Marcar Pago</span>
+                            </button>
+                        `;
+                    } else if (it.status === 'Pago') {
+                        quickActionHtml = `
+                            <button type="button" data-action="advance-finance-status" data-kind="${it.kind}" data-id="${escapeHtml(it.id)}" data-next="Faturado" title="Reabrir como Faturado (A receber)" class="h-8 px-2.5 inline-flex items-center gap-1 rounded-[8px] text-[11px] font-semibold bg-white hover:bg-slate-50 text-slate-600 border border-slate-200 transition cursor-pointer">
+                                <i data-lucide="rotate-ccw" class="w-3 h-3"></i>
+                                <span>Reabrir</span>
+                            </button>
+                        `;
+                    }
+
+                    return `
+                        <tr class="hover:bg-slate-50/80 transition">
+                            <td class="py-3.5 pl-4 pr-3">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <p class="font-bold text-[#071a3a]">${escapeHtml(it.title)}</p>
+                                    ${kindBadge}
+                                </div>
+                                <div class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[11px] text-slate-500 mt-0.5">
+                                    <span>Cliente: <strong class="${it.hasExplicitClient ? 'text-[#0d2d5e]' : 'text-slate-400 font-medium'}">${escapeHtml(it.clientCompany)}</strong></span>
+                                    ${scopedCompanyIds.length > 1 ? `<span>· ${escapeHtml(getCompanyName(it.companyId))}</span>` : ''}
+                                    ${funnelHint ? `<span>· ${funnelHint}</span>` : ''}
+                                </div>
+                                ${it.notes ? `<p class="text-[10.5px] text-slate-400 mt-0.5 truncate max-w-md" title="${escapeHtml(it.notes)}">${escapeHtml(it.notes)}</p>` : ''}
+                            </td>
+                            <td class="py-3.5 px-3 text-xs whitespace-nowrap">
+                                <span class="font-semibold text-[#071a3a] tabular-nums block">${escapeHtml(formatYearMonthLabel(it.month))}</span>
+                                ${it.status === 'Pago' && it.paidAt ? `<span class="text-[10.5px] text-[#15803d] tabular-nums">Pago em ${formatIsoDateBr(it.paidAt)}</span>` : '<span class="text-[10.5px] text-slate-400">Competência mensal</span>'}
+                            </td>
+                            <td class="py-3.5 px-3 text-right whitespace-nowrap">
+                                <span class="tabular-nums font-extrabold text-sm ${it.amount > 0 ? (it.status === 'Pago' ? 'text-[#15803d]' : 'text-[#071a3a]') : 'text-slate-400 font-semibold'}">
+                                    ${it.amount > 0 ? formatCurrencyBrl(it.amount) : 'Não definido'}
+                                </span>
+                            </td>
+                            <td class="py-3.5 px-3 text-center whitespace-nowrap">
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${badge.cls}">
+                                    <span class="w-1.5 h-1.5 rounded-full ${badge.dot}"></span>
+                                    ${escapeHtml(it.status)}
+                                </span>
+                            </td>
+                            <td class="py-3.5 pl-3 pr-4 text-right whitespace-nowrap">
+                                <div class="inline-flex items-center justify-end gap-1.5">
+                                    ${quickActionHtml}
+                                    <button type="button" data-action="edit-finance-item" data-kind="${it.kind}" data-id="${escapeHtml(it.id)}" title="Editar honorário" aria-label="Editar ${escapeHtml(it.title)}" class="icon-action-btn text-slate-600 hover:text-[#071a3a] hover:bg-slate-100 cursor-pointer">
+                                        <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                    ${it.kind === 'entry' ? `
+                                        <button type="button" data-action="delete-finance-entry" data-id="${escapeHtml(it.id)}" title="Excluir lançamento" aria-label="Excluir ${escapeHtml(it.title)}" class="icon-action-btn text-slate-500 hover:text-rose-600 hover:bg-rose-50 hover:border-rose-200 cursor-pointer">
+                                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                        </button>
+                                    ` : ''}
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+
+                const tableTotal = filteredTable.reduce((acc, it) => acc + it.amount, 0);
+                const tablePaid = filteredTable.filter(it => it.status === 'Pago').reduce((acc, it) => acc + it.amount, 0);
+                tfoot.innerHTML = `
+                    <tr>
+                        <td colspan="2" class="py-3 pl-4 pr-3 text-xs font-bold text-[#071a3a]">
+                            Total listado (${filteredTable.length} ${filteredTable.length === 1 ? 'item' : 'itens'}) · Recebido: <span class="text-[#15803d] tabular-nums">${formatCurrencyBrl(tablePaid)}</span>
+                        </td>
+                        <td class="py-3 px-3 text-right tabular-nums text-sm font-extrabold text-[#071a3a]">
+                            ${formatCurrencyBrl(tableTotal)}
+                        </td>
+                        <td colspan="2" class="py-3 pl-3 pr-4 text-right text-[11px] text-slate-500">
+                            ${selectedMonth === 'all' ? 'Acumulado geral' : formatYearMonthLabel(selectedMonth)}
+                        </td>
+                    </tr>
+                `;
+            }
+
+            refreshIcons(tbody);
+            refreshIcons(monthlyWrap);
+            refreshIcons(breakdownWrap);
+        }
+
+        function syncFinanceEntryPaidDate() {
+            const statusEl = document.getElementById('fin-entry-status');
+            const paidAtEl = document.getElementById('fin-entry-paid-at');
+            if (!statusEl || !paidAtEl) return;
+            if (statusEl.value === 'Pago') {
+                if (!paidAtEl.value) paidAtEl.value = toLocalIsoDate(new Date());
+                paidAtEl.disabled = false;
+            } else {
+                paidAtEl.value = '';
+                paidAtEl.disabled = true;
+            }
+        }
+
+        function populateFinanceCompanySelect(selectedId) {
+            const sel = document.getElementById('fin-entry-company');
+            if (!sel) return;
+            const consultancies = (appState.companySubscriptions || []).filter(c => c.isHrConsultancy);
+            sel.innerHTML = consultancies.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.companyName)}</option>`).join('');
+            if (selectedId && consultancies.some(c => c.id === selectedId)) {
+                sel.value = selectedId;
+            }
+        }
+
+        function openNewFinanceEntryModal() {
+            if (!hasPermission(['Admin RH'], 'lançar honorários financeiros')) return;
+            const scopedIds = getFinanceScopedCompanyIds();
+            if (scopedIds.length === 0) {
+                showToast('Apenas Consultorias de RH', 'Habilite a empresa como Consultoria de RH para lançar honorários.', 'warning');
+                return;
+            }
+            editingFinanceTarget = { kind: 'new', id: null };
+            document.getElementById('form-finance-entry')?.reset();
+            document.getElementById('modal-fin-title').innerHTML = 'Lançar <span class="text-[#F57C00]">Honorário</span>';
+            document.getElementById('modal-fin-sub').textContent = 'Registre o valor de uma vaga fechada, taxa de abertura ou serviço de RH.';
+            document.getElementById('btn-fin-entry-submit').innerHTML = '<i data-lucide="check-circle-2" class="w-4 h-4"></i><span>Salvar Lançamento</span>';
+
+            document.getElementById('fin-entry-job-banner')?.classList.add('hidden');
+            document.getElementById('fin-entry-standalone-fields')?.classList.remove('hidden');
+            const titleEl = document.getElementById('fin-entry-title');
+            if (titleEl) titleEl.required = true;
+
+            const user = getCurrentStaffUser();
+            const showCompanyPicker = isSuperAdminUser(user) && scopedIds.length > 1;
+            document.getElementById('fin-entry-company-wrap')?.classList.toggle('hidden', !showCompanyPicker);
+            populateFinanceCompanySelect(scopedIds[0]);
+
+            document.getElementById('fin-entry-month').value = financeSelectedMonth !== 'all' ? financeSelectedMonth : getYearMonthOffset(0);
+            document.getElementById('fin-entry-status').value = 'Pago';
+            syncFinanceEntryPaidDate();
+            openModal('modal-finance-entry');
+        }
+
+        function openEditFinanceItemModal(kind, id) {
+            if (!hasPermission(['Admin RH'], 'editar honorários financeiros')) return;
+            document.getElementById('form-finance-entry')?.reset();
+            const titleEl = document.getElementById('fin-entry-title');
+
+            if (kind === 'job') {
+                const job = appState.jobs.find(j => j.id === id);
+                if (!job) return;
+                editingFinanceTarget = { kind: 'job', id: job.id };
+                document.getElementById('modal-fin-title').innerHTML = 'Honorário da <span class="text-[#F57C00]">Vaga</span>';
+                document.getElementById('modal-fin-sub').textContent = 'Defina cliente atendido, valor do honorário, mês e status de pagamento.';
+                document.getElementById('btn-fin-entry-submit').innerHTML = '<i data-lucide="save" class="w-4 h-4"></i><span>Atualizar Honorário</span>';
+
+                const banner = document.getElementById('fin-entry-job-banner');
+                if (banner) banner.classList.remove('hidden');
+                const bannerTitle = document.getElementById('fin-entry-job-banner-title');
+                if (bannerTitle) bannerTitle.textContent = job.title;
+                document.getElementById('fin-entry-standalone-fields')?.classList.add('hidden');
+                document.getElementById('fin-entry-company-wrap')?.classList.add('hidden');
+                if (titleEl) titleEl.required = false;
+
+                document.getElementById('fin-entry-client').value = job.clientCompany || '';
+                document.getElementById('fin-entry-amount').value = (job.feeAmount !== undefined && job.feeAmount !== null) ? job.feeAmount : '';
+                document.getElementById('fin-entry-month').value = job.feeMonth || getYearMonthOffset(0);
+                document.getElementById('fin-entry-status').value = job.feeStatus || 'Previsto';
+                document.getElementById('fin-entry-paid-at').value = job.feePaidAt || '';
+                document.getElementById('fin-entry-notes').value = job.feeNotes || '';
+                syncFinanceEntryPaidDate();
+                openModal('modal-finance-entry');
+                return;
+            }
+
+            const entry = (appState.financeEntries || []).find(e => e.id === id);
+            if (!entry) return;
+            editingFinanceTarget = { kind: 'entry', id: entry.id };
+            document.getElementById('modal-fin-title').innerHTML = 'Editar <span class="text-[#F57C00]">Lançamento</span>';
+            document.getElementById('modal-fin-sub').textContent = 'Atualize os dados do lançamento financeiro da consultoria.';
+            document.getElementById('btn-fin-entry-submit').innerHTML = '<i data-lucide="save" class="w-4 h-4"></i><span>Salvar Alterações</span>';
+
+            document.getElementById('fin-entry-job-banner')?.classList.add('hidden');
+            document.getElementById('fin-entry-standalone-fields')?.classList.remove('hidden');
+            if (titleEl) {
+                titleEl.required = true;
+                titleEl.value = entry.title || '';
+            }
+            document.getElementById('fin-entry-category').value = entry.category || 'Honorário por Vaga';
+            const scopedIds = getFinanceScopedCompanyIds();
+            const showCompanyPicker = isSuperAdminUser() && scopedIds.length > 1;
+            document.getElementById('fin-entry-company-wrap')?.classList.toggle('hidden', !showCompanyPicker);
+            populateFinanceCompanySelect(entry.companyId);
+
+            document.getElementById('fin-entry-client').value = entry.clientCompany || '';
+            document.getElementById('fin-entry-amount').value = entry.amount ?? '';
+            document.getElementById('fin-entry-month').value = entry.month || getYearMonthOffset(0);
+            document.getElementById('fin-entry-status').value = entry.status || 'Previsto';
+            document.getElementById('fin-entry-paid-at').value = entry.paidAt || '';
+            document.getElementById('fin-entry-notes').value = entry.notes || '';
+            syncFinanceEntryPaidDate();
+            openModal('modal-finance-entry');
+        }
+
+        function saveFinanceEntry(event) {
+            event.preventDefault();
+            if (!hasPermission(['Admin RH'], 'salvar lançamentos financeiros')) return;
+            if (!editingFinanceTarget) return;
+
+            const clientCompany = document.getElementById('fin-entry-client').value.trim();
+            const amount = Math.max(0, Number(document.getElementById('fin-entry-amount').value) || 0);
+            const month = document.getElementById('fin-entry-month').value || getYearMonthOffset(0);
+            const status = document.getElementById('fin-entry-status').value || 'Previsto';
+            const paidAt = status === 'Pago' ? (document.getElementById('fin-entry-paid-at').value || toLocalIsoDate(new Date())) : null;
+            const notes = document.getElementById('fin-entry-notes').value.trim();
+
+            if (editingFinanceTarget.kind === 'job') {
+                const job = appState.jobs.find(j => j.id === editingFinanceTarget.id);
+                if (job) {
+                    job.clientCompany = clientCompany;
+                    job.feeAmount = amount;
+                    job.feeMonth = month;
+                    job.feeStatus = status;
+                    job.feePaidAt = paidAt;
+                    job.feeNotes = notes;
+                    showToast('Honorário Atualizado', `Valor de "${job.title}" atualizado para ${formatCurrencyBrl(amount)} (${status}).`, 'success');
+                }
+            } else {
+                const title = document.getElementById('fin-entry-title').value.trim();
+                const category = document.getElementById('fin-entry-category').value || 'Honorário por Vaga';
+                if (!title) {
+                    showToast('Descrição obrigatória', 'Informe o título da vaga ou serviço.', 'warning');
+                    return;
+                }
+                const scopedIds = getFinanceScopedCompanyIds();
+                const pickedCompanyId = document.getElementById('fin-entry-company')?.value || scopedIds[0];
+                const companyId = isSuperAdminUser() ? pickedCompanyId : (getCurrentStaffUser()?.companyId || scopedIds[0]);
+
+                appState.financeEntries = appState.financeEntries || [];
+                if (editingFinanceTarget.kind === 'entry') {
+                    const entry = appState.financeEntries.find(e => e.id === editingFinanceTarget.id);
+                    if (entry) {
+                        Object.assign(entry, { companyId, title, category, clientCompany, amount, month, status, paidAt, notes });
+                        showToast('Lançamento Atualizado', `"${title}" salvo com sucesso.`, 'success');
+                    }
+                } else {
+                    appState.financeEntries.unshift({
+                        id: 'fin-' + Date.now(),
+                        companyId,
+                        title,
+                        category,
+                        clientCompany,
+                        amount,
+                        month,
+                        status,
+                        paidAt,
+                        notes
+                    });
+                    showToast('Honorário Lançado!', `"${title}" (${formatCurrencyBrl(amount)}) registrado em ${formatYearMonthLabel(month)}.`, 'success');
+                }
+            }
+
+            if (financeSelectedMonth !== 'all' && financeSelectedMonth !== month) {
+                financeSelectedMonth = month;
+            }
+            editingFinanceTarget = null;
+            saveState();
+            renderFinancePanel();
+            renderAtsJobsTable();
+            closeModal('modal-finance-entry');
+        }
+
+        function advanceFinanceItemStatus(kind, id, nextStatus) {
+            if (!hasPermission(['Admin RH'], 'alterar o status de recebimento')) return;
+            const paidAt = nextStatus === 'Pago' ? toLocalIsoDate(new Date()) : null;
+            if (kind === 'job') {
+                const job = appState.jobs.find(j => j.id === id);
+                if (!job) return;
+                job.feeStatus = nextStatus;
+                job.feePaidAt = paidAt;
+                saveState();
+                renderFinancePanel();
+                renderAtsJobsTable();
+                showToast(
+                    nextStatus === 'Pago' ? 'Recebimento Confirmado!' : 'Status Financeiro Atualizado',
+                    `"${job.title}" marcado como ${nextStatus}.`,
+                    nextStatus === 'Pago' ? 'success' : 'info'
+                );
+                return;
+            }
+            const entry = (appState.financeEntries || []).find(e => e.id === id);
+            if (!entry) return;
+            entry.status = nextStatus;
+            entry.paidAt = paidAt;
+            saveState();
+            renderFinancePanel();
+            showToast(
+                nextStatus === 'Pago' ? 'Recebimento Confirmado!' : 'Status Financeiro Atualizado',
+                `"${entry.title}" marcado como ${nextStatus}.`,
+                nextStatus === 'Pago' ? 'success' : 'info'
+            );
+        }
+
+        function confirmDeleteFinanceEntry(entryId) {
+            if (!hasPermission(['Admin RH'], 'excluir lançamentos financeiros')) return;
+            const entry = (appState.financeEntries || []).find(e => e.id === entryId);
+            if (!entry) return;
+            openConfirmModal({
+                title: `Excluir lançamento "${entry.title}"?`,
+                description: `O registro de ${formatCurrencyBrl(entry.amount)} (${entry.clientCompany || 'Cliente'}) será removido da Gestão Financeira.`,
+                confirmLabel: 'Excluir Lançamento',
+                onConfirm: () => {
+                    appState.financeEntries = (appState.financeEntries || []).filter(e => e.id !== entryId);
+                    saveState();
+                    renderFinancePanel();
+                    showToast('Lançamento Excluído', `"${entry.title}" foi removido.`, 'info');
+                }
+            });
         }
 
         // ==================== EQUIPE & CONTROLE DE ACESSOS ====================
@@ -6601,6 +8546,17 @@ ${canDeleteJobs ? `
                 'Admin RH': 'bg-orange-50 text-[#9a3d00] border-orange-200',
                 'Colaborador': 'bg-sky-50 text-sky-700 border-sky-200'
             };
+
+            if (usersList.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="py-10 text-center text-xs text-slate-500">
+                            Nenhum colaborador cadastrado para esta empresa no momento.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
 
             tbody.innerHTML = usersList.map(user => {
                 const isSelf = user.id === appState.currentStaffUserId;
@@ -6647,7 +8603,7 @@ ${canDeleteJobs ? `
                         </td>
                         <td class="py-3.5 pl-4 pr-4 text-right whitespace-nowrap">
                             <div class="inline-flex items-center justify-end gap-1.5">
-                                ${user.active && !isSelf ? `
+                                ${isAdmin && user.active && !isSelf && (superAdmin || user.role !== 'Super Admin') ? `
                                     <button type="button" data-action="quick-login" data-user-id="${escapeHtml(user.id)}" class="btn-brand-secondary h-8 px-3 text-xs cursor-pointer">
                                         Alternar
                                     </button>
@@ -7019,6 +8975,22 @@ ${canDeleteJobs ? `
 
         function logoutStaff() {
             appState.currentStaffUserId = null;
+            financeSelectedMonth = getYearMonthOffset(0);
+            const finSearch = document.getElementById('finance-search-input');
+            const finStatus = document.getElementById('finance-status-filter');
+            if (finSearch) finSearch.value = '';
+            if (finStatus) finStatus.value = 'all';
+            const nowLogout = new Date();
+            scheduleViewYear = nowLogout.getFullYear();
+            scheduleViewMonth = nowLogout.getMonth();
+            scheduleSelectedDate = null;
+            scheduleListMode = 'upcoming';
+            const schSearch = document.getElementById('schedule-search-input');
+            const schType = document.getElementById('schedule-type-filter');
+            const schInt = document.getElementById('schedule-interviewer-filter');
+            if (schSearch) schSearch.value = '';
+            if (schType) schType.value = 'all';
+            if (schInt) schInt.value = 'all';
             try { sessionStorage.removeItem(SESSION_KEY); } catch (_) {}
             saveState();
             switchView('candidate');
@@ -7364,6 +9336,8 @@ ${canDeleteJobs ? `
             document.getElementById('comp-sub-phone').value = sample.phone;
             document.getElementById('comp-sub-city').value = sample.city;
             document.getElementById('comp-sub-payment').value = sample.paymentMethod;
+            const hrSubCb = document.getElementById('comp-sub-hr-consultancy');
+            if (hrSubCb) hrSubCb.checked = Boolean(sample.isHrConsultancy);
             showToast('Dados Corporativos Preenchidos', `Exemplo de ${sample.companyName} pronto para confirmar.`, 'info');
         }
 
@@ -7383,6 +9357,7 @@ ${canDeleteJobs ? `
             const phone = document.getElementById('comp-sub-phone').value.trim();
             const city = document.getElementById('comp-sub-city').value.trim();
             const paymentMethod = document.getElementById('comp-sub-payment').value;
+            const isHrConsultancy = Boolean(document.getElementById('comp-sub-hr-consultancy')?.checked);
 
             const docCheck = validateCpfOrCnpj(rawDoc);
             if (!docCheck.valid) {
@@ -7413,7 +9388,7 @@ ${canDeleteJobs ? `
                     id: 'comp-sub-' + Date.now(),
                     companyName,
                     cnpj: docCheck.formatted,
-                    segment: 'Empresa Parceira',
+                    segment: isHrConsultancy ? 'Consultoria de RH & Recrutamento' : 'Empresa Parceira',
                     contactName,
                     email,
                     phone,
@@ -7424,6 +9399,7 @@ ${canDeleteJobs ? `
                     paymentMethod,
                     status: 'Pendente',
                     isPrimary: false,
+                    isHrConsultancy,
                     origin: 'Aquisição Portal',
                     createdAt: formatNowTimestamp().split(' ')[0],
                     subscriptionEndsAt: null
@@ -7448,6 +9424,32 @@ ${canDeleteJobs ? `
             const m = String(dateObj.getMonth() + 1).padStart(2, '0');
             const d = String(dateObj.getDate()).padStart(2, '0');
             return `${y}-${m}-${d}`;
+        }
+
+        function getYearMonthOffset(offsetMonths = 0, baseDate = new Date()) {
+            const dt = new Date(baseDate.getFullYear(), baseDate.getMonth() + Number(offsetMonths || 0), 1, 12, 0, 0, 0);
+            const y = dt.getFullYear();
+            const m = String(dt.getMonth() + 1).padStart(2, '0');
+            return `${y}-${m}`;
+        }
+
+        function formatYearMonthLabel(ym, short = false) {
+            if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return '—';
+            const [y, m] = ym.split('-').map(Number);
+            const monthsShort = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+            const monthsFull = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+            const idx = Math.max(0, Math.min(11, m - 1));
+            return short ? `${monthsShort[idx]}/${String(y).slice(-2)}` : `${monthsFull[idx]} ${y}`;
+        }
+
+        function formatCurrencyBrl(value, { decimals = 2 } = {}) {
+            const num = Number(value) || 0;
+            return num.toLocaleString('pt-BR', {
+                style: 'currency',
+                currency: 'BRL',
+                minimumFractionDigits: decimals,
+                maximumFractionDigits: decimals
+            });
         }
 
         function parseLocalIsoDate(isoStr) {
@@ -7705,7 +9707,10 @@ ${canDeleteJobs ? `
                 return `
                     <tr class="${rowTone} transition">
                         <td class="py-3.5 pl-4 pr-2.5 max-w-[210px]">
-                            <p class="font-bold text-[#071a3a] truncate" title="${escapeHtml(sub.companyName)}">${escapeHtml(sub.companyName)}</p>
+                            <div class="flex items-center gap-1.5 min-w-0">
+                                <p class="font-bold text-[#071a3a] truncate" title="${escapeHtml(sub.companyName)}">${escapeHtml(sub.companyName)}</p>
+                            </div>
+                            ${sub.isHrConsultancy ? `<span class="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-50 text-[#9a3d00] border border-orange-200"><i data-lucide="wallet" class="w-2.5 h-2.5 text-[#F57C00]"></i>Consultoria RH</span>` : ''}
                             <p class="text-[11px] text-slate-500 mt-0.5 truncate">${formatTaxIdDisplay(sub.cnpj)} · ${escapeHtml(sub.city || '')}</p>
                         </td>
                         <td class="py-3.5 px-2.5 text-xs max-w-[185px]">
@@ -7815,12 +9820,27 @@ ${canDeleteJobs ? `
             if (!hasPermission(['Super Admin'], 'excluir empresas')) return;
             const sub = (appState.companySubscriptions || []).find(s => s.id === subId);
             if (!sub) return;
+            const linkedJobIds = new Set(appState.jobs.filter(j => (j.companyId || 'comp-fran') === subId).map(j => j.id));
+            const linkedUsersCount = appState.staffUsers.filter(u => u.companyId === subId && u.role !== 'Super Admin').length;
+            const extraNote = (linkedJobIds.size > 0 || linkedUsersCount > 0)
+                ? ` Também serão removidos ${linkedJobIds.size} vaga(s) e ${linkedUsersCount} acesso(s) vinculados a esta empresa.`
+                : '';
             openConfirmModal({
                 title: `Remover empresa ${sub.companyName}?`,
-                description: 'O cadastro da empresa e sua assinatura B2B serão removidos do painel.',
+                description: `O cadastro da empresa e sua assinatura B2B serão removidos do painel.${extraNote}`,
                 confirmLabel: 'Remover Empresa',
                 onConfirm: () => {
                     appState.companySubscriptions = appState.companySubscriptions.filter(s => s.id !== subId);
+                    appState.jobs = appState.jobs.filter(j => (j.companyId || 'comp-fran') !== subId);
+                    appState.candidates = appState.candidates.filter(c => {
+                        if (linkedJobIds.has(c.jobId)) {
+                            selectedCandidateIds.delete(c.id);
+                            return false;
+                        }
+                        return true;
+                    });
+                    appState.staffUsers = appState.staffUsers.filter(u => u.companyId !== subId || u.role === 'Super Admin');
+                    appState.financeEntries = (appState.financeEntries || []).filter(e => e.companyId !== subId);
                     saveState();
                     refreshAllViews();
                     showToast('Empresa Removida', `Registro de ${sub.companyName} excluído.`, 'info');
@@ -7846,6 +9866,13 @@ ${canDeleteJobs ? `
             expiresInput.value = status === 'Ativa' ? addDaysToIsoDate(new Date(), getCycleDurationDays(cycle)) : '';
         }
 
+        function handleSuperAdminConsultancyToggle(checked) {
+            const segInput = document.getElementById('sa-comp-segment');
+            if (checked && segInput && !segInput.value.trim()) {
+                segInput.value = 'Consultoria de RH & Recrutamento';
+            }
+        }
+
         function openSuperAdminCompanyModal() {
             if (!hasPermission(['Super Admin'], 'adicionar outras empresas além da empresa principal')) return;
             editingCompanyId = null;
@@ -7856,6 +9883,8 @@ ${canDeleteJobs ? `
             document.getElementById('sa-comp-plan').value = 'profissional';
             document.getElementById('sa-comp-cycle').value = 'monthly';
             document.getElementById('sa-comp-status').value = 'Ativa';
+            const hrCheck = document.getElementById('sa-comp-hr-consultancy');
+            if (hrCheck) hrCheck.checked = false;
             const expInput = document.getElementById('sa-comp-expires');
             if (expInput) {
                 delete expInput.dataset.manual;
@@ -7880,6 +9909,8 @@ ${canDeleteJobs ? `
             document.getElementById('sa-comp-name').value = comp.companyName || '';
             document.getElementById('sa-comp-cnpj').value = formatCpfOrCnpjValue(comp.cnpj || '');
             document.getElementById('sa-comp-segment').value = comp.segment || 'Empresarial';
+            const hrCheck = document.getElementById('sa-comp-hr-consultancy');
+            if (hrCheck) hrCheck.checked = Boolean(comp.isHrConsultancy);
             document.getElementById('sa-comp-city').value = comp.city || '';
             document.getElementById('sa-comp-contact').value = comp.contactName || '';
             document.getElementById('sa-comp-email').value = comp.email || '';
@@ -7917,6 +9948,8 @@ ${canDeleteJobs ? `
             document.getElementById('sa-comp-name').value = sample.companyName;
             document.getElementById('sa-comp-cnpj').value = formatCpfOrCnpjValue(sample.cnpj);
             document.getElementById('sa-comp-segment').value = sample.segment;
+            const hrCheck = document.getElementById('sa-comp-hr-consultancy');
+            if (hrCheck) hrCheck.checked = Boolean(sample.isHrConsultancy);
             document.getElementById('sa-comp-city').value = sample.city;
             document.getElementById('sa-comp-contact').value = sample.contactName;
             document.getElementById('sa-comp-email').value = sample.email;
@@ -7969,6 +10002,7 @@ ${canDeleteJobs ? `
                 companyName,
                 cnpj: docCheck.formatted,
                 segment: document.getElementById('sa-comp-segment').value.trim() || 'Empresarial',
+                isHrConsultancy: Boolean(document.getElementById('sa-comp-hr-consultancy')?.checked),
                 city: document.getElementById('sa-comp-city').value.trim(),
                 contactName: document.getElementById('sa-comp-contact').value.trim(),
                 email: document.getElementById('sa-comp-email').value.trim().toLowerCase(),
@@ -8123,6 +10157,7 @@ ${canDeleteJobs ? `
                         <tr class="${rowTone} transition">
                             <td class="py-3.5 pl-4 pr-2.5 max-w-[195px]">
                                 <p class="font-bold text-[#071a3a] truncate" title="${escapeHtml(comp.companyName)}">${escapeHtml(comp.companyName)}</p>
+                                ${comp.isHrConsultancy ? `<span class="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-50 text-[#9a3d00] border border-orange-200"><i data-lucide="wallet" class="w-2.5 h-2.5 text-[#F57C00]"></i>Consultoria RH</span>` : ''}
                                 <p class="text-[11px] text-slate-500 mt-0.5 truncate" title="${formatTaxIdDisplay(comp.cnpj)} · ${escapeHtml(comp.segment || 'Empresarial')} · ${escapeHtml(comp.city || '')}">
                                     ${formatTaxIdDisplay(comp.cnpj)}
                                 </p>
@@ -8415,6 +10450,47 @@ ${canDeleteJobs ? `
                 if (action === 'edit-job') openEditJobModal(jobId);
                 if (action === 'toggle-job-status') toggleJobStatus(jobId);
                 if (action === 'delete-job') confirmDeleteJob(jobId);
+            });
+
+            // ATS Agenda de Entrevistas (Consultoria RH) delegation
+            document.getElementById('schedule-calendar-grid')?.addEventListener('click', e => {
+                const btn = e.target.closest('[data-action="select-schedule-day"]');
+                if (btn) selectScheduleDay(btn.dataset.date);
+            });
+
+            document.getElementById('schedule-list-container')?.addEventListener('click', e => {
+                const btn = e.target.closest('[data-action]');
+                if (!btn) return;
+                const { action, candId } = btn.dataset;
+                if (action === 'open-schedule-candidate') openCandidateProfileModal(candId, 'eval');
+                if (action === 'reschedule-interview') openQuickScheduleModal(candId);
+                if (action === 'whatsapp-schedule-reminder') sendScheduleWhatsAppReminder(candId);
+                if (action === 'cancel-interview') confirmCancelInterview(candId);
+            });
+
+            // ATS Gestão Financeira (Consultoria RH) delegation
+            const financeMonthlyWrap = document.getElementById('finance-monthly-svg-wrap');
+            if (financeMonthlyWrap) {
+                financeMonthlyWrap.addEventListener('click', e => {
+                    const target = e.target.closest('[data-action="select-finance-month"]');
+                    if (target) selectFinanceMonthFromChart(target.dataset.ym);
+                });
+                financeMonthlyWrap.addEventListener('keydown', e => {
+                    if (e.key !== 'Enter' && e.key !== ' ') return;
+                    const target = e.target.closest('[data-action="select-finance-month"]');
+                    if (!target) return;
+                    e.preventDefault();
+                    selectFinanceMonthFromChart(target.dataset.ym);
+                });
+            }
+
+            document.getElementById('finance-entries-table-body')?.addEventListener('click', e => {
+                const btn = e.target.closest('[data-action]');
+                if (!btn) return;
+                const { action, kind, id, next } = btn.dataset;
+                if (action === 'edit-finance-item') openEditFinanceItemModal(kind, id);
+                if (action === 'advance-finance-status') advanceFinanceItemStatus(kind, id, next);
+                if (action === 'delete-finance-entry') confirmDeleteFinanceEntry(id);
             });
 
             // ATS Companies B2B table delegation
