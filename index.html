@@ -1828,11 +1828,19 @@
         }
 
         @media print {
-            @page { size: A4; margin: 12mm; }
-            body {
+            @page {
+                size: A4 portrait;
+                margin: 10mm 11mm;
+            }
+            html, body {
+                height: auto !important;
+                min-height: 0 !important;
                 background: #FFFFFF !important;
                 background-image: none !important;
                 overflow: visible !important;
+                font-size: 11px !important;
+                line-height: 1.38 !important;
+                color: #071A3A !important;
             }
             body.printing-candidate-profile > header,
             body.printing-candidate-profile > main,
@@ -1842,26 +1850,226 @@
             body.printing-candidate-profile .no-print {
                 display: none !important;
             }
-            body.printing-candidate-profile #modal-candidate-profile {
+            /* Desativa flex/fixed/overflow em ancestrais para impedir cortes de fragmentação no Chromium */
+            body.printing-candidate-profile #modal-candidate-profile,
+            body.printing-candidate-profile #modal-candidate-profile > div {
                 position: static !important;
                 inset: auto !important;
                 display: block !important;
+                min-height: 0 !important;
+                height: auto !important;
                 background: transparent !important;
                 padding: 0 !important;
+                margin: 0 !important;
                 overflow: visible !important;
             }
             body.printing-candidate-profile #modal-candidate-profile .modal-dialog-card {
-                max-width: none !important;
+                display: block !important;
+                width: 100% !important;
+                max-width: 100% !important;
                 max-height: none !important;
+                height: auto !important;
                 overflow: visible !important;
                 box-shadow: none !important;
                 border: none !important;
                 border-radius: 0 !important;
+                animation: none !important;
+                transform: none !important;
+                background: #FFFFFF !important;
             }
+            /* Faixa institucional discreta de documento no topo da impressão */
+            body.printing-candidate-profile .print-dossier-bar {
+                display: flex !important;
+                align-items: center;
+                justify-content: space-between;
+                padding: 0 0 6px 0 !important;
+                margin-bottom: 8px !important;
+                border-bottom: 1px solid #E2E8F0 !important;
+                font-size: 9px !important;
+                color: #64748B !important;
+            }
+            /* Cabeçalho estático (nunca sticky na impressão) */
+            body.printing-candidate-profile #modal-candidate-profile .modal-header-sticky {
+                position: static !important;
+                top: auto !important;
+                backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important;
+                background: #FFFFFF !important;
+                padding: 0 0 10px 0 !important;
+                border-bottom: 2px solid #071A3A !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+                break-after: avoid !important;
+                page-break-after: avoid !important;
+            }
+            body.printing-candidate-profile #cand-modal-avatar {
+                width: 38px !important;
+                height: 38px !important;
+                font-size: 15px !important;
+                border-radius: 9px !important;
+            }
+            body.printing-candidate-profile #cand-modal-name {
+                font-size: 20px !important;
+                line-height: 1.1 !important;
+                white-space: normal !important;
+            }
+            body.printing-candidate-profile #cand-modal-job {
+                font-size: 11px !important;
+                white-space: normal !important;
+            }
+            body.printing-candidate-profile .print-modal-body {
+                padding: 10px 0 0 0 !important;
+            }
+            body.printing-candidate-profile .print-modal-body > * + * {
+                margin-top: 10px !important;
+            }
+            /* Grids padronizados em largura A4 (evita empilhamento vertical desperdiçando folhas) */
+            body.printing-candidate-profile .print-kpi-grid {
+                display: grid !important;
+                grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+                gap: 7px !important;
+            }
+            body.printing-candidate-profile .print-kpi-grid .metric-tile {
+                padding: 7px 9px !important;
+                border-radius: 8px !important;
+            }
+            body.printing-candidate-profile .print-contact-grid {
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 5px 14px !important;
+                padding: 8px 11px !important;
+                border-radius: 9px !important;
+                font-size: 10.5px !important;
+            }
+            body.printing-candidate-profile .print-contact-grid .w-8 {
+                width: 22px !important;
+                height: 22px !important;
+                border-radius: 6px !important;
+            }
+            body.printing-candidate-profile .print-contact-grid svg {
+                width: 12px !important;
+                height: 12px !important;
+            }
+            /* Seções de abas fluem naturalmente sem jogar blocos gigantes para próxima folha nem cortar */
             body.printing-candidate-profile .print-section-block {
                 display: block !important;
-                break-inside: avoid;
-                page-break-inside: avoid;
+                break-inside: auto !important;
+                page-break-inside: auto !important;
+            }
+            body.printing-candidate-profile .print-section-block > * + * {
+                margin-top: 9px !important;
+            }
+            /* Evita quebra apenas em cards/blocos atômicos pequenos e mantém títulos colados ao conteúdo */
+            body.printing-candidate-profile .print-avoid-break,
+            body.printing-candidate-profile .print-item-card {
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+            body.printing-candidate-profile .print-keep-with-next,
+            body.printing-candidate-profile #modal-candidate-profile h4.eyebrow-v3 {
+                break-after: avoid !important;
+                page-break-after: avoid !important;
+                margin-bottom: 5px !important;
+                font-size: 9.5px !important;
+            }
+            /* Densidade executiva uniforme para Currículo, Experiências, Formações e Competências */
+            body.printing-candidate-profile #cand-modal-summary {
+                padding: 8px 11px !important;
+                font-size: 10.5px !important;
+                line-height: 1.42 !important;
+            }
+            body.printing-candidate-profile #cand-modal-experiences-list,
+            body.printing-candidate-profile #cand-modal-educations-list {
+                display: block !important;
+            }
+            body.printing-candidate-profile #cand-modal-experiences-list > * + *,
+            body.printing-candidate-profile #cand-modal-educations-list > * + * {
+                margin-top: 6px !important;
+            }
+            body.printing-candidate-profile .print-item-card {
+                padding: 8px 10px !important;
+                border-radius: 8px !important;
+            }
+            body.printing-candidate-profile #cand-modal-skills {
+                gap: 4px !important;
+            }
+            body.printing-candidate-profile #cand-modal-skills > span {
+                padding: 2px 7px !important;
+                font-size: 10px !important;
+            }
+            /* Notas internas: expande texto completo sem corte de textarea e oculta se vazia */
+            body.printing-candidate-profile .print-notes-wrap.print-notes-empty {
+                display: none !important;
+            }
+            body.printing-candidate-profile .print-notes-wrap {
+                padding: 8px 11px !important;
+                border-radius: 8px !important;
+            }
+            body.printing-candidate-profile .print-hide-textarea {
+                display: none !important;
+            }
+            body.printing-candidate-profile .print-notes-mirror {
+                display: block !important;
+                font-size: 10.5px !important;
+                line-height: 1.42 !important;
+                color: #334155 !important;
+            }
+            /* Oculta quadros vazios de instrução de configuração na impressão */
+            body.printing-candidate-profile .print-empty-hide {
+                display: none !important;
+            }
+            /* Painéis DISC, Fit Cultural e Scorecard compactos e alinhados em A4 */
+            body.printing-candidate-profile .print-panel-box {
+                padding: 10px 12px !important;
+                border-radius: 10px !important;
+                box-decoration-break: clone;
+                -webkit-box-decoration-break: clone;
+            }
+            body.printing-candidate-profile .print-panel-box > * + * {
+                margin-top: 8px !important;
+            }
+            body.printing-candidate-profile .print-disc-grid {
+                display: grid !important;
+                grid-template-columns: 158px 1fr !important;
+                gap: 9px !important;
+                align-items: stretch !important;
+            }
+            body.printing-candidate-profile .print-disc-svg {
+                width: 132px !important;
+                height: 132px !important;
+            }
+            body.printing-candidate-profile .print-disc-insights {
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 8px !important;
+            }
+            body.printing-candidate-profile .print-disc-insights > div {
+                padding: 8px 10px !important;
+            }
+            body.printing-candidate-profile .print-scorecard-grid {
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 6px !important;
+            }
+            body.printing-candidate-profile .print-scorecard-grid > * {
+                margin-top: 0 !important;
+            }
+            body.printing-candidate-profile .print-score-row {
+                flex-direction: row !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                padding: 6px 9px !important;
+                gap: 6px !important;
+            }
+            body.printing-candidate-profile .print-score-row .score-btn {
+                width: 22px !important;
+                height: 22px !important;
+                font-size: 10px !important;
+                border-radius: 6px !important;
+            }
+            body.printing-candidate-profile .sub-card,
+            body.printing-candidate-profile .metric-tile {
+                box-shadow: none !important;
             }
             * {
                 -webkit-print-color-adjust: exact !important;
@@ -3485,6 +3693,12 @@
         <div class="min-h-full flex items-center justify-center">
             <div class="modal-dialog-card modal-panel-enter bg-white max-w-3xl w-full max-h-[92vh] sm:max-h-[90vh] overflow-y-auto">
 
+                <!-- Faixa Institucional Exclusiva da Impressão PDF -->
+                <div class="print-dossier-bar hidden">
+                    <span class="font-bold text-[#071A3A] tracking-wide uppercase">Vagas VDC · Ficha Confidencial do Candidato</span>
+                    <span class="print-dossier-meta tabular-nums">Documento interno de seleção · LGPD</span>
+                </div>
+
                 <!-- Cabeçalho Sticky -->
                 <div class="modal-header-sticky px-5 sm:px-6 py-4 flex items-center justify-between gap-3">
                     <div class="flex items-center gap-3.5 min-w-0">
@@ -3510,9 +3724,9 @@
                     </div>
                 </div>
 
-                <div class="p-5 sm:p-6 space-y-5">
+                <div class="print-modal-body p-5 sm:p-6 space-y-5">
                     <!-- Resumo Topo -->
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="print-kpi-grid print-avoid-break grid grid-cols-2 sm:grid-cols-4 gap-3">
                         <div class="metric-tile">
                             <span class="metric-label"><i data-lucide="git-branch" class="w-3 h-3 text-[#F57C00]"></i>Etapa Atual</span>
                             <span id="cand-modal-stage-badge" class="inline-block mt-2 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-orange-50 text-[#9A3D00] border border-orange-200">Triagem</span>
@@ -3532,7 +3746,7 @@
                     </div>
 
                     <!-- Contatos e Origem -->
-                    <div class="sub-card p-4 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-3 text-sm">
+                    <div class="print-contact-grid print-avoid-break sub-card p-4 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-3 text-sm">
                         <div class="flex items-center gap-2.5 text-slate-700 min-w-0">
                             <span class="w-8 h-8 rounded-lg shrink-0 flex items-center justify-center bg-orange-50 text-[#F57C00] border border-orange-200/70"><i data-lucide="mail" class="w-4 h-4"></i></span>
                             <span id="cand-modal-email" class="truncate text-xs sm:text-sm font-medium">email@exemplo.com</span>
@@ -3574,13 +3788,13 @@
 
                     <!-- SUB-ABA 1: CURRÍCULO & NOTAS -->
                     <div id="cand-tab-cv" class="print-section-block space-y-5">
-                        <div>
+                        <div class="print-avoid-break">
                             <h4 class="eyebrow-v3 text-[#9A3D00] mb-2"><span class="syn">[ 01 ]</span> Resumo Profissional</h4>
                             <p id="cand-modal-summary" class="sub-card sub-card--rail text-sm text-slate-700 p-4 leading-relaxed"></p>
                         </div>
 
                         <div>
-                            <div class="flex items-center justify-between mb-2">
+                            <div class="print-keep-with-next flex items-center justify-between mb-2">
                                 <h4 class="eyebrow-v3 text-[#9A3D00]"><span class="syn">[ 02 ]</span> Experiência Profissional</h4>
                                 <span id="cand-modal-exp-count" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#EEF2F7] text-[#071A3A]">0</span>
                             </div>
@@ -3588,19 +3802,19 @@
                         </div>
 
                         <div>
-                            <div class="flex items-center justify-between mb-2">
+                            <div class="print-keep-with-next flex items-center justify-between mb-2">
                                 <h4 class="eyebrow-v3 text-[#9A3D00]"><span class="syn">[ 03 ]</span> Formação Acadêmica</h4>
                                 <span id="cand-modal-edu-count" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#EEF2F7] text-[#071A3A]">0</span>
                             </div>
                             <div id="cand-modal-educations-list" class="space-y-2"></div>
                         </div>
 
-                        <div>
+                        <div class="print-avoid-break">
                             <h4 class="eyebrow-v3 text-[#9A3D00] mb-2"><span class="syn">[ 04 ]</span> Competências &amp; Ferramentas</h4>
                             <div id="cand-modal-skills" class="flex flex-wrap gap-1.5"></div>
                         </div>
 
-                        <div class="sub-card sub-card--note p-4 space-y-2.5">
+                        <div class="print-notes-wrap print-avoid-break sub-card sub-card--note p-4 space-y-2.5">
                             <div class="flex items-center justify-between gap-2">
                                 <label for="cand-modal-notes" class="eyebrow-v3 text-[#9A3D00]">
                                     <span class="syn">[ RH ]</span> Notas Internas Confidenciais
@@ -3609,7 +3823,8 @@
                                     Salvar Nota
                                 </button>
                             </div>
-                            <textarea id="cand-modal-notes" rows="2" placeholder="Registre percepções da triagem, disponibilidade de início ou pontos técnicos..." class="brand-input w-full px-3.5 py-2 text-xs"></textarea>
+                            <textarea id="cand-modal-notes" rows="2" placeholder="Registre percepções da triagem, disponibilidade de início ou pontos técnicos..." class="print-hide-textarea brand-input w-full px-3.5 py-2 text-xs"></textarea>
+                            <p class="print-notes-mirror hidden text-xs text-slate-700 leading-relaxed whitespace-pre-wrap"></p>
                         </div>
                     </div>
 
@@ -3621,21 +3836,21 @@
 
                     <!-- SUB-ABA 3: SCORECARD & AGENDAMENTO DE ENTREVISTA -->
                     <div id="cand-tab-eval" class="hidden print-section-block space-y-5">
-                        <div class="p-4 sm:p-5 rounded-[14px] bg-[#EEF2F7] border border-[rgba(7,26,58,0.10)] space-y-4">
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <div class="print-avoid-break print-panel-box p-4 sm:p-5 rounded-[14px] bg-[#EEF2F7] border border-[rgba(7,26,58,0.10)] space-y-4">
+                            <div class="print-keep-with-next flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                                 <div>
                                     <div class="flex flex-wrap items-center gap-2">
                                         <h4 class="eyebrow-v3 text-[#9A3D00]"><span class="syn">[ SCORECARD ]</span> Avaliação Estruturada</h4>
                                         <span id="scorecard-custom-badge" class="px-2 py-0.5 rounded-full bg-white border border-[rgba(7,26,58,0.10)] text-[10px] font-bold text-[#0D2D5E]">Critérios da Vaga</span>
                                     </div>
-                                    <p class="text-xs text-slate-600 mt-1">Pontue objetivamente de 1 a 5 nos critérios definidos para esta vaga para padronizar o comparativo.</p>
+                                    <p class="text-xs text-slate-600 mt-1 no-print">Pontue objetivamente de 1 a 5 nos critérios definidos para esta vaga para padronizar o comparativo.</p>
                                 </div>
                                 <div id="scorecard-result-badge" class="self-start sm:self-auto px-3 py-1.5 rounded-[9px] bg-white border border-slate-200 text-xs font-bold text-slate-600 tabular-nums shrink-0">
                                     Ainda não avaliado
                                 </div>
                             </div>
 
-                            <div id="scorecard-criteria-rows" class="space-y-2.5"></div>
+                            <div id="scorecard-criteria-rows" class="print-scorecard-grid space-y-2.5"></div>
 
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-3 border-t border-slate-200/80">
                                 <span id="scorecard-evaluator-meta" class="text-xs text-slate-500">Selecione as notas (1–5) e salve sua avaliação.</span>
@@ -8462,7 +8677,7 @@
             const exps = cand.experiences || [];
             document.getElementById('cand-modal-exp-count').textContent = exps.length === 1 ? '1 experiência' : `${exps.length} experiências`;
             document.getElementById('cand-modal-experiences-list').innerHTML = exps.map(exp => `
-                <div class="sub-card sub-card--rail p-3.5 space-y-1">
+                <div class="print-item-card sub-card sub-card--rail p-3.5 space-y-1">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <p class="text-[13px] font-bold text-[#071a3a]">${escapeHtml(exp.role)} <span class="font-normal text-slate-500">na</span> <span class="text-[#9a3d00]">${escapeHtml(exp.company)}</span></p>
                         <span class="tabular-nums text-[11px] font-semibold text-slate-500 px-2 py-0.5 rounded-full bg-white border border-slate-200/80">${escapeHtml(exp.period)}</span>
@@ -8474,7 +8689,7 @@
             const edus = cand.educations || [];
             document.getElementById('cand-modal-edu-count').textContent = edus.length === 1 ? '1 formação' : `${edus.length} formações`;
             document.getElementById('cand-modal-educations-list').innerHTML = edus.map(edu => `
-                <div class="sub-card sub-card--rail sub-card--rail-green p-3 flex flex-wrap items-center justify-between gap-2">
+                <div class="print-item-card sub-card sub-card--rail sub-card--rail-green p-3 flex flex-wrap items-center justify-between gap-2">
                     <div>
                         <p class="text-[13px] font-bold text-[#071a3a]">${escapeHtml(edu.course)}</p>
                         <p class="text-[11px] text-slate-600">${escapeHtml(edu.institution)}</p>
@@ -8553,9 +8768,10 @@
             // 1. Painel Comportamental (DISC) com gráfico Radar SVG + 4 barras executivas
             if (discPanel) {
                 const bp = cand.behavioralProfile?.completed ? cand.behavioralProfile : null;
+                discPanel.classList.toggle('print-empty-hide', !bp || !bp.scores);
                 if (!bp || !bp.scores) {
                     discPanel.innerHTML = `
-                        <div class="p-4 sm:p-5 rounded-[14px] bg-[#EEF2F7] border border-[rgba(7,26,58,0.10)]">
+                        <div class="print-empty-hide p-4 sm:p-5 rounded-[14px] bg-[#EEF2F7] border border-[rgba(7,26,58,0.10)]">
                             <div class="bg-white rounded-[12px] border border-slate-200/80 p-5 text-center space-y-2">
                                 <div class="w-10 h-10 mx-auto rounded-xl bg-[#EEF2F7] text-[#0d2d5e] flex items-center justify-center">
                                     <i data-lucide="brain" class="w-5 h-5"></i>
@@ -8602,8 +8818,8 @@
                     ];
 
                     discPanel.innerHTML = `
-                        <div class="p-4 sm:p-5 rounded-[14px] bg-[#EEF2F7] border border-[rgba(7,26,58,0.10)] space-y-4">
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <div class="print-avoid-break print-panel-box p-4 sm:p-5 rounded-[14px] bg-[#EEF2F7] border border-[rgba(7,26,58,0.10)] space-y-4">
+                            <div class="print-keep-with-next flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                                 <div>
                                     <div class="flex flex-wrap items-center gap-2">
                                         <h4 class="eyebrow-v3 text-[#0d2d5e]"><span class="syn">[ DISC ]</span> Perfil Comportamental</h4>
@@ -8618,9 +8834,9 @@
                                 </div>
                             </div>
 
-                            <div class="grid grid-cols-1 md:grid-cols-[210px_1fr] gap-3.5 items-stretch">
+                            <div class="print-disc-grid grid grid-cols-1 md:grid-cols-[210px_1fr] gap-3.5 items-stretch">
                                 <div class="bg-white rounded-[12px] border border-slate-200/80 p-3 flex flex-col items-center justify-center">
-                                    <svg viewBox="0 0 200 200" class="w-44 h-44" role="img" aria-label="Gráfico DISC: Executor ${sD}%, Comunicador ${sI}%, Planejador ${sS}%, Analista ${sC}%">
+                                    <svg viewBox="0 0 200 200" class="print-disc-svg w-44 h-44" role="img" aria-label="Gráfico DISC: Executor ${sD}%, Comunicador ${sI}%, Planejador ${sS}%, Analista ${sC}%">
                                         <polygon points="${diamondAt(1)}" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1" />
                                         <polygon points="${diamondAt(0.75)}" fill="none" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="2 2" />
                                         <polygon points="${diamondAt(0.5)}" fill="none" stroke="#E2E8F0" stroke-width="1" />
@@ -8663,7 +8879,7 @@
                                 </div>
                             </div>
 
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="print-disc-insights grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div class="bg-white rounded-[11px] border border-slate-200/80 p-3.5 space-y-1">
                                     <p class="text-[10.5px] font-bold uppercase tracking-wider text-[#9a3d00] flex items-center gap-1.5">
                                         <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#F57C00]"></i>Pontos Fortes no Cargo
@@ -8686,9 +8902,10 @@
             if (screenPanel) {
                 const sr = cand.screeningResponses;
                 const answers = Array.isArray(sr?.answers) ? sr.answers : [];
+                screenPanel.classList.toggle('print-empty-hide', answers.length === 0);
                 if (answers.length === 0) {
                     screenPanel.innerHTML = `
-                        <div class="p-4 sm:p-5 rounded-[14px] bg-[#EEF2F7] border border-[rgba(7,26,58,0.10)]">
+                        <div class="print-empty-hide p-4 sm:p-5 rounded-[14px] bg-[#EEF2F7] border border-[rgba(7,26,58,0.10)]">
                             <div class="bg-white rounded-[12px] border border-slate-200/80 p-4 text-center space-y-1">
                                 <p class="text-xs font-bold text-[#071a3a]">Sem perguntas de Triagem &amp; Fit Cultural registradas</p>
                                 <p class="text-[11px] text-slate-500">Você pode configurar perguntas objetivas, escalas de Fit Cultural e critérios eliminatórios ao editar a vaga.</p>
@@ -8711,11 +8928,11 @@
                         : scoreVal !== null ? `Fit Triagem: ${scoreVal}%` : `${answers.length} resposta(s) aberta(s)`;
 
                     screenPanel.innerHTML = `
-                        <div class="p-4 sm:p-5 rounded-[14px] bg-[#EEF2F7] border border-[rgba(7,26,58,0.10)] space-y-3.5">
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div class="print-panel-box p-4 sm:p-5 rounded-[14px] bg-[#EEF2F7] border border-[rgba(7,26,58,0.10)] space-y-3.5">
+                            <div class="print-keep-with-next flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                                 <div>
                                     <h4 class="eyebrow-v3 text-[#9a3d00]"><span class="syn">[ FIT CULTURAL ]</span> Respostas de Triagem da Vaga</h4>
-                                    <p class="text-[11.5px] text-slate-600 mt-0.5">Respostas fornecidas pelo candidato no momento da inscrição digital.</p>
+                                    <p class="text-[11.5px] text-slate-600 mt-0.5 no-print">Respostas fornecidas pelo candidato no momento da inscrição digital.</p>
                                 </div>
                                 <span class="self-start sm:self-auto px-3 py-1 rounded-[8px] border text-xs font-bold tabular-nums shrink-0 ${scoreCls}">
                                     ${escapeHtml(scoreLabel)}
@@ -8737,7 +8954,7 @@
                                         : `<p class="text-xs font-semibold text-[#071a3a] mt-1.5 leading-relaxed">${escapeHtml(a.answer || 'Sem resposta')}</p>`;
 
                                     return `
-                                        <div class="bg-white rounded-[11px] border border-slate-200/80 p-3.5 space-y-1">
+                                        <div class="print-item-card bg-white rounded-[11px] border border-slate-200/80 p-3.5 space-y-1">
                                             <div class="flex flex-wrap items-start justify-between gap-2">
                                                 <p class="text-[11.5px] font-semibold text-slate-500 leading-snug flex-1 min-w-0">
                                                     <span class="font-bold text-[#F57C00] mr-1">${idx + 1}.</span>${escapeHtml(a.question)}
@@ -8754,6 +8971,10 @@
                     `;
                 }
             }
+
+            const discEmpty = !cand.behavioralProfile?.completed || !cand.behavioralProfile?.scores;
+            const screenEmpty = !Array.isArray(cand.screeningResponses?.answers) || cand.screeningResponses.answers.length === 0;
+            document.getElementById('cand-tab-tests')?.classList.toggle('print-empty-hide', discEmpty && screenEmpty);
 
             refreshIcons(document.getElementById('cand-tab-tests'));
         }
@@ -8804,7 +9025,7 @@
                 }).join('');
 
                 return `
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-white p-3.5 rounded-[10px] border border-slate-200/80">
+                    <div class="print-item-card print-score-row flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-white p-3.5 rounded-[10px] border border-slate-200/80">
                         <span class="text-[13px] font-bold text-[#071a3a]">${escapeHtml(crit.label)}</span>
                         <div class="flex items-center gap-1.5">${starsHtml}</div>
                     </div>
@@ -9071,13 +9292,54 @@
             showToast('Candidato Reativado', `${cand.name} voltou para o funil ativo.`, 'success');
         }
 
+        function syncCandidatePrintData(cand) {
+            const modal = document.getElementById('modal-candidate-profile');
+            if (!modal || !cand) return;
+
+            const notesText = (document.getElementById('cand-modal-notes')?.value || cand.recruiterNotes || '').trim();
+            const notesWrap = modal.querySelector('.print-notes-wrap');
+            const notesMirror = modal.querySelector('.print-notes-mirror');
+            if (notesMirror) notesMirror.textContent = notesText;
+            if (notesWrap) notesWrap.classList.toggle('print-notes-empty', !notesText);
+
+            const metaEl = modal.querySelector('.print-dossier-meta');
+            if (metaEl) {
+                const job = appState.jobs.find(j => j.id === cand.jobId);
+                const compName = job ? getCompanyName(job.companyId || 'comp-fran') : 'Vagas VDC';
+                metaEl.textContent = `${compName} · Emitida em ${formatNowTimestamp()} · Uso interno LGPD`;
+            }
+        }
+
         function printCandidateProfile() {
             const cand = appState.candidates.find(c => c.id === activeCandidateModalId);
             if (!cand) return;
+
+            syncCandidatePrintData(cand);
+
+            const cleanup = () => {
+                document.body.classList.remove('printing-candidate-profile');
+            };
+            window.addEventListener('afterprint', cleanup, { once: true });
+
             document.body.classList.add('printing-candidate-profile');
-            window.print();
-            setTimeout(() => document.body.classList.remove('printing-candidate-profile'), 500);
+            requestAnimationFrame(() => {
+                window.print();
+            });
         }
+
+        window.addEventListener('beforeprint', () => {
+            const modal = document.getElementById('modal-candidate-profile');
+            if (modal && !modal.classList.contains('hidden') && activeCandidateModalId) {
+                const cand = appState.candidates.find(c => c.id === activeCandidateModalId);
+                if (cand) {
+                    syncCandidatePrintData(cand);
+                    document.body.classList.add('printing-candidate-profile');
+                }
+            }
+        });
+        window.addEventListener('afterprint', () => {
+            document.body.classList.remove('printing-candidate-profile');
+        });
 
         // ==================== CRIAR E REMOVER ETAPAS DO KANBAN ====================
         function openNewStageModal() {
